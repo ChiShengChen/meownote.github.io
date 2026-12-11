@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>A wiggly trace can still have a clear spectral peak. Neural Playground starts with a synthetic signal whose ingredients are known, then plots the samples in the time and frequency domains. Change the band, rhythm amplitude, and noise to see how each view responds.</p>
+<p>I’d start by watching one trace for a few seconds. Counting how many times it wiggles per second takes a bit of effort, and the spectrum right next to it already shows a clear peak. Both views come from the same synthetic signal. Try changing the band or the noise and watch where the peak goes.</p>
 
 <h2 id="from-seconds-to-hertz">Turn two seconds of samples into a frequency scale</h2>
 <p>The demo generates eight synthetic EEG channels at 256 Hz. The traces display the latest four seconds. The spectrum uses the latest two seconds of one selected channel, or 512 samples. Adjacent FFT bins are spaced <code>256 / 512 = 0.5 Hz</code> apart. The peak height shows the amplitude near that frequency in the selected window.</p>
@@ -205,6 +205,8 @@
   <img src="waveform-spectrum.png" width="1200" height="740" alt="A two-second O1 trace and the corresponding FFT amplitude spectrum. The 8–13 Hz alpha band is shaded and its strongest peak is near 11 Hz.">
   <figcaption>Two seconds from the synthetic O1 channel at the demo's default alpha amplitude and noise settings. Shading marks the 8–13 Hz interval.</figcaption>
 </figure>
+
+<p>Harris’s classic paper gives us a trade-off you can see in this plot. A Hann window lowers the sidelobes and widens the main lobe. If you window those same 512 samples and zero-pad to 2,048 points, the bin spacing goes from 0.5 Hz to 0.125 Hz, and the curve looks finer. Whether you can pull two nearby rhythms apart still depends on the original two seconds of data and the window. <cite><a href="https://www.scp.byu.edu/docs/pdf/Harris1978windows.pdf">Harris, On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform (1978)</a></cite></p>
 
 <h2 id="one-change-at-a-time">Change the band, the amplitude, and the noise</h2>
 <ol>

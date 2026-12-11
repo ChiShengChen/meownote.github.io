@@ -230,12 +230,16 @@
 
 
     <div class="post-body" itemprop="articleBody">
-<p>The simplest description of a manifold I know is a space that looks like Euclidean space when you look near any one point. More precisely, the local pieces are homeomorphic to open subsets of Euclidean space.</p>
-<p>There are two ways into the definition of a topology. You can specify the open sets and then define neighborhoods from them. You can also specify a neighborhood system and use it to recover the open sets.</p>
-<p>A <span class="math inline">\(T_2\)</span> space separates any distinct points <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span> by disjoint open neighborhoods. There are open sets <span class="math inline">\(U_{\alpha}\)</span> and <span class="math inline">\(U_{\beta}\)</span> such that</p>
-<p><span class="math display">\[\alpha \in U_{\alpha},\quad \beta \in U_{\beta},\qquad U_{\alpha}\cap U_{\beta}=\varnothing.\]</span></p>
-<p>Physics texts often call a <span class="math inline">\(T_2\)</span> space a Hausdorff space. When a manifold is required to be Hausdorff, points can be separated in this way even when they lie in different local coordinate neighborhoods.</p>
-<p>That gives the local Euclidean and separation conditions in the definition of a real <span class="math inline">\(n\)</span>-dimensional manifold. Each point has an open neighborhood homeomorphic to an open subset of <span class="math inline">\(\mathbb{R}^n\)</span>, and the space is Hausdorff. In the complex case the local coordinate space is <span class="math inline">\(\mathbb{C}^n\)</span>.</p>
+<p>If we were sitting down to talk about manifolds, I’d probably start by sketching a sphere. Overall it curves, but a small patch around a point can be described with two coordinates in a plane. Here “looks like the plane” means the patch is homeomorphic to an open subset of Euclidean space.</p>
+
+<p>To make that precise, we need a meaning for “nearby.” I usually start with open sets and call an open set containing a point an open neighborhood of that point. You can also start with a neighborhood system and recover the open sets from it.</p>
+
+<p>Now take two different points. Can you give each its own open neighborhood so the neighborhoods stay disjoint? A space with that property for every distinct pair is Hausdorff, also written <span class="math inline">\(T_2\)</span>. For distinct points <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(\beta\)</span>, the condition is</p>
+<p><span class="math display">\[\alpha\in U_{\alpha},\quad \beta\in U_{\beta},\qquad U_{\alpha}\cap U_{\beta}=\varnothing.\]</span></p>
+
+<p>For a real <span class="math inline">\(n\)</span>-dimensional manifold, the charts take values in open subsets of <span class="math inline">\(\mathbb{R}^n\)</span>. Complex <span class="math inline">\(n\)</span>-manifolds use <span class="math inline">\(\mathbb{C}^n\)</span>. For a differentiable manifold, you also check how to change coordinates where two charts overlap.</p>
+
+<p>Whitney’s 1936 paper asks the question I’d bring up next. Once you have coordinates for the small patches, can you embed the entire differentiable manifold in one Euclidean space? He shows that you can under the conditions of the paper. So when someone says a manifold looks Euclidean, I’d ask whether they mean coordinates near one point or an embedding of the whole thing. <cite><a href="https://www.math.ucdavis.edu/~saito/data/high-dimensions/whitney-diffmanifolds.pdf#page=2">Whitney, Differentiable Manifolds (1936)</a></cite></p>
     </div>
 
 

@@ -229,7 +229,7 @@
 
 
     <div class="post-body" itemprop="articleBody">
-<p>Today I tried Hexo for a self-hosted technical blog after writing on Medium. Medium's layout was clean and comfortable to read. At the time I wanted two features for these notes: syntax highlighting and rendered TeX math.</p>
+<p>This was a small experiment from 2020, when I was trying out Hexo after writing on Medium. I wanted to put highlighted code and rendered math in the same post, so I started with one numbered equation and checked that I could refer back to it.</p>
 <p>After reading about TeX support in Hexo, I installed MathJax and <code>hexo-renderer-pandoc</code> and tried an equation.</p>
 <pre><code>$$\begin{equation}\label{eq1}
 E=mc^2
@@ -255,6 +255,8 @@ a &amp;= b + c \\
   &amp;= h + i
 \end{aligned}
 \end{equation}\]</span></p>
+<p>Ever had an equation show up as raw TeX in the browser? Cervone’s MathJax article gives me a way to split the debugging in two. MathJax reads the formula into an internal representation, then hands it to an output component for typesetting. In this example I’d first check that the generated HTML contains the TeX, then check whether MathJax ran. That tells me which part of the pipeline to look at. <cite><a href="https://www.academia.edu/126304231/MathJax_A_Platform_for_Mathematics_on_the_Web">Cervone, MathJax: A Platform for Mathematics on the Web (2012)</a></cite></p>
+
 <p>Hexo also lets me write in Markdown and keep the article source, which makes backups and platform moves easier. Here are the heading and list styles I tried.</p>
 <h1 id="等級一標題">Level-one heading</h1>
 <h2 id="等級二標題">Level-two heading</h2>

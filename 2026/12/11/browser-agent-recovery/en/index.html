@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>I wanted to check whether a browser agent could resume the step that failed when it could not find a search box. One public evaluation task asks it to search Wikipedia and return the opening paragraph of an article. To exercise recovery, we replace the primary selector for the first typing action with a selector that matches nothing.</p>
+<p>What I really wanted to see was what the browser agent would do once it couldn’t find the search box. We had an ordinary test asking it to search Wikipedia and return the first paragraph. So we gave it a selector that matches nothing on the first typing step and watched what happened next.</p>
 
 <h2 id="state-machine">Give action and verification their own states</h2>
 <p><code>PLAN</code> decides what steps to take. <code>LOCATE</code> finds the page element for the current step. <code>ACT</code> executes the action, and <code>VERIFY</code> checks the new page state for the expected change. When a step fails, <code>DIAGNOSE</code> helps the agent decide whether to locate the element again, retry, or stop. The trace shows where a run stalled and which step it repeated. <a href="https://github.com/ChiShengChen/whaleforce-llm-test/blob/main/docs/adr/ADR-001-state-machine-over-react.md">State-machine design record</a></p>
@@ -204,6 +204,8 @@
   <img src="recovery-flow.png" width="1200" height="490" alt="The agent plans, locates the input, and tries the action. On the first typing failure it diagnoses the stale selector, locates the input again, repeats the action, and verifies the result.">
   <figcaption>After the first <code>TYPE</code> action fails, the test run returns to location, then repeats the action and verifies it.</figcaption>
 </figure>
+
+<p>If you’re writing your own eval, I’d point you to Zhou and colleagues’ WebArena. Its validators check the completed task. One example checks whether the right content actually ended up in a specified repository. Two agents can get there through different clicks and both pass. For this recovery test we also check the trace, so we can see the fault, the fresh lookup, and the eventual result. <cite><a href="https://arxiv.org/abs/2307.13854">Zhou et al., WebArena (ICLR 2024)</a></cite></p>
 
 <h2 id="fault-injection">Fail the first TYPE action exactly once</h2>
 <p>The evaluation runner registers a fault by job ID. A hook after <code>LOCATE</code> substitutes a bad primary selector. The next attempt can use the current page to find a new locator and avoid the previous selector. In the public trace the fault fired at step 2, the diagnosis was <code>stale_selector</code>, and the task completed after one recovery. <a href="https://github.com/ChiShengChen/whaleforce-llm-test/blob/main/docs/VERIFICATION.md#12-third-eval-pass--expanded-set-15-cases--deterministic-recovery-test-2026-05-21">Verification record</a></p>

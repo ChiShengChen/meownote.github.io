@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>Our first browser webcam gaze benchmark returned an implausibly good median latency of 0.00 ms. The FaceMesh callback used <code>performance.now()</code> for both the frame capture time and the time when it emitted the gaze result. Subtracting those values measured little more than the time between two clock reads.</p>
+<p>If I told you that our webcam gaze tracker took 0.00 ms, you’d probably ask where I started the clock. Good question. In our first FaceMesh benchmark, the callback filled in both capture time and result time with <code>performance.now()</code>. Subtracting those values measured little more than two clock reads.</p>
 
 <h2 id="three-times">Timestamp the three events</h2>
 <p>The first event is the capture of the source frame, <var>t</var><sub>c</sub>. The second is the gaze engine emitting its coordinates, <var>t</var><sub>e</sub>. Their difference measures frame-to-result latency. We also record <var>t</var><sub>r</sub>, the <code>requestAnimationFrame</code> callback following the cursor update, to estimate latency up to the rendering pass. Measuring when the display actually emits light takes a separate measurement.</p>
@@ -226,6 +226,8 @@ async function measureFrame&lt;T&gt;(
 
 <h2 id="measurements">Measure again on the same laptop</h2>
 <p>The paper reports four runs from one participant on one laptop, all using <code>presentationTime</code>. FaceMesh+KRR recorded medians of 22.0–22.8 ms and p95 values of 26.8–27.0 ms across the two tasks. The corresponding WebGazer lower bounds were 32.8–34.0 ms at the median and 50.6–52.0 ms at p95. WebGazer's p95 lower bound already exceeds a 50 ms budget in these runs. The numbers illustrate the effect of the measurement method. Comparisons across devices or participants would require repeat runs. <a href="https://arxiv.org/html/2608.11566#S4.SS2">Paper results and Table 1</a></p>
+
+<p>The part of the paper I like discussing is the 50 ms line. Say all you have is a lower bound. At 52 ms you already know the budget has been exceeded. At 48 ms I’d trace the result back to its actual source frame before calling it a pass. That’s why we write the clock source into the CSV. When you put two latency numbers side by side, check where each clock starts. <cite><a href="https://arxiv.org/abs/2608.11566">Measuring Browser Webcam Gaze Honestly</a></cite></p>
 
 <h2 id="try-it">Try adding a known delay</h2>
 <p>In a test environment, add a fixed wait after a frame enters inference and log both timestamps. If adding a 40 ms wait leaves the result close to zero, follow the timestamp through the pipeline and check which frame it belongs to.</p>

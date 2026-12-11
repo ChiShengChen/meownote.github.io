@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>EEG-to-image 的 demo 很容易讓人先看圖。看到一張像樣的貓，我更想知道原本的刺激是什麼，以及打亂 EEG 輸入後，輸出會變成什麼。在 NECOMIMI，我們用不同的對照回答這兩個問題。</p>
+<p>你看 EEG 生成的圖，大概也會先挑一張最像的。我會想拉你回去看受試者原本看的是什麼，再一起猜猜把那段腦波的幾個通道換成雜訊，生成的東西會怎麼變。NECOMIMI 的幾組對照就是為了把這兩件事聊清楚。</p>
 
 <h2 id="four-rows">同一個刺激，四排圖各有用途</h2>
 <p>下面第一排是受試者看過的刺激圖。第二排把刺激圖自己的 CLIP embedding 交給生成器，讓我們看見條件充分時生成器能做什麼。第三排把 EEG embedding 直接交給生成器。第四排先用 diffusion prior 把 EEG embedding 映射到較接近 CLIP 的空間，再用它來生成影像。</p>
@@ -206,6 +206,8 @@
   <figcaption>Chen CS、Chang SH、Liu CW、Pan TM，<cite>Exploring the Potential of Electroencephalography Signal–Based Image Generation Using Diffusion Models: Integrative Framework Combining Mixed Methods and Multimodal Analysis</cite>，JMIR Medical Informatics 2025;13:e72027，原圖 3。<a href="https://medinform.jmir.org/2025/1/e72027">原始出版</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 <p>從第三、四排往回對第一排看，雙階段有時能把場景從一張泛用的風景圖拉回刺激物的類別。可以分別比較類別、構圖和細節。這三件事的好壞可能不同，放大一張成功樣本也很難看出整組輸出有多穩定。</p>
+
+<p>有個分數我會特地翻給你看。論文裡的 CAT score 是對著同一張刺激圖的標籤，逐項看生成圖有沒有保留類別、背景或物件屬性。NERV 的平均分數是 439.7／1,000。想像原圖是停在甲板上的飛機，生成圖留住了飛機，海和甲板卻跑掉了，你就知道為什麼我想把「留住哪個線索」和 FID 的整組影像分布分開看。 <cite><a href="https://medinform.jmir.org/2025/1/e72027">NECOMIMI, Table 3 and the CAT score</a></cite></p>
 
 <h2 id="perturbation">動六個通道，再看整組輸出</h2>
 <p>論文把 O1、O2、Oz、PO3、PO4、POz 的訊號換成高斯雜訊，其他 EEG 通道維持原樣。這些電極位在後頭皮。針對模型做這種輸入擾動，可以直接問它對這組通道有多敏感。<a href="https://medinform.jmir.org/2025/1/e72027">論文擾動實驗與表 5</a></p>

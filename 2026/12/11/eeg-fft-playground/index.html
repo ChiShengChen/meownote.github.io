@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>一段波形看起來亂，頻譜上卻可能有一個很明顯的峰。Neural Playground 的做法是先合成一段已知成分的訊號，再把同一段樣本畫成波形和振幅頻譜。你可以直接改頻帶、節律振幅和雜訊，看看兩張圖各自怎麼變。</p>
+<p>這個 demo 我會先請你盯著一條波形看幾秒。光用眼睛數，可能很難講它每秒振幾次。旁邊的頻譜卻把尖峰畫得很清楚。兩張圖來自同一段合成腦波，你可以邊調頻帶和雜訊，邊看峰怎麼跑。</p>
 
 <h2 id="from-seconds-to-hertz">兩秒的樣本，換成赫茲刻度</h2>
 <p>Demo 以 256 Hz 生成八個合成 EEG 通道，波形保留最近四秒。頻譜只取畫面上選定通道的最近兩秒，共 512 個取樣點。FFT 的相鄰頻率格子間隔是 <code>256 / 512 = 0.5 Hz</code>。每格代表一個頻率，峰的高度則表示這個頻率附近在這一段訊號裡的振幅。</p>
@@ -206,6 +206,8 @@
   <img src="waveform-spectrum.png" width="1200" height="740" alt="同一段 O1 合成訊號的兩秒波形與 FFT 振幅頻譜。頻譜中 8 至 13 Hz 以淺色標示，最大 alpha 峰約在 11 Hz。">
   <figcaption>取 Neural Playground 的 O1 通道，使用預設 alpha 振幅和雜訊，重算同一段兩秒訊號的頻譜。陰影是 demo 使用的 8–13 Hz 區間。</figcaption>
 </figure>
+
+<p>Harris 那篇經典論文有個取捨，我覺得拿這張圖聊最剛好。Hann 窗把頻譜的旁瓣壓低，同時把主瓣拓寬。假如你把同樣的 512 點加窗後補零到 2,048 點，頻率格子會從 0.5 Hz 變成 0.125 Hz，畫出來也會比較細。兩個挨得很近的震盪能不能分開，依然得看原本兩秒的資料和窗函數。 <cite><a href="https://www.scp.byu.edu/docs/pdf/Harris1978windows.pdf">Harris, On the Use of Windows for Harmonic Analysis with the Discrete Fourier Transform (1978)</a></cite></p>
 
 <h2 id="one-change-at-a-time">先改頻帶，再改振幅和雜訊</h2>
 <ol>

@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>第一次量瀏覽器裡的 Webcam 眼動追蹤延遲，我們得到一個太漂亮的數字，中位數只有 0.00 ms。翻開 FaceMesh 的程式才發現，影格擷取時間和眼動結果的送出時間都在同一個 callback 裡用 <code>performance.now()</code> 填入。那行減法量到的，幾乎只有讀兩次時鐘的時間。</p>
+<p>如果我跟你說，這個 Webcam 眼動追蹤只要 0.00 ms，你大概會先問我從哪裡開始計時。這題問對了。我們第一次量 FaceMesh 時，把影格擷取時間和結果送出時間都在同一個 callback 裡用 <code>performance.now()</code> 填入。兩個數字一減，幾乎只量到讀兩次時鐘的時間。</p>
 
 <h2 id="three-times">把時間戳放到對的位置</h2>
 <p>眼動估計可以記下相機擷取來源影格 <var>t</var><sub>c</sub>、引擎送出凝視座標 <var>t</var><sub>e</sub>，以及前端更新游標後進入的下一個 <code>requestAnimationFrame</code> <var>t</var><sub>r</sub>。論文用前兩者的差量影格到結果的延遲。第三個時間戳讓我們估計到瀏覽器繪製前的延遲。若要量到螢幕真正發光的時間，還需要別的量測方法。</p>
@@ -227,6 +227,8 @@ async function measureFrame&lt;T&gt;(
 
 <h2 id="measurements">在同一台筆電上重新量</h2>
 <p>論文的四次測試來自同一位使用者、同一台筆電。全部都使用 <code>presentationTime</code>。FaceMesh+KRR 在兩個任務中的中位數是 22.0–22.8 ms，p95 是 26.8–27.0 ms。WebGazer 的中位數下限是 32.8–34.0 ms，p95 下限是 50.6–52.0 ms。若預算是 50 ms，後者光看下限就已超過。這組數字適合拿來重現量測方法的差異，跨裝置或跨使用者的比較還要做重複測試。<a href="https://arxiv.org/html/2608.11566#S4.SS2">論文結果與表 1</a></p>
+
+<p>論文裡我最想拿來聊的是那條 50 ms 的線。假設你量到的是下限，52 ms 就足以判定超過預算，因為真實延遲至少有那麼長。如果量到 48 ms，我會先追到真正的來源影格，再確認過不過關。這也是為什麼我們把時鐘來源寫進 CSV。看兩個數字之前，先讓自己知道它們是從哪裡開始算的。 <cite><a href="https://arxiv.org/abs/2608.11566">Measuring Browser Webcam Gaze Honestly</a></cite></p>
 
 <h2 id="try-it">刻意慢一點來驗證</h2>
 <p>如果你也有一條影像推論管線，在測試環境固定在同一張影格進入推論後加一段等待，再記錄來源時間和結果時間。若加入 40 ms 的等待後，延遲數字仍長期貼著 0，就順著資料流檢查時間戳究竟在哪裡產生、跟的是哪張影格。</p>

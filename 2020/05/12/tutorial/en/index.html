@@ -229,13 +229,15 @@
 
 
     <div class="post-body" itemprop="articleBody">
-<p>I had been learning Python with a few friends and wanted to write down how I set up Anaconda and Jupyter. These are the steps I used in 2020, with Python 3.7 as the example version.</p>
+<p>If you’ve ever updated packages for project A and come back to find project B broken, you’ll know why I like separate environments. I wrote down this Anaconda and Jupyter setup in 2020 while learning Python with friends. The examples use Python 3.7.</p>
 
 <h1 id="why-anaconda">Why Anaconda?</h1>
 <h2 id="能夠切分n個獨立的乾淨環境">Keep independent Python environments</h2>
 <p>Some projects need older packages and others need newer ones. Anaconda lets me keep a separate environment for each project, including the Python and package versions it expects. That makes development and maintenance easier when projects have different dependencies.</p>
 <h2 id="環境移植與管理方便">Move and manage environments</h2>
 <p>I sometimes want a copy of my current environment for testing or need to move it to another machine. Anaconda can clone an environment on the same machine. I can also export its package configuration to a YAML file to recreate it elsewhere. The distribution bundles many common scientific Python packages, and <code>pip</code> or <code>conda install</code> can fill in the rest.</p>
+
+<p>Speaking of moving to another machine, a <em>GigaScience</em> study actually tried rerunning Python notebooks attached to biomedical papers. It started with 15,817 notebooks with declared dependencies. Of those, 1,203 ran through without errors, and 879 reproduced the original outputs. An environment name is handy on my own laptop. When I hand someone else a notebook, I’d also leave the Python and package versions, where the data goes, and how to run it from the beginning. <cite><a href="https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giad113/7516267">Computational reproducibility of Jupyter notebooks from biomedical publications (2024)</a></cite></p>
 
 <h1 id="anaconda-安裝">Install Anaconda</h1>
 <p>Choose the download for your operating system from <a href="https://www.anaconda.com/products/individual">the Anaconda website</a> and run the installer.</p>

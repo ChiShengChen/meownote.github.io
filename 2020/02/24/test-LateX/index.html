@@ -231,9 +231,7 @@
     
     
     <div class="post-body" itemprop="articleBody">
-<p>今天嘗試用hexo這個框架來架設自己的技術部落格， 從Medium跑來自架hexo的原因主要是雖然Medium的排版很乾淨很舒服，但是她的寫作環境有以下缺點：<br />
-1. 不支援程式碼高亮<br />
-2. 不支援TeX的數學公式渲染</p>
+<p>這篇是我在 2020 年試著從 Medium 搬到 Hexo 時留下的小實驗。那時我想把程式碼和公式直接放進同一篇筆記，就拿一條有編號的公式試版，順便看看文中能不能跳回它。</p>
 <p>在網路上找到一些有關hexo能夠使用TeX語法的文章，於是我也來嘗試看看： <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$$\begin&#123;equation&#125;\label&#123;eq1&#125;</span><br><span class="line">Ｅ＝mc^2</span><br><span class="line">\end&#123;equation&#125;$$</span><br></pre></td></tr></table></figure> 在安裝了mathjax與hexo-renderer-pandoc渲染器之後，上面的LaTeX碼顯示如下： <span class="math display">\[\begin{equation}\label{eq1}
 Ｅ＝mc^2
 \end{equation}\]</span></p>
@@ -245,6 +243,8 @@ a &amp;= b + c \\
   &amp;= h + i
 \end{aligned}
 \end{equation}\]</span></p>
+<p>如果你也遇過原始碼裡有公式，瀏覽器卻只顯示一串 TeX，可以先拆成兩件事來查。Cervone 介紹 MathJax 時把讀入公式和排到網頁上分開。TeX 先被轉成內部的數學表示，再交給輸出模組排版。像我上面的例子，只要先看靜態 HTML 裡有沒有那段 TeX，再看 MathJax 有沒有跑，就比較容易知道問題卡在產生頁面還是瀏覽器渲染。 <cite><a href="https://www.academia.edu/126304231/MathJax_A_Platform_for_Mathematics_on_the_Web">Cervone, MathJax: A Platform for Mathematics on the Web (2012)</a></cite></p>
+
 <p>Hexo的方便之處在於她能夠以markdown來寫文章，且也能將文章輸出，不怕轉移平台/備份時的不便。<br />
 舉例如下：</p>
 <h1 id="等級一標題">等級一標題</h1>

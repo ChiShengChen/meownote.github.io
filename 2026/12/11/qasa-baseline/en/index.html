@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>Replacing part of a time-series Transformer with a quantum circuit lowered the forecast error. I wanted to know how much of the improvement came from the circuit and how much came from narrowing the projection. Comparing QASA with the original Transformer alone changed both factors at once.</p>
+<p>If we were looking at the forecast plots together and the quantum version had a lower error, you might ask, “Did the circuit help, or did narrowing the projection do it?” That’s what sent us back to build a classical control. The first comparison changed both things at once.</p>
 
 <h2 id="value-projection">The bottleneck in the last encoder layer</h2>
 <p>The public QASA benchmark code starts the final layer with standard multi-head self-attention. It then reduces each token vector, feeds it through a circuit with 36 trainable quantum parameters, projects it back to its original width, and applies the feed-forward network. The paper calls the module under comparison the value bottleneck. The classical control puts a comparably small module at the same location to test the contribution of the narrower path.</p>
@@ -209,6 +209,8 @@
 </figure>
 <p>On the chaotic logistic task, QASA lowered mean MAE from 0.373 for the original Transformer to 0.341. The classical bottleneck reached 0.344, and the gap between the two bottleneck variants was within seed variability. The seasonal trend task showed a similar pattern. On the clean damped oscillator, the original Transformer had the lowest mean MAE and QASA had the highest. <a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Table 7</a></p>
 <p>On the real-world ETTh1 dataset, the original Transformer, classical bottleneck, and QASA had MAEs of 0.0718, 0.0621, and 0.0675 under the Table 8 settings. The classical bottleneck also had the lowest MSE. These comparisons support the use of a compact bottleneck for some tasks. They leave any additional forecasting benefit from the circuit unestablished. <a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Table 8</a></p>
+
+<p>Here’s the row I’d point you to in Table 7. On the square wave, QASA took MAE from 0.869 to 0.795, and MSE went from 0.987 to 1.119. Squaring gives large misses more weight. If an occasional big miss matters to you, I’d read both scores, then plot the residuals and see when those misses show up. The jumps in the square wave are a natural place to look first. <cite><a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Quantum Adaptive Self-Attention for Quantum Transformer Models, Table 7</a></cite></p>
 
 <h2 id="try-it">Add a capacity-matched control to your experiment</h2>
 <p>When you replace a module, run the original model, the new module, and a simple replacement at the same location and with a similar parameter budget. Keep the data splits, training budget, and seeds fixed. Report each seed's scores and include a task where you expect the module to matter little. If the simpler replacement catches up, you have a more specific question to investigate about which architectural change helps on which data. <a href="https://github.com/ChiShengChen/QASA">QASA repository</a></p>

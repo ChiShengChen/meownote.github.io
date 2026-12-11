@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>A good-looking image is the first thing I notice in an EEG-to-image demo. When I see a convincing cat, I want to know what the participant actually saw and whether the output changes when useful EEG inputs are disrupted. In NECOMIMI we used different controls to answer those questions.</p>
+<p>When somebody shows me an EEG-generated image, I’m tempted to pick the best-looking one too. Then I want to go back to what the participant actually saw and ask what happens if we disrupt a few channels in that same recording. Those are two of the comparisons we set up in NECOMIMI.</p>
 
 <h2 id="four-rows">Four rows for the same visual stimulus</h2>
 <p>The top row shows the images presented during EEG recording. The second conditions the generator on a CLIP embedding of the original image, which provides a reference for what the generator can do with a rich visual prompt. The third passes an EEG embedding directly to the generator. The fourth first maps the EEG embedding into a CLIP-like representation with a diffusion prior.</p>
@@ -205,6 +205,8 @@
   <figcaption>Chen CS, Chang SH, Liu CW, Pan TM, <cite>Exploring the Potential of Electroencephalography Signal–Based Image Generation Using Diffusion Models: Integrative Framework Combining Mixed Methods and Multimodal Analysis</cite>, JMIR Medical Informatics 2025;13:e72027, Figure 3. <a href="https://medinform.jmir.org/2025/1/e72027">Original publication</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
 </figure>
 <p>Compare the third and fourth rows with the stimuli. The two-stage pipeline sometimes changes a generic landscape into an image closer to the stimulus category. Judge the object category, composition, and details separately. A hand-picked example gives little information about how consistently the pipeline preserves each one.</p>
+
+<p>There’s a score in the paper I’d show you next. CAT checks the generated image against tags for the paired stimulus, including object category, background, and attributes. NERV averaged 439.7 out of 1,000. Imagine the stimulus was a plane on a deck and the generated image kept the plane but lost the deck and sea. That’s the kind of detail I want to see alongside FID’s comparison of the two image distributions. <cite><a href="https://medinform.jmir.org/2025/1/e72027">NECOMIMI, Table 3 and the CAT score</a></cite></p>
 
 <h2 id="perturbation">Perturb six channels and compare the full set</h2>
 <p>We replaced signals from O1, O2, Oz, PO3, PO4, and POz with Gaussian noise and kept the other channels intact. These electrodes sit on the posterior scalp. Perturbing those inputs tests the model's sensitivity to that set of channels. <a href="https://medinform.jmir.org/2025/1/e72027">Perturbation experiment and Table 5</a></p>

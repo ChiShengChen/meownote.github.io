@@ -232,21 +232,16 @@
     
     
     <div class="post-body" itemprop="articleBody">
-<p>個人覺得最簡單白話的版本的流形（manifold）的描述方式如下:</p>
-<ul>
-<li>與局部歐幾里德空間同胚的圖形</li>
-</ul>
-<p>目前關於如何構造拓墣空間看到有幾種切入方式：</p>
-<ul>
-<li><p>先定義什麼是開集（open set）再藉由開集去定義鄰域（Neighbourhood）</p></li>
-<li><p>先定義什麼是鄰域再由鄰域去定義開集</p></li>
-</ul>
-<p>來定義一下<span class="math inline">\(T_2\)</span>空間： <span class="math inline">\(T_2\)</span>空間中任意兩不同點<span class="math inline">\(a\)</span>與<span class="math inline">\(b\)</span>，均有不相交的開鄰域，即存在<span class="math inline">\(U_{\alpha}\)</span>與<span class="math inline">\(U_{\beta}\)</span>，<br />
-<span class="math display">\[\alpha \in U_{\alpha} \; , \;   \beta \in U_{\beta}\]</span> 且 <span class="math display">\[ U_{\alpha}  \cap U_{\beta} = \varnothing\]</span> 所以在<span class="math inline">\(T_2\)</span>空間（一些物理書上習慣稱<span class="math inline">\(T_2\)</span> space為Hausdorff space）中的流形(或者說，流形通常都存在於<span class="math inline">\(T_2\)</span>空間)就具有可分性。</p>
-<p>因此有些書上是利用Hausdorff空間來定義流形：</p>
-<ul>
-<li>實(復)<span class="math inline">\(n\)</span>維流形是一個其中每點都有開鄰域與<span class="math inline">\(R^n\)</span>的開集同胚的Hausdorff空間</li>
-</ul>
+<p>要是我們坐下來聊流形，我會先拿球面比劃一下。球面整體是彎的，挑一點看附近一小片，卻可以用平面上的兩個座標來描述。這裡說「長得像平面」，意思是有一個同胚，把那一小片和歐氏空間的一個開集對起來。</p>
+
+<p>要把這句話說精確，就得先知道「附近」是怎麼定的。我習慣從開集開始，拿包含某個點的開集來說它的開鄰域。你也可以從鄰域系統開始，再用它找出哪些集合是開的。</p>
+
+<p>接著問一個簡單的問題。如果有兩個不同的點，能不能各畫一個互不碰到的開鄰域？能對任意兩點做到這件事的空間叫 Hausdorff，也寫成 <span class="math inline">\(T_2\)</span>。對不同的 <span class="math inline">\(\alpha\)</span> 和 <span class="math inline">\(\beta\)</span>，條件是</p>
+<p><span class="math display">\[\alpha\in U_{\alpha},\quad \beta\in U_{\beta},\qquad U_{\alpha}\cap U_{\beta}=\varnothing.\]</span></p>
+
+<p>對實 <span class="math inline">\(n\)</span> 維流形來說，局部座標取在 <span class="math inline">\(\mathbb{R}^n\)</span> 的開集。複 <span class="math inline">\(n\)</span> 維流形則用 <span class="math inline">\(\mathbb{C}^n\)</span>。講到可微流形時，還要在重疊的地方檢查兩張座標圖之間怎麼換。</p>
+
+<p>Whitney 那篇 1936 年的論文把我會接著問的問題講得很清楚。有了小片的座標，能不能把整個可微流形嵌進一個歐氏空間？他證明了在論文的條件下可以做到。下次聽到「流形像歐氏空間」，我會先問你說的是某一點附近的座標，還是整個東西一起嵌進去。<cite><a href="https://www.math.ucdavis.edu/~saito/data/high-dimensions/whitney-diffmanifolds.pdf#page=2">Whitney, Differentiable Manifolds (1936)</a></cite></p>
     </div>
 
     

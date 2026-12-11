@@ -231,13 +231,15 @@
     
     
     <div class="post-body" itemprop="articleBody">
-<p>最近在和一群朋友學python，於是乎順手記(ㄊㄨㄟ)錄(ㄎㄥ)一下我平常習慣使用的Anaconda與jupyter環境。</p>
+<p>如果你跟我一樣，一台電腦有好幾個 Python 專案，最怕的就是更新 A 專案的套件，回頭發現 B 專案突然跑不起來。這篇是 2020 年我和朋友一起學 Python 時記下的 Anaconda、Jupyter 環境做法，底下以 Python 3.7 當例子。</p>
 <h1 id="why-anaconda">Why Anaconda?</h1>
 <p>首先，Anaconda有幾個好處：</p>
 <h2 id="能夠切分n個獨立的乾淨環境">能夠切分n個獨立的乾淨環境</h2>
 <p>這也是我主要使用Anaconda的原因。例如說如果某些專案就是只適用一些版本比較舊的套件，而有些則是用比較新版本的套件時，Anaconda能夠切出複數個互不干擾的乾淨環境，不會造成套件間版本問題(例如python 2與python 3)的干擾與污染，對於維護與開發專案上較為單純。</p>
 <h2 id="環境移植與管理方便">環境移植與管理方便</h2>
 <p>有時候會有需要複製當前開發環境來做測試、將當前環境移植道別台機器上的情形，為了不要每移植一次就要再重新安裝套件、複製環境上花費太多時間，除了用docker等container技術之外，Anaconda中有提供快速複製環境的相關指令（在同一台機器上），以及當要轉換機器時Anaconda能夠輸出該環境套件的.yml檔，能夠在另一台機器上快速安裝相同的套件。<br> 對於第一次安裝的人來說Anaconda對於常用套件的安裝相對省時：一鍵安裝完90%一般人這一輩子會用到的Python套件，剩下的再用pip install或conda install個別去安裝即可。</p>
+<p>說到換電腦，GigaScience 有篇研究真的去重跑了生醫論文附的 Jupyter notebooks。研究從 15,817 個有宣告依賴的 Python notebooks 開始做自動重跑，最後 1,203 個順利跑完，其中 879 個重現了原來的輸出。我看到這裡的想法是，環境名稱只有在自己的電腦上好認。要把 notebook 交給朋友重跑，我會把 Python 和套件版本、資料放哪、從哪裡開始執行一起留給他。 <cite><a href="https://academic.oup.com/gigascience/article/doi/10.1093/gigascience/giad113/7516267">Computational reproducibility of Jupyter notebooks from biomedical publications (2024)</a></cite></p>
+
 <h1 id="anaconda-安裝">Anaconda 安裝</h1>
 <p>好惹，讓我幹話繼續說，接下來來開始安裝Anaconda吧～ <br> 在<a href="https://www.anaconda.com/products/individual" target="_blank" rel="noopener">這邊</a>網頁按下Download後能夠依照你的工作環境下載對應版本的Anaconda。</p>
 <h1 id="建立新環境">建立新環境</h1>

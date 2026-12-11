@@ -192,7 +192,7 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>我想確認 Browser Agent 找不到輸入框時，真的可以回到出錯的那一步。公開的 eval 裡有一題會去維基百科做搜尋，回傳詞條的第一段。要測到復原，我們在第一次輸入前故意把那一步的主要 selector 換成一個不存在的值。</p>
+<p>玩瀏覽器 agent 時，我最想看的是它找不到輸入框之後會怎樣。剛好有個很普通的測試，請它去維基百科搜尋，回傳詞條第一段。我們故意讓第一次輸入用到一個找不到元素的 selector，看看它有沒有辦法接著做。</p>
 
 <h2 id="state-machine">把動作和驗證拆開</h2>
 <p>這個 agent 會把任務分成幾個明確的狀態。<code>PLAN</code> 決定要做哪些步驟，<code>LOCATE</code> 找到該步的頁面元素，<code>ACT</code> 執行動作，<code>VERIFY</code> 從更新後的頁面確認預期的變化。遇到故障時，<code>DIAGNOSE</code> 判斷原因，決定需要重新定位、重試，還是結束。這樣一條執行紀錄可以看出 agent 卡在哪裡，以及它重做的是哪一步。<a href="https://github.com/ChiShengChen/whaleforce-llm-test/blob/main/docs/adr/ADR-001-state-machine-over-react.md">狀態機設計紀錄</a></p>
@@ -205,6 +205,8 @@
   <img src="recovery-flow.png" width="1200" height="490" alt="先規劃、定位與執行。首次定位器故障時，診斷並重新定位，重新執行後驗證頁面和輸出。">
   <figcaption>這個故障案例在第一次 <code>TYPE</code> 動作受阻後回到定位，再執行並驗證。</figcaption>
 </figure>
+
+<p>如果你要設計自己的評測，可以翻 Zhou 等人的 WebArena。它會寫驗證器去檢查任務結束後的結果，例如指定的 repo 裡是否真的出現要求的內容。兩個 agent 就算點了不同的地方，只要達到同一個目標，都有機會過關。我們這題再查一次執行紀錄，確定它真的碰到故障、重新找元素，最後才回到想要的結果。 <cite><a href="https://arxiv.org/abs/2307.13854">Zhou et al., WebArena (ICLR 2024)</a></cite></p>
 
 <h2 id="fault-injection">只讓第一個 TYPE 故障一次</h2>
 <p>測試執行器按 job ID 註冊故障，在 <code>LOCATE</code> 後插入一個壞的主要 selector。因為只注入一次，第二次定位可以依當前頁面的內容找新的輸入框，並避開上一個 selector。公開紀錄中的這一輪在第 2 步觸發，辨識為 <code>stale_selector</code>，經過一次復原後完成。<a href="https://github.com/ChiShengChen/whaleforce-llm-test/blob/main/docs/VERIFICATION.md#12-third-eval-pass--expanded-set-15-cases--deterministic-recovery-test-2026-05-21">驗證紀錄</a></p>
