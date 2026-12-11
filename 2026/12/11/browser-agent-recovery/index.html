@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-tw">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 4.2.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/meownote.github.io/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/meownote.github.io/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/meownote.github.io/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/meownote.github.io/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/meownote.github.io/css/main.css">
+
+
+<link rel="stylesheet" href="/meownote.github.io/lib/font-awesome/css/font-awesome.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="用一個故意失效的定位器，驗證 agent 從診斷、重新定位到完成任務的路徑。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Browser Agent 卡在半路，我怎麼讓它接著跑？">
+<meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/browser-agent-recovery/">
+<meta property="og:site_name" content="隨藝喵一下">
+<meta property="og:description" content="用一個故意失效的定位器，驗證 agent 從診斷、重新定位到完成任務的路徑。">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/browser-agent-recovery/recovery-flow.png">
+<meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:author" content="Michael Chen">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/browser-agent-recovery/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome: false,
+    isPost: true
+  };
+</script>
+
+  <title>Browser Agent 卡在半路，我怎麼讓它接著跑？ | 隨藝喵一下</title>
+
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+  <style>
+    .sidebar-inner { opacity: 1; }
+    .post-body figure:not(.highlight) { margin-inline: 0; }
+    .post-body figure img { height: auto; }
+  </style>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <div>
+      <a href="/meownote.github.io/" class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">隨藝喵一下</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+        <p class="site-subtitle">各種隨筆亂書，希望能至少週更</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+<nav class="site-nav">
+
+  <ul id="menu" class="menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/meownote.github.io/" rel="section"><i class="fa fa-fw fa-home"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/meownote.github.io/about/" rel="section"><i class="fa fa-fw fa-user"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/meownote.github.io/tags/" rel="section"><i class="fa fa-fw fa-tags"></i>Tags<span class="badge">4</span></a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/meownote.github.io/categories/" rel="section"><i class="fa fa-fw fa-th"></i>Categories<span class="badge">0</span></a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/meownote.github.io/archives/" rel="section"><i class="fa fa-fw fa-archive"></i>Archives<span class="badge">9</span></a>
+
+  </li>
+  </ul>
+
+</nav>
+</div>
+    </header>
+
+
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+
+
+          <div class="content">
+
+
+  <div class="posts-expand">
+
+
+
+  <article itemscope itemtype="https://schema.org/Article" class="post-block" lang="zh-tw">
+    <link itemprop="mainEntityOfPage" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/browser-agent-recovery/">
+    <span hidden itemprop="author" itemscope itemtype="https://schema.org/Person">
+      <meta itemprop="name" content="Michael Chen">
+    </span>
+    <header class="post-header">
+      <h1 class="post-title" itemprop="name headline">Browser Agent 卡在半路，我怎麼讓它接著跑？</h1>
+      <div class="post-meta">
+        <span class="post-meta-item">
+          <span class="post-meta-item-icon"><i class="fa fa-calendar-o" aria-hidden="true"></i></span>
+          <time itemprop="datePublished" datetime="2026-12-11">2026-12-11</time>
+        </span>
+      </div>
+    </header>
+    <div class="post-body" itemprop="articleBody">
+<p>我想確認 Browser Agent 找不到輸入框時，真的可以回到出錯的那一步。公開的 eval 裡有一題會去維基百科做搜尋，回傳詞條的第一段。要測到復原，我們在第一次輸入前故意把那一步的主要 selector 換成一個不存在的值。</p>
+
+<h2 id="state-machine">把動作和驗證拆開</h2>
+<p>這個 agent 會把任務分成幾個明確的狀態。<code>PLAN</code> 決定要做哪些步驟，<code>LOCATE</code> 找到該步的頁面元素，<code>ACT</code> 執行動作，<code>VERIFY</code> 從更新後的頁面確認預期的變化。遇到故障時，<code>DIAGNOSE</code> 判斷原因，決定需要重新定位、重試，還是結束。這樣一條執行紀錄可以看出 agent 卡在哪裡，以及它重做的是哪一步。<a href="https://github.com/ChiShengChen/whaleforce-llm-test/blob/main/docs/adr/ADR-001-state-machine-over-react.md">狀態機設計紀錄</a></p>
+<figure>
+  <img src="recovery-flow.png" width="1200" height="490" alt="先規劃、定位與執行。首次定位器故障時，診斷並重新定位，重新執行後驗證頁面和輸出。">
+  <figcaption>這個故障案例在第一次 <code>TYPE</code> 動作受阻後回到定位，再執行並驗證。</figcaption>
+</figure>
+
+<h2 id="fault-injection">只讓第一個 TYPE 故障一次</h2>
+<p>測試執行器按 job ID 註冊故障，在 <code>LOCATE</code> 後插入一個壞的主要 selector。因為只注入一次，第二次定位可以依當前頁面的內容找新的輸入框，並避開上一個 selector。公開紀錄中的這一輪在第 2 步觸發，辨識為 <code>stale_selector</code>，經過一次復原後完成。<a href="https://github.com/ChiShengChen/whaleforce-llm-test/blob/main/docs/VERIFICATION.md#12-third-eval-pass--expanded-set-15-cases--deterministic-recovery-test-2026-05-21">驗證紀錄</a></p>
+<p>我會把這類測試寫成幾項可檢查的斷言。這一題確認故障注入實際觸發、系統記下 <code>stale_selector</code>、至少走過一次復原，而且任務成功，輸出含有 <code>Bohr</code>。最後一項是這個 fixture 的基本內容檢查。若用途需要逐字正確，可以用固定的本機網頁比對整段文字。</p>
+<p>一次成功的注入測試，回答的是「這條復原路徑走得通嗎」。要估計自然情況下的復原率，要另外看沒有注入故障的任務。碰到可能已經生效的操作，還要先查頁面或後端狀態，才知道重試會不會重複執行。</p>
+
+<h2 id="try-it">在自己的測試頁面做一個失效的定位器</h2>
+<p>做一個只有搜尋框和結果的本機 fixture。讓第一輪 <code>LOCATE</code> 返回不存在的 selector，第二輪回到正常定位。測試同時檢查 trace 的故障、診斷與復原順序，再比對最後輸出。這樣即使一般搜尋題一直通過，測試仍確定有走到那條復原路徑。<a href="https://github.com/ChiShengChen/whaleforce-llm-test/blob/main/task1_browser_agent/eval/eval_set.yaml">實際評測案例</a></p>
+    </div>
+    <footer class="post-footer">
+      <nav class="post-nav" aria-label="相鄰文章">
+        <div class="post-nav-item"><a rel="prev" href="/meownote.github.io/2026/12/11/eeg-fft-playground/"><i class="fa fa-chevron-left" aria-hidden="true"></i> 從一段合成腦波，看懂 FFT 頻譜上的尖峰</a></div>
+        <div class="post-nav-item"><a rel="next" href="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/">EEG 生成的圖很像，該怎麼知道模型抓到了什麼？ <i class="fa fa-chevron-right" aria-hidden="true"></i></a></div>
+      </nav>
+    </footer>
+  </article>
+
+
+
+
+  </div>
+
+
+          </div>
+
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let activeClass = CONFIG.comments.activeClass;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+
+
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#state-machine"><span class="nav-number">1.</span> <span class="nav-text">把動作和驗證拆開</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#fault-injection"><span class="nav-number">2.</span> <span class="nav-text">只讓第一個 TYPE 故障一次</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#try-it"><span class="nav-number">3.</span> <span class="nav-text">在自己的測試頁面做一個失效的定位器</span></a></li></ol></div>
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Ｍichael Chen</p>
+  <div class="site-description" itemprop="description">隨藝喵一下</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/meownote.github.io/archives/">
+
+          <span class="site-state-item-count">9</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/ChiShengChen" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;ChiShengChen" rel="noopener" target="_blank"><i class="fa fa-fw fa-github"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:m50816m50816@gmail.com" title="E-Mail → mailto:m50816m50816@gmail.com" rel="noopener" target="_blank"><i class="fa fa-fw fa-envelope"></i>E-Mail</a>
+      </span>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+
+
+<div class="copyright">
+
+  &copy;
+  <span itemprop="copyrightYear">2020</span>
+  <span class="with-love">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Ｍichael Chen</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-area-chart"></i>
+    </span>
+      <span class="post-meta-item-text">Symbols count total: </span>
+    <span title="Symbols count total">4.7k</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span class="post-meta-item-text">Reading time total &asymp;</span>
+    <span title="Reading time total">11 mins.</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> v4.2.0
+  </div>
+  <span class="post-meta-divider">|</span>
+  <div class="theme-info">Theme – <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> v7.7.1
+  </div>
+
+
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="Total Visitors">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="Total Views">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+
+
+  <script color='0,0,255' opacity='0.5' zIndex='-1' count='199' src="/meownote.github.io/lib/canvas-nest/canvas-nest.min.js"></script>
+  <script src="/meownote.github.io/lib/anime.min.js"></script>
+  <script src="/meownote.github.io/lib/velocity/velocity.min.js"></script>
+  <script src="/meownote.github.io/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/meownote.github.io/js/utils.js"></script>
+
+<script src="/meownote.github.io/js/motion.js"></script>
+
+
+<script src="/meownote.github.io/js/schemes/pisces.js"></script>
+
+
+<script src="/meownote.github.io/js/next-boot.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+  if (typeof MathJax === 'undefined') {
+    window.MathJax = {
+      tex: {
+        inlineMath: {'[+]': [['$', '$']]},
+        tags: 'ams'
+      },
+      options: {
+        renderActions: {
+          findScript: [10, doc => {
+            document.querySelectorAll('script[type^="math/tex"]').forEach(node => {
+              const display = !!node.type.match(/; *mode=display/);
+              const math = new doc.options.MathItem(node.textContent, doc.inputJax[0], display);
+              const text = document.createTextNode('');
+              node.parentNode.replaceChild(text, node);
+              math.start = {node: text, delim: '', n: 0};
+              math.end = {node: text, delim: '', n: 0};
+              doc.math.push(math);
+            });
+          }, '', false],
+          insertedScript: [200, () => {
+            document.querySelectorAll('mjx-container').forEach(node => {
+              let target = node.parentNode;
+              if (target.nodeName.toLowerCase() === 'li') {
+                target.parentNode.classList.add('has-jax');
+              }
+            });
+          }, '', false]
+        }
+      }
+    };
+    (function () {
+      var script = document.createElement('script');
+      script.src = '//cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+      script.defer = true;
+      document.head.appendChild(script);
+    })();
+  } else {
+    MathJax.startup.document.state(0);
+    MathJax.texReset();
+    MathJax.typeset();
+  }
+</script>
+
+
+
+
+
+</body>
+</html>
