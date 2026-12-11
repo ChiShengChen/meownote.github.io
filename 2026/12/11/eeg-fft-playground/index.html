@@ -188,6 +188,11 @@
 <h2 id="from-seconds-to-hertz">兩秒的樣本，換成赫茲刻度</h2>
 <p>Demo 以 256 Hz 生成八個合成 EEG 通道，波形保留最近四秒。頻譜只取畫面上選定通道的最近兩秒，共 512 個取樣點。FFT 的相鄰頻率格子間隔是 <code>256 / 512 = 0.5 Hz</code>。每格代表一個頻率，峰的高度則表示這個頻率附近在這一段訊號裡的振幅。</p>
 <p>程式先去掉這 512 點的線性趨勢，再乘上 Hann 視窗，接著計算經振幅校正的單邊 FFT。Hann 視窗會降低截取邊界造成的頻譜洩漏。代價是單一頻率的主瓣會變寬。0.5 Hz 是格點間距，能否分開兩個鄰近的震盪，還取決於視窗長度、窗函數和雜訊。<a href="https://github.com/ChiShengChen/ChiShengChen.github.io/blob/main/playground/core/math.js">頻譜實作</a></p>
+<figure id="architecture" aria-describedby="architecture-caption">
+  <img src="fft-architecture.png" width="960" height="900" loading="lazy" alt="合成 EEG 每秒各取樣 256 點，共八個通道。環形緩衝區的四秒資料用來顯示波形，頻譜只取所選通道最新兩秒，去趨勢、加 Hann 視窗、做 FFT，產生以微伏為單位的單邊振幅頻譜。">
+  <figcaption id="architecture-caption">波形和頻譜從同一個環形緩衝區讀取資料，使用的通道數和時間窗各有不同。 <a href="https://github.com/ChiShengChen/ChiShengChen.github.io/blob/main/playground/modes/neural.js">架構來源</a> · <a href="fft-architecture.png">開啟大圖</a></figcaption>
+</figure>
+
 <figure>
   <img src="waveform-spectrum.png" width="1200" height="740" alt="同一段 O1 合成訊號的兩秒波形與 FFT 振幅頻譜。頻譜中 8 至 13 Hz 以淺色標示，最大 alpha 峰約在 11 Hz。">
   <figcaption>取 Neural Playground 的 O1 通道，使用預設 alpha 振幅和雜訊，重算同一段兩秒訊號的頻譜。陰影是 demo 使用的 8–13 Hz 區間。</figcaption>

@@ -185,9 +185,14 @@
     <div class="post-body" itemprop="articleBody">
 <p>在時間序列 Transformer 裡換上一個量子電路，預測誤差變小了。這時我想知道，改善有多少來自電路的運算，又有多少來自較窄的投影。只有原版 Transformer 和 QASA 兩條線時，這兩個改動是一起發生的。</p>
 
-<h2 id="value-projection">只換掉一個 value projection</h2>
-<p>在 self-attention 裡，query 和 key 決定要從哪些位置取資訊，value 則是被加權取出的內容。QASA 在最後一個 encoder 層的 value 路徑放入一個含 36 個可訓練量子參數的電路。這個設計也縮小了 value 映射的有效容量，讓我們需要一個同樣精簡的對照。</p>
-<p>經典對照用 rank-2 映射加上 <code>tanh</code>，在該模組使用 40 個可訓練參數。兩個模型總參數量分別為 201,409 和 201,405。比較時固定其餘架構、訓練流程和種子。這樣可以把問題縮小到同一位置的兩種 compact value map，而經典映射和量子電路仍各有自己的運算形式。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文第 4.3 節</a></p>
+<h2 id="value-projection">最後一層的特徵瓶頸</h2>
+<p>公開的 QASA benchmark 程式先在最後一層執行標準多頭自注意力，接著把每個 token 的向量降維，送入含 36 個可訓練量子參數的電路，再升回原維度並接前饋網路。論文稱比較中的這個模組為 value bottleneck。為了測試較窄的特徵路徑本身有多少影響，實驗再加入同位置的經典對照。</p>
+<p>經典對照用 rank-2 映射加上 <code>tanh</code>，在該模組使用 40 個可訓練參數。經典對照和 QASA 的總參數量分別為 201,409 和 201,405。比較時固定其餘架構、訓練流程和種子。這樣可以在同一位置比較兩種容量接近的特徵瓶頸。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文第 4.3 節</a></p>
+
+<figure id="architecture" aria-describedby="architecture-caption">
+  <img src="qasa-architecture.png" width="960" height="1035" loading="lazy" alt="時間序列經過嵌入與三層標準編碼器。最後一層先做多頭自注意力，再對每個 token 使用 36 參數的量子電路或 40 參數的經典低秩映射，接前饋網路。取最後一個 token 的線性輸出作為下一步預測。">
+  <figcaption id="architecture-caption">最後一層的兩條分支分別代表 QASA 和經典對照兩次實驗。箭頭順序依公開的 benchmark 實作。 <a href="https://github.com/ChiShengChen/QASA/blob/d46d421a7809bc9fb86a4ae7883c3c100b06c070/experiments/run_qasa_benchmark.py#L115">架構來源</a> · <a href="qasa-architecture.png">開啟大圖</a></figcaption>
+</figure>
 
 <h2 id="compare-results">三個模型一起看</h2>
 <figure>
@@ -195,7 +200,7 @@
   <figcaption>同一實驗協定下的兩個合成任務。數字是 5 個種子的平均 MAE。資料來自論文表 7。</figcaption>
 </figure>
 <p>在混沌 logistic 任務上，QASA 的平均 MAE 從原版的 0.373 降到 0.341。加上經典瓶頸後得到 0.344，和 QASA 的差距落在種子變異內。季節趨勢任務也看到類似的情形。換成乾淨的阻尼振盪序列，原版 Transformer 的平均 MAE 最低，QASA 的最高。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文表 7</a></p>
-<p>真實資料 ETTh1 的案例也值得一起看。表 8 的那次設定下，原版、經典瓶頸和 QASA 的 MAE 分別為 0.0718、0.0621 和 0.0675。經典瓶頸在同一設定下也有最低的 MSE。這些結果支持精簡 value projection 在部分任務上有用，量子實作在這組對照中帶來的額外預測收益則未獲證實。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文表 8</a></p>
+<p>真實資料 ETTh1 的案例也值得一起看。表 8 的那次設定下，原版、經典瓶頸和 QASA 的 MAE 分別為 0.0718、0.0621 和 0.0675。經典瓶頸在同一設定下也有最低的 MSE。這些結果支持精簡的特徵瓶頸在部分任務上有用，量子實作在這組對照中帶來的額外預測收益則未獲證實。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文表 8</a></p>
 
 <h2 id="try-it">把對照加進自己的實驗</h2>
 <p>下次換掉模型裡某個模組，可以把原版、新模組、同位置且容量接近的簡單替代方案一起跑。固定資料切分、訓練預算和種子，保留每個種子的分數，再挑一個理論上不太需要新模組的任務當對照。如果精簡替代方案也追上新模組，接下來就能研究是哪個架構改動在什麼資料上有效。<a href="https://github.com/ChiShengChen/QASA">QASA 程式碼</a></p>
@@ -262,7 +267,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#value-projection"><span class="nav-number">1.</span> <span class="nav-text">只換掉一個 value projection</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#compare-results"><span class="nav-number">2.</span> <span class="nav-text">三個模型一起看</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#try-it"><span class="nav-number">3.</span> <span class="nav-text">把對照加進自己的實驗</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#value-projection"><span class="nav-number">1.</span> <span class="nav-text">最後一層的特徵瓶頸</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#compare-results"><span class="nav-number">2.</span> <span class="nav-text">三個模型一起看</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#try-it"><span class="nav-number">3.</span> <span class="nav-text">把對照加進自己的實驗</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

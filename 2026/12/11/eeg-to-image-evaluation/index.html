@@ -187,6 +187,11 @@
 
 <h2 id="four-rows">同一個刺激，四排圖各有用途</h2>
 <p>下面第一排是受試者看過的刺激圖。第二排把刺激圖自己的 CLIP embedding 交給生成器，讓我們看見條件充分時生成器能做什麼。第三排把 EEG embedding 直接交給生成器。第四排先用 diffusion prior 把 EEG embedding 映射到較接近 CLIP 的空間，再用它來生成影像。</p>
+<figure id="architecture" aria-describedby="architecture-caption">
+  <img src="necomimi-architecture.png" width="960" height="804" loading="lazy" alt="NERV 把多通道 EEG 編成 embedding。單階段直接送入 IP-Adapter，雙階段先經過 diffusion prior 取得類 CLIP embedding。兩者都透過 IP-Adapter 讓 SDXL Turbo 依條件生成圖片。">
+  <figcaption id="architecture-caption">兩條 EEG 推論路徑共用 IP-Adapter 和 SDXL Turbo。原論文圖 3 的原始刺激圖另作為參考條件。 <a href="https://medinform.jmir.org/2025/1/e72027">架構來源</a> · <a href="necomimi-architecture.png">開啟大圖</a></figcaption>
+</figure>
+
 <figure>
   <img src="necomimi-figure-3.jpg" width="800" height="467" alt="原始刺激圖、由刺激圖 CLIP embedding 生成的圖、單階段 EEG 生成圖、雙階段 EEG 生成圖的四排比較。">
   <figcaption>Chen CS、Chang SH、Liu CW、Pan TM，<cite>Exploring the Potential of Electroencephalography Signal–Based Image Generation Using Diffusion Models: Integrative Framework Combining Mixed Methods and Multimodal Analysis</cite>，JMIR Medical Informatics 2025;13:e72027，原圖 3。<a href="https://medinform.jmir.org/2025/1/e72027">原始出版</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>

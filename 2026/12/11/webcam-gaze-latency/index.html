@@ -211,6 +211,11 @@ async function measureFrame&lt;T&gt;(
 <p>FaceMesh+KRR 按順序處理影格，每張送進引擎的影格會產出一筆對應結果，因此可以在送入時把時間戳放進 FIFO，結果出來時取回。若管線會跳過影格或讓結果亂序回來，就要把影格 ID 隨資料一起送，才能知道哪個時間戳屬於哪個結果。</p>
 <p>WebGazer 的 API 沒有公開這層配對。我們改用結果出來前最近觀察到的影格時間。那張影格可能比真正的來源更新，所以兩個時間一減，只能報下限。</p>
 
+<figure id="architecture" aria-describedby="architecture-caption">
+  <img src="webcam-architecture.png" width="960" height="790" loading="lazy" alt="Webcam 影格透過 rVFC 取時。FaceMesh + KRR 經 FIFO 對回來源影格，WebGazer 用最近影格給出下限。兩者的凝視事件送入同一套基準測試工具，記錄 rAF 並匯出 CSV。">
+  <figcaption id="architecture-caption">兩條路徑在凝視事件匯合，由同一套工具記錄時間戳、游標更新與時鐘來源。 <a href="https://arxiv.org/html/2608.11566">架構來源</a> · <a href="webcam-architecture.png">開啟大圖</a></figcaption>
+</figure>
+
 <h2 id="measurements">在同一台筆電上重新量</h2>
 <p>論文的四次測試來自同一位使用者、同一台筆電。全部都使用 <code>presentationTime</code>。FaceMesh+KRR 在兩個任務中的中位數是 22.0–22.8 ms，p95 是 26.8–27.0 ms。WebGazer 的中位數下限是 32.8–34.0 ms，p95 下限是 50.6–52.0 ms。若預算是 50 ms，後者光看下限就已超過。這組數字適合拿來重現量測方法的差異，跨裝置或跨使用者的比較還要做重複測試。<a href="https://arxiv.org/html/2608.11566#S4.SS2">論文結果與表 1</a></p>
 

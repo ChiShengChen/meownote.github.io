@@ -187,6 +187,11 @@
 
 <h2 id="state-machine">把動作和驗證拆開</h2>
 <p>這個 agent 會把任務分成幾個明確的狀態。<code>PLAN</code> 決定要做哪些步驟，<code>LOCATE</code> 找到該步的頁面元素，<code>ACT</code> 執行動作，<code>VERIFY</code> 從更新後的頁面確認預期的變化。遇到故障時，<code>DIAGNOSE</code> 判斷原因，決定需要重新定位、重試，還是結束。這樣一條執行紀錄可以看出 agent 卡在哪裡，以及它重做的是哪一步。<a href="https://github.com/ChiShengChen/whaleforce-llm-test/blob/main/docs/adr/ADR-001-state-machine-over-react.md">狀態機設計紀錄</a></p>
+<figure id="architecture" aria-describedby="architecture-caption">
+  <img src="browser-agent-architecture.png" width="960" height="845" loading="lazy" alt="任務送給 AgentRunner，評測可額外登記故障。AgentRunner 呼叫 Playwright 操作頁面和取得快照，用 LLM gateway 做規劃、定位、驗證與診斷，並讓前端和檢查器讀取步驟事件或保存的證據。">
+  <figcaption id="architecture-caption">狀態機負責調度與復原。步驟事件透過 SSE 送往前端，檢查器可回看截圖和 DOM 快照。 <a href="https://github.com/ChiShengChen/whaleforce-llm-test/tree/main/task1_browser_agent">架構來源</a> · <a href="browser-agent-architecture.png">開啟大圖</a></figcaption>
+</figure>
+
 <figure>
   <img src="recovery-flow.png" width="1200" height="490" alt="先規劃、定位與執行。首次定位器故障時，診斷並重新定位，重新執行後驗證頁面和輸出。">
   <figcaption>這個故障案例在第一次 <code>TYPE</code> 動作受阻後回到定位，再執行並驗證。</figcaption>
