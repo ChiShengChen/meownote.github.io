@@ -1,0 +1,54 @@
+.paper-flow ol {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.paper-flow li {
+  align-items: center;
+  background: var(--card-bg-color, #f4f7f9);
+  border: 1px solid #8798a4;
+  border-radius: .45rem;
+  display: flex;
+  flex: 1 1 0;
+  font-size: .875rem;
+  justify-content: center;
+  line-height: 1.4;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: .6rem;
+  position: relative;
+  text-align: center;
+}
+
+.paper-flow li + li::before {
+  border-right: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  content: "";
+  height: .45rem;
+  left: -.95rem;
+  position: absolute;
+  top: calc(50% - .225rem);
+  transform: rotate(45deg);
+  width: .45rem;
+}
+
+.paper-flow figcaption {
+  font-size: .875rem;
+  margin-top: .65rem;
+  text-align: start;
+}
+
+@media (max-width: 600px) {
+  .paper-flow ol {
+    flex-direction: column;
+  }
+
+  .paper-flow li + li::before {
+    left: calc(50% - .225rem);
+    top: -.98rem;
+    transform: rotate(135deg);
+  }
+}

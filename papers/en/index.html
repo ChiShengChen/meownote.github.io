@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+<meta name="theme-color" content="#222">
+<meta name="generator" content="Hexo 4.2.0">
+  <link rel="apple-touch-icon" sizes="180x180" href="/meownote.github.io/images/apple-touch-icon-next.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/meownote.github.io/images/favicon-32x32-next.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/meownote.github.io/images/favicon-16x16-next.png">
+  <link rel="mask-icon" href="/meownote.github.io/images/logo.svg" color="#222">
+
+<link rel="stylesheet" href="/meownote.github.io/css/main.css">
+
+
+<link rel="stylesheet" href="/meownote.github.io/lib/font-awesome/css/font-awesome.min.css">
+
+<script id="hexo-configurations">
+    var NexT = window.NexT || {};
+    var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+  </script>
+
+  <meta name="description" content="Each note picks up a result or a research question, with the paper at the end. Start wherever you’re curious.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paper notes">
+<meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/papers/en/">
+<meta property="og:site_name" content="隨藝喵一下">
+<meta property="og:description" content="Each note picks up a result or a research question, with the paper at the end. Start wherever you’re curious.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="article:author" content="Ｍichael Chen">
+<meta name="twitter:card" content="summary">
+
+<link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/papers/en/">
+<link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/papers/">
+<link rel="alternate" hreflang="en" href="https://chishengchen.github.io/meownote.github.io/papers/en/">
+<link rel="alternate" hreflang="x-default" href="https://chishengchen.github.io/meownote.github.io/papers/">
+
+
+<script id="page-configurations">
+  // https://hexo.io/docs/variables.html
+  CONFIG.page = {
+    sidebar: "",
+    isHome: false,
+    isPost: false
+  };
+</script>
+
+  <title>Paper notes | 隨藝喵一下</title>
+
+
+
+
+
+
+
+  <noscript>
+  <style>
+  .use-motion .brand,
+  .use-motion .menu-item,
+  .sidebar-inner,
+  .use-motion .post-block,
+  .use-motion .pagination,
+  .use-motion .comments,
+  .use-motion .post-header,
+  .use-motion .post-body,
+  .use-motion .collection-header { opacity: initial; }
+
+  .use-motion .site-title,
+  .use-motion .site-subtitle {
+    opacity: initial;
+    top: initial;
+  }
+
+  .use-motion .logo-line-before i { left: initial; }
+  .use-motion .logo-line-after i { right: initial; }
+  </style>
+</noscript>
+
+  <style>
+    .sidebar-inner { opacity: 1; }
+    .post-body figure:not(.highlight) { margin-inline: 0; }
+    .post-body figure img { height: auto; }
+  </style>
+  <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage">
+  <div class="container">
+    <div class="headband"></div>
+
+    <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+      <div class="header-inner"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="Toggle navigation bar">
+      <span class="toggle-line toggle-line-first"></span>
+      <span class="toggle-line toggle-line-middle"></span>
+      <span class="toggle-line toggle-line-last"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <div>
+      <a href="/meownote.github.io/" class="brand" rel="start">
+        <span class="logo-line-before"><i></i></span>
+        <span class="site-title">隨藝喵一下</span>
+        <span class="logo-line-after"><i></i></span>
+      </a>
+    </div>
+        <p class="site-subtitle">各種隨筆亂書，希望能至少週更</p>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger">
+    </div>
+  </div>
+</div>
+
+
+<nav class="site-nav">
+
+  <ul id="menu" class="menu">
+        <li class="menu-item menu-item-home">
+
+    <a href="/meownote.github.io/" rel="section"><i class="fa fa-fw fa-home"></i>Home</a>
+
+  </li>
+        <li class="menu-item menu-item-about">
+
+    <a href="/meownote.github.io/about/" rel="section"><i class="fa fa-fw fa-user"></i>About</a>
+
+  </li>
+        <li class="menu-item menu-item-tags">
+
+    <a href="/meownote.github.io/tags/" rel="section"><i class="fa fa-fw fa-tags"></i>Tags<span class="badge">4</span></a>
+
+  </li>
+        <li class="menu-item menu-item-categories">
+
+    <a href="/meownote.github.io/categories/" rel="section"><i class="fa fa-fw fa-th"></i>Categories<span class="badge">3</span></a>
+
+  </li>
+        <li class="menu-item menu-item-papers">
+
+    <a href="/meownote.github.io/papers/en/" rel="section" aria-current="page"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>Papers</a>
+
+  </li>
+        <li class="menu-item menu-item-archives">
+
+    <a href="/meownote.github.io/archives/" rel="section"><i class="fa fa-fw fa-archive"></i>Archives<span class="badge">58</span></a>
+
+  </li>
+  </ul>
+
+</nav>
+</div>
+    </header>
+
+
+  <div class="back-to-top">
+    <i class="fa fa-arrow-up"></i>
+    <span>0%</span>
+  </div>
+
+
+    <main class="main">
+      <div class="main-inner">
+        <div class="content-wrap">
+
+
+          <div class="content">
+
+  <div class="posts-expand">
+    <div class="post-block">
+      <header class="post-header">
+        <h1 class="post-title">Paper notes</h1>
+        <nav class="post-language-switch" aria-label="Article language">
+        <a href="/meownote.github.io/papers/" lang="zh-TW" hreflang="zh-TW">繁體中文</a>
+        <a href="/meownote.github.io/papers/en/" lang="en" hreflang="en" aria-current="page">English</a>
+      </nav>
+      </header>
+      <div class="post-body">
+<p>Each note picks up a result or a research question, with the paper at the end. Start wherever you’re curious.</p>
+<nav aria-label="Jump to a topic"><a href="#clinical">Clinical AI and brain signals</a> · <a href="#timeseries">Time series and financial machine learning</a> · <a href="#quantum">Quantum machine learning</a> · <a href="#vision">Computer vision</a> · <a href="#dh">Digital humanities</a> · <a href="#physics">Physics</a> · <a href="#thesis">Master’s thesis</a></nav>
+
+<section aria-labelledby="clinical">
+<h2 id="clinical">Clinical AI and brain signals</h2>
+<ul>
+<li><a href="/meownote.github.io/2026/12/11/webcam-gaze-latency/en/" class="paper-article-link">Why did my webcam gaze tracker report 0 ms?</a><br><small>Measuring Browser Webcam Gaze Honestly: A Capture-Clock Methodology and Open Reference Implementation</small></li>
+<li><a href="/meownote.github.io/2026/12/11/brain-mri-continual-learning/en/" class="paper-article-link">Can an MRI model learn brain age and still find tumors?</a><br><small>Few-Shot Continual Learning for 3D Brain MRI with Frozen Foundation Models</small></li>
+<li><a href="/meownote.github.io/2026/12/11/eit-physical-correction/en/" class="paper-article-link">Does that sharp EIT image agree with the electrodes?</a><br><small>Dual-diffusion with Physical Correction for EIT Image Reconstruction</small></li>
+<li><a href="/meownote.github.io/2026/12/11/eit-sensitivity-prior/en/" class="paper-article-link">Learning what the EIT electrodes are sensitive to</a><br><small>Unsupervised Sensitivity Prior Generation With Diffusion Model for EIT Image Reconstruction</small></li>
+<li><a href="/meownote.github.io/2026/12/11/surgical-gauze-tracking/en/" class="paper-article-link">Why put surgical gauze detections on a timeline?</a><br><small>Detection and tracking of a gauze sponge in minimally invasive surgery using a YOLO and R-CNN based model</small></li>
+<li><a href="/meownote.github.io/2026/12/11/large-cognition-model/en/" class="paper-article-link">How LCM looks at both time and frequency in EEG</a><br><small>Large cognition model: Towards pretrained EEG foundation model</small></li>
+<li><a href="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/en/" class="paper-article-link">What did an EEG-to-image model actually pick up?</a><br><small>Exploring the potential of electroencephalography signal-based image generation using diffusion models: Integrative framework combining mixed methods and multimodal analysis</small></li>
+<li><a href="/meownote.github.io/2026/12/11/chinese-eeg-to-text/en/" class="paper-article-link">What words survive when EEG is mapped to Chinese text?</a><br><small>EEG2text-CN: An exploratory study of open-vocabulary chinese text-EEG alignment via large language model and contrastive learning on ChineseEEG</small></li>
+<li><a href="/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/en/" class="paper-article-link">What endoscope incident reports can tell us</a><br><small>Device Failures and Adverse Events Associated With Rhinolaryngoscopes: Analysis of the Manufacturer and User Facility Device Experience (MAUDE) Database</small></li>
+<li><a href="/meownote.github.io/2026/12/11/clinical-multi-agent-governance/en/" class="paper-article-link">Do more clinical AI agents improve prediction and transparency together?</a><br><small>Enhancing Clinical Decision-Making: Integrating Multi-Agent Systems with Ethical AI Governance</small></li>
+<li><a href="/meownote.github.io/2026/12/11/eeg-robot-control/en/" class="paper-article-link">Classifying EEG is only one step in controlling a robot</a><br><small>Psycho Gundam: Electroencephalography based real-time robotic control system with deep learning</small></li>
+<li><a href="/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/en/" class="paper-article-link">Finding the right image among 200 candidates from EEG</a><br><small>Mind&#x27;s eye: Image recognition by EEG via multimodal similarity-keeping contrastive learning</small></li>
+<li><a href="/meownote.github.io/2026/12/11/frontal-eeg-tms-study/en/" class="paper-article-link">What happens when a frontal EEG predictor changes cohorts?</a><br><small>Prediction of antidepressant responses to non-invasive brain stimulation using frontal electroencephalogram signals: Cross-dataset comparisons and validation</small></li>
+<li><a href="/meownote.github.io/2026/12/11/yolov5-surgical-gauze/en/" class="paper-article-link">What does 11.3 ms measure in surgical gauze detection?</a><br><small>Intraoperative detection of surgical gauze using deep convolutional neural network</small></li>
+</ul>
+</section>
+<section aria-labelledby="timeseries">
+<h2 id="timeseries">Time series and financial machine learning</h2>
+<ul>
+<li><a href="/meownote.github.io/2026/12/11/freqlens-forecasting/en/" class="paper-article-link">Which cycles drive a traffic forecast?</a><br><small>FreqLens: Interpretable Frequency Attribution for Time Series Forecasting</small></li>
+<li><a href="/meownote.github.io/2026/12/11/spd-eeg-geometry/en/" class="paper-article-link">What changes when EEG covariance gets a different geometry?</a><br><small>A Unified SPD Token Transformer Framework for EEG Classification: Systematic Comparison of Geometric Embeddings</small></li>
+<li><a href="/meownote.github.io/2026/12/11/grn-cross-session-eeg/en/" class="paper-article-link">How much does GRN help when EEG is recorded on another day?</a><br><small>Global Response Normalization in a Convolutional Transformer Network for Cross-Session Motor Imagery EEG</small></li>
+<li><a href="/meownote.github.io/2026/12/11/trained-frozen-absent/en/" class="paper-article-link">What changes when the equity-ranking circuit is frozen?</a><br><small>Trained, Frozen, or Absent: Identifying What a Quantum Layer Contributes to Cross-Sectional Equity Ranking</small></li>
+<li><a href="/meownote.github.io/2026/12/11/qtcnn-equity-ranking/en/" class="paper-article-link">QTCNN posted a higher Sharpe. What would you compare next?</a><br><small>Quantum Temporal Convolutional Neural Networks for Cross-Sectional Equity Return Prediction: A Comparative Benchmark Study</small></li>
+<li><a href="/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/en/" class="paper-article-link">How much history helps forecast the next ten minutes of SMS traffic?</a><br><small>Benchmarking Quantum and Classical Sequential Models for Urban Telecommunication Forecasting</small></li>
+<li><a href="/meownote.github.io/2026/12/11/curve-yield-forecasting/en/" class="paper-article-link">First give tree ensembles a shot at predicting Curve yields</a><br><small>Benchmarking classical and quantum models for DeFi yield prediction on Curve Finance</small></li>
+<li><a href="/meownote.github.io/2026/12/11/supplygraph-demand-forecasting/en/" class="paper-article-link">Can neighboring nodes help forecast demand for one supplier?</a><br><small>Optimizing supply chain networks with the power of graph neural networks</small></li>
+</ul>
+</section>
+<section aria-labelledby="quantum">
+<h2 id="quantum">Quantum machine learning</h2>
+<ul>
+<li><a href="/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/en/" class="paper-article-link">How much does the starting prior matter for synthetic EEG?</a><br><small>Conditional Quantum Flow Matching for Data-Scarce Physiological Signal Augmentation</small></li>
+<li><a href="/meownote.github.io/2026/12/11/federated-ecg-hqkan/en/" class="paper-article-link">What does a smaller model save in federated ECG learning?</a><br><small>Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</small></li>
+<li><a href="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/en/" class="paper-article-link">Should every coordinate of a sequence model forget at the same rate?</a><br><small>Complementary Matrix-Gated QKAN Fast-Weight Programmers for Quantum Dynamics Forecasting</small></li>
+<li><a href="/meownote.github.io/2026/12/11/tabular-vqc-attention/en/" class="paper-article-link">Is attention worth its extra parameters on tabular VQC tasks?</a><br><small>Do Quantum Transformers Help? A Systematic VQC Architecture Comparison on Tabular Benchmarks</small></li>
+<li><a href="/meownote.github.io/2026/12/11/qrl-diffusion-guidance/en/" class="paper-article-link">Should a diffusion model use the same guidance at every step?</a><br><small>Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures</small></li>
+<li><a href="/meownote.github.io/2026/12/11/qasa-amm-rebalancing/en/" class="paper-article-link">Turning AMM rebalancing into a yes-or-no detection task</a><br><small>Quantum Adaptive Self-Attention for Financial Rebalancing: An Empirical Study on Automated Market Makers in Decentralized Finance</small></li>
+<li><a href="/meownote.github.io/2026/12/11/biomedical-quantum-hardware/en/" class="paper-article-link">How does a biomedical classifier fare on actual quantum hardware?</a><br><small>Quantum Machine Learning for Biomedical Classification Problems: A Feasibility Study on Real Quantum Hardware</small></li>
+<li><a href="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/en/" class="paper-article-link">How does a small model remember decades of solar cycles?</a><br><small>Gated QKAN-FWP: Scalable Quantum-inspired Sequence Learning</small></li>
+<li><a href="/meownote.github.io/2026/12/11/qasa-baseline/en/" class="paper-article-link">Why I built a 40-parameter classical control for QASA</a><br><small>Quantum Adaptive Self-Attention for Quantum Transformer Models</small></li>
+<li><a href="/meownote.github.io/2026/12/11/multi-asset-amm-backtesting/en/" class="paper-article-link">Should you read the return or the Sharpe in an AMM backtest?</a><br><small>Quantum and Classical Machine Learning in Decentralized Finance: Comparative Evidence from Multi-Asset Backtesting of Automated Market Makers</small></li>
+<li><a href="/meownote.github.io/2026/12/11/quantum-text-generation/en/" class="paper-article-link">Is one BLEU score enough to compare quantum text generators?</a><br><small>Quantum-enhanced natural language generation: A multi-model framework with hybrid quantum-classical architectures</small></li>
+<li><a href="/meownote.github.io/2026/12/11/qdpts-private-forecasting/en/" class="paper-article-link">Can a forecast stay useful when training adds privacy noise?</a><br><small>Q-DPTS: Quantum Differentially Private Time Series Forecasting via Variational Quantum Circuits</small></li>
+<li><a href="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/en/" class="paper-article-link">Which part of QRWKV changes when it classifies images?</a><br><small>Vision-QRWKV: Exploring Quantum-Enhanced RWKV Models for Image Classification</small></li>
+<li><a href="/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/en/" class="paper-article-link">What does a high training reward tell us about sector rotation?</a><br><small>Quantum Reinforcement Learning Trading Agent for Sector Rotation in the Taiwan Stock Market</small></li>
+<li><a href="/meownote.github.io/2026/12/11/qrwkv-time-series/en/" class="paper-article-link">Which time series benefit from a swap in RWKV channel mixing?</a><br><small>Quantum-enhanced channel mixing in RWKV models for time series forecasting</small></li>
+<li><a href="/meownote.github.io/2026/12/11/data-scarce-quantum-image-generation/en/" class="paper-article-link">What does a quantum bottleneck help with when you have under 100 images?</a><br><small>Quantum Generative Models for Image Generation: Insights from MNIST and MedMNIST</small></li>
+<li><a href="/meownote.github.io/2026/12/11/lindblad-dissipation-inference/en/" class="paper-article-link">Can observable trajectories reveal dissipation in an open quantum system?</a><br><small>Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics</small></li>
+<li><a href="/meownote.github.io/2026/12/11/qeegnet-cross-dataset/en/" class="paper-article-link">Does QEEGNet’s advantage travel across EEG tasks?</a><br><small>Exploring the potential of QEEGNet for cross-task and cross-dataset electroencephalography encoding with quantum machine learning</small></li>
+<li><a href="/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/en/" class="paper-article-link">Where could a quantum encoder fit in EEG–image alignment?</a><br><small>Quantum multimodal contrastive learning framework</small></li>
+<li><a href="/meownote.github.io/2026/12/11/qeegnet-motor-imagery/en/" class="paper-article-link">Adding quantum layers to EEGNet, subject by subject</a><br><small>QEEGNet: Quantum machine learning for enhanced electroencephalography encoding</small></li>
+</ul>
+</section>
+<section aria-labelledby="vision">
+<h2 id="vision">Computer vision</h2>
+<ul>
+<li><a href="/meownote.github.io/2026/12/11/res-vmamba-food/en/" class="paper-article-link">How does Res-VMamba tell similar dishes apart?</a><br><small>Improving fine-grained food classification using deep residual learning and selective state space models</small></li>
+<li><a href="/meownote.github.io/2026/12/11/ballroom-synchrony/en/" class="paper-article-link">How can a camera measure whether ballroom dancers move together?</a><br><small>AI-Based Performance Evaluation in Synchronized Ballroom Dance via Custom Vector Similarity and YOLOv8 Pose Estimation</small></li>
+<li><a href="/meownote.github.io/2026/12/11/herbs-food-background/en/" class="paper-article-link">Should a food recognizer look wider or suppress the background?</a><br><small>Food classification for dietary support using fine-grained visual recognition with the HERBS Network</small></li>
+</ul>
+</section>
+<section aria-labelledby="dh">
+<h2 id="dh">Digital humanities</h2>
+<ul>
+<li><a href="/meownote.github.io/2026/12/11/tang-poets-regional-language/en/" class="paper-article-link">Can Tang verse tell us where a poet came from?</a><br><small>Predicting Poets&#x27; Origins from Verse: A Computational Analysis of Regional Linguistic Fingerprints in the Complete Tang Poems</small></li>
+<li><a href="/meownote.github.io/2026/12/11/tang-poetry-gendered-voices/en/" class="paper-article-link">Who is speaking in a Tang poem, and who wrote it?</a><br><small>Gendered Voices in Tang Poetry: A Corpus-Based Study of Female-Authored Poems and Male-Adopted Female Perspectives</small></li>
+<li><a href="/meownote.github.io/2026/12/11/tang-poetry-gendered-language/en/" class="paper-article-link">How would you look for gendered language in the Complete Tang Poems?</a><br><small>Gendered Language in Tang Poetry: A Sociolinguistic and Digital Humanities Analysis Based on the Quan Tang Shi</small></li>
+</ul>
+</section>
+<section aria-labelledby="physics">
+<h2 id="physics">Physics</h2>
+<ul>
+<li><a href="/meownote.github.io/2026/12/11/fuzzy-dark-matter-core/en/" class="paper-article-link">How does a growing black hole squeeze a fuzzy dark matter core?</a><br><small>Accretion-Driven Squeezing of Fuzzy Dark Matter Halo Cores in the Schrödinger-Newton Framework</small></li>
+<li><a href="/meownote.github.io/2026/12/11/hard-xray-valence-orbitals/en/" class="paper-article-link">How can rotating a hard X-ray measurement reveal valence orbitals?</a><br><small>Direct imaging of valence orbitals using hard x-ray photoelectron spectroscopy</small></li>
+<li><a href="/meownote.github.io/2026/12/11/reo3-electronic-structure/en/" class="paper-article-link">What bands show up in the metallic oxide ReO₃?</a><br><small>Electronic structure of the metallic oxide ReO₃</small></li>
+</ul>
+</section>
+<section aria-labelledby="thesis">
+<h2 id="thesis">Master’s thesis</h2>
+<ul>
+<li><a href="/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/en/" class="paper-article-link">Looking back at the thesis on pretreatment EEG and stimulation response</a><br><small>EEG Analysis for Prediction of Antidepressant Responses of Transcranial Magnetic Stimulation in Major Depressive Disorder Based on Attentional Convolution Time Series Prototypical Neural Network Model and Classical/Quantum Machine Learning Approaches</small></li>
+</ul>
+</section>
+      </div>
+    </div>
+  </div>
+
+          </div>
+
+
+<script>
+  window.addEventListener('tabs:register', () => {
+    let activeClass = CONFIG.comments.activeClass;
+    if (CONFIG.comments.storage) {
+      activeClass = localStorage.getItem('comments_active') || activeClass;
+    }
+    if (activeClass) {
+      let activeTab = document.querySelector(`a[href="#comment-${activeClass}"]`);
+      if (activeTab) {
+        activeTab.click();
+      }
+    }
+  });
+  if (CONFIG.comments.storage) {
+    window.addEventListener('tabs:click', event => {
+      if (!event.target.matches('.tabs-comment .tab-content .tab-pane')) return;
+      let commentClass = event.target.classList[1];
+      localStorage.setItem('comments_active', commentClass);
+    });
+  }
+</script>
+
+        </div>
+
+
+  <div class="toggle sidebar-toggle">
+    <span class="toggle-line toggle-line-first"></span>
+    <span class="toggle-line toggle-line-middle"></span>
+    <span class="toggle-line toggle-line-last"></span>
+  </div>
+
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+
+      <ul class="sidebar-nav motion-element">
+        <li class="sidebar-nav-toc">
+          Table of Contents
+        </li>
+        <li class="sidebar-nav-overview">
+          Overview
+        </li>
+      </ul>
+
+      <!--noindex-->
+      <div class="post-toc-wrap sidebar-panel">
+      </div>
+      <!--/noindex-->
+
+      <div class="site-overview-wrap sidebar-panel">
+        <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
+  <p class="site-author-name" itemprop="name">Ｍichael Chen</p>
+  <div class="site-description" itemprop="description">隨藝喵一下</div>
+</div>
+<div class="site-state-wrap motion-element">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+          <a href="/meownote.github.io/archives/">
+
+          <span class="site-state-item-count">58</span>
+          <span class="site-state-item-name">posts</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-tags">
+        <span class="site-state-item-count">4</span>
+        <span class="site-state-item-name">tags</span>
+      </div>
+  </nav>
+</div>
+  <div class="links-of-author motion-element">
+      <span class="links-of-author-item">
+        <a href="https://github.com/ChiShengChen" title="GitHub → https:&#x2F;&#x2F;github.com&#x2F;ChiShengChen" rel="noopener" target="_blank"><i class="fa fa-fw fa-github"></i>GitHub</a>
+      </span>
+      <span class="links-of-author-item">
+        <a href="mailto:m50816m50816@gmail.com" title="E-Mail → mailto:m50816m50816@gmail.com" rel="noopener" target="_blank"><i class="fa fa-fw fa-envelope"></i>E-Mail</a>
+      </span>
+  </div>
+
+
+
+      </div>
+
+    </div>
+  </aside>
+  <div id="sidebar-dimmer"></div>
+
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+
+
+<div class="copyright">
+
+  &copy;
+  <span itemprop="copyrightYear">2020</span>
+  <span class="with-love">
+    <i class="fa fa-user"></i>
+  </span>
+  <span class="author" itemprop="copyrightHolder">Ｍichael Chen</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-area-chart"></i>
+    </span>
+      <span class="post-meta-item-text">Symbols count total: </span>
+    <span title="Symbols count total">4.7k</span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+      <span class="post-meta-item-text">Reading time total &asymp;</span>
+    <span title="Reading time total">11 mins.</span>
+</div>
+  <div class="powered-by">Powered by <a href="https://hexo.io/" class="theme-link" rel="noopener" target="_blank">Hexo</a> v4.2.0
+  </div>
+  <span class="post-meta-divider">|</span>
+  <div class="theme-info">Theme – <a href="https://theme-next.org/" class="theme-link" rel="noopener" target="_blank">NexT.Gemini</a> v7.7.1
+  </div>
+
+
+<div class="busuanzi-count">
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    <span class="post-meta-item" id="busuanzi_container_site_uv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-user"></i>
+      </span>
+      <span class="site-uv" title="Total Visitors">
+        <span id="busuanzi_value_site_uv"></span>
+      </span>
+    </span>
+    <span class="post-meta-divider">|</span>
+    <span class="post-meta-item" id="busuanzi_container_site_pv" style="display: none;">
+      <span class="post-meta-item-icon">
+        <i class="fa fa-eye"></i>
+      </span>
+      <span class="site-pv" title="Total Views">
+        <span id="busuanzi_value_site_pv"></span>
+      </span>
+    </span>
+</div>
+
+
+
+
+
+
+
+
+      </div>
+    </footer>
+  </div>
+
+
+
+  <script color='0,0,255' opacity='0.5' zIndex='-1' count='199' src="/meownote.github.io/lib/canvas-nest/canvas-nest.min.js"></script>
+  <script src="/meownote.github.io/lib/anime.min.js"></script>
+  <script src="/meownote.github.io/lib/velocity/velocity.min.js"></script>
+  <script src="/meownote.github.io/lib/velocity/velocity.ui.min.js"></script>
+
+<script src="/meownote.github.io/js/utils.js"></script>
+
+<script src="/meownote.github.io/js/motion.js"></script>
+
+
+<script src="/meownote.github.io/js/schemes/pisces.js"></script>
+
+
+<script src="/meownote.github.io/js/next-boot.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
