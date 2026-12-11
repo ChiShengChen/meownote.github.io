@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
@@ -17,13 +17,13 @@
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"yoursite.com","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+    var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
   <meta name="description" content="個人覺得最簡單白話的版本的流形（manifold）的描述方式如下:  與局部歐幾里德空間同胚的圖形  目前關於如何構造拓墣空間看到有幾種切入方式：  先定義什麼是開集（open set）再藉由開集去定義鄰域（Neighbourhood） 先定義什麼是鄰域再由鄰域去定義開集  來定義一下\(T_2\)空間： \(T_2\)空間中任意兩不同點\(a\)與\(b\)，均有不相交的開鄰域，即存在\(U_{">
 <meta property="og:type" content="article">
 <meta property="og:title" content="流形筆記">
-<meta property="og:url" content="http://yoursite.com/2020/02/25/manifold-note/index.html">
+<meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2020/02/25/manifold-note/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="個人覺得最簡單白話的版本的流形（manifold）的描述方式如下:  與局部歐幾里德空間同胚的圖形  目前關於如何構造拓墣空間看到有幾種切入方式：  先定義什麼是開集（open set）再藉由開集去定義鄰域（Neighbourhood） 先定義什麼是鄰域再由鄰域去定義開集  來定義一下\(T_2\)空間： \(T_2\)空間中任意兩不同點\(a\)與\(b\)，均有不相交的開鄰域，即存在\(U_{">
 <meta property="og:locale" content="zh_TW">
@@ -34,7 +34,10 @@
 <meta property="article:tag" content="拓墣">
 <meta name="twitter:card" content="summary">
 
-<link rel="canonical" href="http://yoursite.com/2020/02/25/manifold-note/">
+<link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2020/02/25/manifold-note/">
+<link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2020/02/25/manifold-note/">
+<link rel="alternate" hreflang="en" href="https://chishengchen.github.io/meownote.github.io/2020/02/25/manifold-note/en/">
+<link rel="alternate" hreflang="x-default" href="https://chishengchen.github.io/meownote.github.io/2020/02/25/manifold-note/">
 
 
 <script id="page-configurations">
@@ -77,10 +80,12 @@
   </style>
 </noscript>
 
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
+  <div class="container">
     <div class="headband"></div>
 
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
@@ -165,8 +170,8 @@
       
   
   
-  <article itemscope itemtype="http://schema.org/Article" class="post-block " lang="zh-tw">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2020/02/25/manifold-note/">
+  <article itemscope itemtype="http://schema.org/Article" class="post-block " lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://chishengchen.github.io/meownote.github.io/2020/02/25/manifold-note/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/meownote.github.io/images/avatar.gif">
@@ -217,15 +222,17 @@
             </span>
 
         </div>
+      <nav class="post-language-switch" aria-label="文章語言">
+        <a href="/meownote.github.io/2020/02/25/manifold-note/" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁體中文</a>
+        <a href="/meownote.github.io/2020/02/25/manifold-note/en/" lang="en" hreflang="en">English</a>
+      </nav>
       </header>
 
     
     
     
     <div class="post-body" itemprop="articleBody">
-
-      
-        <p>個人覺得最簡單白話的版本的流形（manifold）的描述方式如下:</p>
+<p>個人覺得最簡單白話的版本的流形（manifold）的描述方式如下:</p>
 <ul>
 <li>與局部歐幾里德空間同胚的圖形</li>
 </ul>
@@ -240,7 +247,6 @@
 <ul>
 <li>實(復)<span class="math inline">\(n\)</span>維流形是一個其中每點都有開鄰域與<span class="math inline">\(R^n\)</span>的開集同胚的Hausdorff空間</li>
 </ul>
-
     </div>
 
     

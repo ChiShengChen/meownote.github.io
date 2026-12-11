@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
@@ -17,13 +17,13 @@
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"yoursite.com","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+    var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
   <meta name="description" content="今天嘗試用hexo這個框架來架設自己的技術部落格， 從Medium跑來自架hexo的原因主要是雖然Medium的排版很乾淨很舒服，但是她的寫作環境有以下缺點： 1. 不支援程式碼高亮 2. 不支援TeX的數學公式渲染 在網路上找到一些有關hexo能夠使用TeX語法的文章，於是我也來嘗試看看： 123$$\begin&amp;#123;equation&amp;#125;\label&amp;#123;eq1&amp;#125;Ｅ">
 <meta property="og:type" content="article">
 <meta property="og:title" content="開始使用hexo以及網頁上LateX語法測試">
-<meta property="og:url" content="http://yoursite.com/2020/02/24/test-LateX/index.html">
+<meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2020/02/24/test-LateX/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="今天嘗試用hexo這個框架來架設自己的技術部落格， 從Medium跑來自架hexo的原因主要是雖然Medium的排版很乾淨很舒服，但是她的寫作環境有以下缺點： 1. 不支援程式碼高亮 2. 不支援TeX的數學公式渲染 在網路上找到一些有關hexo能夠使用TeX語法的文章，於是我也來嘗試看看： 123$$\begin&amp;#123;equation&amp;#125;\label&amp;#123;eq1&amp;#125;Ｅ">
 <meta property="og:locale" content="zh_TW">
@@ -33,7 +33,10 @@
 <meta property="article:tag" content="LaTeX">
 <meta name="twitter:card" content="summary">
 
-<link rel="canonical" href="http://yoursite.com/2020/02/24/test-LateX/">
+<link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2020/02/24/test-LateX/">
+<link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2020/02/24/test-LateX/">
+<link rel="alternate" hreflang="en" href="https://chishengchen.github.io/meownote.github.io/2020/02/24/test-LateX/en/">
+<link rel="alternate" hreflang="x-default" href="https://chishengchen.github.io/meownote.github.io/2020/02/24/test-LateX/">
 
 
 <script id="page-configurations">
@@ -76,10 +79,12 @@
   </style>
 </noscript>
 
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
+  <div class="container">
     <div class="headband"></div>
 
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
@@ -164,8 +169,8 @@
       
   
   
-  <article itemscope itemtype="http://schema.org/Article" class="post-block " lang="zh-tw">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2020/02/24/test-LateX/">
+  <article itemscope itemtype="http://schema.org/Article" class="post-block " lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://chishengchen.github.io/meownote.github.io/2020/02/24/test-LateX/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/meownote.github.io/images/avatar.gif">
@@ -216,15 +221,17 @@
             </span>
 
         </div>
+      <nav class="post-language-switch" aria-label="文章語言">
+        <a href="/meownote.github.io/2020/02/24/test-LateX/" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁體中文</a>
+        <a href="/meownote.github.io/2020/02/24/test-LateX/en/" lang="en" hreflang="en">English</a>
+      </nav>
       </header>
 
     
     
     
     <div class="post-body" itemprop="articleBody">
-
-      
-        <p>今天嘗試用hexo這個框架來架設自己的技術部落格， 從Medium跑來自架hexo的原因主要是雖然Medium的排版很乾淨很舒服，但是她的寫作環境有以下缺點：<br />
+<p>今天嘗試用hexo這個框架來架設自己的技術部落格， 從Medium跑來自架hexo的原因主要是雖然Medium的排版很乾淨很舒服，但是她的寫作環境有以下缺點：<br />
 1. 不支援程式碼高亮<br />
 2. 不支援TeX的數學公式渲染</p>
 <p>在網路上找到一些有關hexo能夠使用TeX語法的文章，於是我也來嘗試看看： <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">$$\begin&#123;equation&#125;\label&#123;eq1&#125;</span><br><span class="line">Ｅ＝mc^2</span><br><span class="line">\end&#123;equation&#125;$$</span><br></pre></td></tr></table></figure> 在安裝了mathjax與hexo-renderer-pandoc渲染器之後，上面的LaTeX碼顯示如下： <span class="math display">\[\begin{equation}\label{eq1}
@@ -251,7 +258,6 @@ a &amp;= b + c \\
 <li>bbb</li>
 <li>ccc</li>
 </ul>
-
     </div>
 
     

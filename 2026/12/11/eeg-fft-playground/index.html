@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
@@ -33,6 +33,9 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-fft-playground/">
+<link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-fft-playground/">
+<link rel="alternate" hreflang="en" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-fft-playground/en/">
+<link rel="alternate" hreflang="x-default" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-fft-playground/">
 
 
 <script id="page-configurations">
@@ -80,6 +83,8 @@
     .post-body figure:not(.highlight) { margin-inline: 0; }
     .post-body figure img { height: auto; }
   </style>
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -168,7 +173,7 @@
 
 
 
-  <article itemscope itemtype="https://schema.org/Article" class="post-block" lang="zh-tw">
+  <article itemscope itemtype="https://schema.org/Article" class="post-block" lang="zh-TW">
     <link itemprop="mainEntityOfPage" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-fft-playground/">
     <span hidden itemprop="author" itemscope itemtype="https://schema.org/Person">
       <meta itemprop="name" content="Michael Chen">
@@ -181,6 +186,10 @@
           <time itemprop="datePublished" datetime="2026-12-11">2026-12-11</time>
         </span>
       </div>
+      <nav class="post-language-switch" aria-label="文章語言">
+        <a href="/meownote.github.io/2026/12/11/eeg-fft-playground/" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁體中文</a>
+        <a href="/meownote.github.io/2026/12/11/eeg-fft-playground/en/" lang="en" hreflang="en">English</a>
+      </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
 <p>一段波形看起來亂，頻譜上卻可能有一個很明顯的峰。Neural Playground 的做法是先合成一段已知成分的訊號，再把同一段樣本畫成波形和振幅頻譜。你可以直接改頻帶、節律振幅和雜訊，看看兩張圖各自怎麼變。</p>

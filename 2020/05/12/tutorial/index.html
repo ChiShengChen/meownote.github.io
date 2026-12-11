@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-tw">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
@@ -17,13 +17,13 @@
 
 <script id="hexo-configurations">
     var NexT = window.NexT || {};
-    var CONFIG = {"hostname":"yoursite.com","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
+    var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
   <meta name="description" content="最近在和一群朋友學python，於是乎順手記(ㄊㄨㄟ)錄(ㄎㄥ)一下我平常習慣使用的Anaconda與jupyter環境。 Why Anaconda? 首先，Anaconda有幾個好處： 能夠切分n個獨立的乾淨環境 這也是我主要使用Anaconda的原因。例如說如果某些專案就是只適用一些版本比較舊的套件，而有些則是用比較新版本的套件時，Anaconda能夠切出複數個互不干擾的乾淨環境，不會造成套件">
 <meta property="og:type" content="article">
 <meta property="og:title" content="手把手anaconda安裝教學">
-<meta property="og:url" content="http://yoursite.com/2020/05/12/tutorial/index.html">
+<meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2020/05/12/tutorial/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="最近在和一群朋友學python，於是乎順手記(ㄊㄨㄟ)錄(ㄎㄥ)一下我平常習慣使用的Anaconda與jupyter環境。 Why Anaconda? 首先，Anaconda有幾個好處： 能夠切分n個獨立的乾淨環境 這也是我主要使用Anaconda的原因。例如說如果某些專案就是只適用一些版本比較舊的套件，而有些則是用比較新版本的套件時，Anaconda能夠切出複數個互不干擾的乾淨環境，不會造成套件">
 <meta property="og:locale" content="zh_TW">
@@ -33,7 +33,10 @@
 <meta property="article:tag" content="python">
 <meta name="twitter:card" content="summary">
 
-<link rel="canonical" href="http://yoursite.com/2020/05/12/tutorial/">
+<link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2020/05/12/tutorial/">
+<link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2020/05/12/tutorial/">
+<link rel="alternate" hreflang="en" href="https://chishengchen.github.io/meownote.github.io/2020/05/12/tutorial/en/">
+<link rel="alternate" hreflang="x-default" href="https://chishengchen.github.io/meownote.github.io/2020/05/12/tutorial/">
 
 
 <script id="page-configurations">
@@ -76,10 +79,12 @@
   </style>
 </noscript>
 
+  <meta property="og:locale:alternate" content="en_US">
+  <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
-  <div class="container use-motion">
+  <div class="container">
     <div class="headband"></div>
 
     <header class="header" itemscope itemtype="http://schema.org/WPHeader">
@@ -164,8 +169,8 @@
       
   
   
-  <article itemscope itemtype="http://schema.org/Article" class="post-block " lang="zh-tw">
-    <link itemprop="mainEntityOfPage" href="http://yoursite.com/2020/05/12/tutorial/">
+  <article itemscope itemtype="http://schema.org/Article" class="post-block " lang="zh-TW">
+    <link itemprop="mainEntityOfPage" href="https://chishengchen.github.io/meownote.github.io/2020/05/12/tutorial/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/meownote.github.io/images/avatar.gif">
@@ -216,15 +221,17 @@
             </span>
 
         </div>
+      <nav class="post-language-switch" aria-label="文章語言">
+        <a href="/meownote.github.io/2020/05/12/tutorial/" lang="zh-TW" hreflang="zh-TW" aria-current="page">繁體中文</a>
+        <a href="/meownote.github.io/2020/05/12/tutorial/en/" lang="en" hreflang="en">English</a>
+      </nav>
       </header>
 
     
     
     
     <div class="post-body" itemprop="articleBody">
-
-      
-        <p>最近在和一群朋友學python，於是乎順手記(ㄊㄨㄟ)錄(ㄎㄥ)一下我平常習慣使用的Anaconda與jupyter環境。</p>
+<p>最近在和一群朋友學python，於是乎順手記(ㄊㄨㄟ)錄(ㄎㄥ)一下我平常習慣使用的Anaconda與jupyter環境。</p>
 <h1 id="why-anaconda">Why Anaconda?</h1>
 <p>首先，Anaconda有幾個好處：</p>
 <h2 id="能夠切分n個獨立的乾淨環境">能夠切分n個獨立的乾淨環境</h2>
@@ -245,7 +252,6 @@
 <h1 id="關閉虛擬環境">關閉虛擬環境</h1>
 <p>如果你想離開/切換現在所屬環境時可以輸入 <figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">conda deactivate</span><br></pre></td></tr></table></figure> 來離開環境。</p>
 <p>如果成功實作到這裡，恭喜各位邁出了coding之<del>(不歸)</del>路的第一步了！</p>
-
     </div>
 
     

@@ -1,0 +1,54 @@
+.posts-expand .post-header .post-meta {
+  margin-bottom: 0;
+}
+
+.post-language-switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .4rem;
+  margin: .75rem 0 1.5rem;
+}
+
+.post-language-switch a {
+  align-items: center;
+  background: var(--content-bg-color, #fff);
+  border: 1px solid #788793;
+  border-radius: .35rem;
+  box-sizing: border-box;
+  color: var(--text-color, #333);
+  display: inline-flex;
+  font-size: .875rem;
+  font-weight: 600;
+  justify-content: center;
+  line-height: 1.25;
+  min-height: 44px;
+  min-width: 6.5rem;
+  padding: .45rem .7rem;
+  text-decoration: none;
+}
+
+.post-language-switch a[aria-current="page"] {
+  background: #25394a;
+  border-color: #25394a;
+  color: #fff;
+}
+
+.post-language-switch a:not([aria-current]):hover {
+  background: #e7eff5;
+  color: #25394a;
+}
+
+.post-language-switch a:focus-visible {
+  outline: 2px solid #20659b;
+  outline-offset: 3px;
+}
+
+html[lang="en"] .post-body p,
+html[lang="en"] .post-body li {
+  text-align: start;
+}
+
+.sidebar-inner {
+  opacity: 1;
+}
