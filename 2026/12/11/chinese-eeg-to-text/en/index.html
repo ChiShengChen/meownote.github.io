@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>In the ChineseEEG subset, a sentence is roughly ten characters long and the EEG has 128 channels sampled at 256 Hz. NICE-EEG encodes character-aligned segments. Masked pretraining and contrastive learning bring them into alignment with MiniLM representations, and a decoder with padding masks handles different sentence lengths.</p>
 <p>The recordings align portions of EEG to the characters a person is reading. Contrastive training aligns signal features with language features. The decoder then produces tokens in sequence. Each earlier output can help predict the next one, and an early miss can send the rest in another direction.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>Paper Figure 2 · How do 128 EEG channels become comparable features?</strong>
+    <span>Start with PCA on the left. It reduces 128 channels to eight components while keeping all 89 time points. Follow the arrows to the right, where a convolution extracts features and four Transformer layers process them for the alignment model.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/chinese-eeg-to-text/paper-figure-2.png" aria-label="Open full-size figure 2"><img src="/meownote.github.io/2026/12/11/chinese-eeg-to-text/paper-figure-2.png" width="1801" height="1125" loading="lazy" alt="PCA retains eight EEG components before a 1D convolution and four Transformer encoder layers produce outputs."></a>
+  <p class="paper-credit">JTY Lu, J Chiang, CS Chen, ANY Tung, HW Hu, YC Cheng. <cite><a href="https://arxiv.org/pdf/2506.00854v3#page=5">EEG2text-CN: An exploratory study of open-vocabulary chinese text-EEG alignment via large language model and contrastive learning on ChineseEEG</a></cite>. Author preprint arXiv:2506.00854v3.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Align EEG to reading</span></li><li><span class="science-step">Encode character segments</span></li><li><span class="science-step">Match language representations</span></li><li><span class="science-step">Decode text in sequence</span></li></ol>

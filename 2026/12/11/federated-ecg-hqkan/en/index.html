@@ -215,6 +215,14 @@
 <p>HQKAN improves most aggregate and minority-class metrics. On MIT-BIH, it uses 37.35% fewer trainable parameters and 24.89% less communication. The reductions on INCART are 44.81% and 36.41%.</p>
 <p>With 32 clients and heterogeneous label distributions, macro-F1 moves from 0.698 to 0.761 on MIT-BIH and from 0.838 to 0.850 on INCART. Macro-F1 averages separate class scores with equal weights. A model that misses a rare rhythm cannot hide the misses behind many correct predictions for a common rhythm.</p>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>Paper Figure 3 · What happens as clients see more different case mixes?</strong>
+    <span>Farther right means stronger differences in label mixes across clients. Compare red and blue lines with the same pattern. Solid lines report AUROC, and dashed lines report area under the precision–recall curve. This panel is MIT-BIH with 32 clients.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" width="1451" height="1082" loading="lazy" alt="Original MIT-BIH federated results. Horizontal position shows label heterogeneity, red is HQKAN and blue is MLP. The dashed curves fall more steeply than the solid ones."></a>
+  <p class="paper-credit">CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan. <cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite>. arXiv:2608.13914 (2026). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <figure class="science-chart" id="science-clients">
   <figcaption><strong>Federated ECG classification with 32 clients</strong><span>Tables I and II, 32 heterogeneous clients, five-seed averages. <a href="https://arxiv.org/abs/2608.13914">Original paper</a></span></figcaption>
   <a class="science-image" href="science-clients.png" aria-label="Open full-size figure"><img src="science-clients.png" width="957" height="706" loading="lazy" alt="MIT-BIH · MLP 0.698; MIT-BIH · HQKAN 0.761; INCART · MLP 0.838; INCART · HQKAN 0.850"></a>
@@ -223,14 +231,6 @@
       <tbody><tr><th scope="row">MIT-BIH · MLP</th><td>0.698</td></tr><tr><th scope="row">MIT-BIH · HQKAN</th><td>0.761</td></tr><tr><th scope="row">INCART · MLP</th><td>0.838</td></tr><tr><th scope="row">INCART · HQKAN</th><td>0.850</td></tr></tbody>
     </table>
   </details>
-</figure>
-
-<figure class="science-chart paper-original" id="paper-figure-3">
-  <figcaption><strong>Paper Figure 3 · What happens as clients see more different case mixes?</strong>
-    <span>Farther right means stronger differences in label mixes across clients. Compare red and blue lines with the same pattern. Solid lines report AUROC, and dashed lines report area under the precision–recall curve. This panel is MIT-BIH with 32 clients.</span>
-  </figcaption>
-  <a class="science-image" href="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" width="1451" height="1082" loading="lazy" alt="Original MIT-BIH federated results. Horizontal position shows label heterogeneity, red is HQKAN and blue is MLP. The dashed curves fall more steeply than the solid ones."></a>
-  <p class="paper-credit">CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan. <cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite>. arXiv:2608.13914 (2026). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
 </figure>
 
 <h2 id="meaning">What the results mean</h2>

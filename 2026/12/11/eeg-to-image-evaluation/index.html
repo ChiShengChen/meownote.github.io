@@ -209,6 +209,15 @@
 
 <h3 id="four-rows">同一個刺激，四排圖各有用途</h3>
 <p>下面第一排是受試者看過的刺激圖。第二排把刺激圖自己的 CLIP embedding 交給生成器，讓我們看見條件充分時生成器能做什麼。第三排把 EEG embedding 直接交給生成器。第四排先用 diffusion prior 把 EEG embedding 映射到較接近 CLIP 的空間，再用它來生成影像。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>原論文圖 2 · NERV 怎麼把很多通道的腦波變成一個向量</strong>
+    <span>底部把各通道切成片段，加入位置資訊再送入 Transformer。看右側的交叉注意力，它把訊號表徵整理成影像生成流程所需的輸出特徵。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/paper-figure-2.jpg" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/paper-figure-2.jpg" width="800" height="496" loading="lazy" alt="NERV 原圖從通道分段、位置編碼到模型輸出，包含多頭注意力、交叉注意力與投影層。"></a>
+  <p class="paper-credit">© Chi-Sheng Chen, Shao-Hsuan Chang, Che-Wei Liu, Tung-Ming Pan. <cite><a href="https://medinform.jmir.org/2025/1/e72027">Exploring the potential of electroencephalography signal-based image generation using diffusion models: Integrative framework combining mixed methods and multimodal analysis</a></cite>. JMIR Medical Informatics 13, e72027 (2025) · 首刊於 JMIR Medical Informatics. 期刊提供原圖 · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <figure id="architecture" aria-describedby="architecture-caption">
   <img src="necomimi-architecture.png" width="960" height="804" loading="lazy" alt="NERV 把多通道 EEG 編成 embedding。單階段直接送入 IP-Adapter，雙階段先經過 diffusion prior 取得類 CLIP embedding。兩者都透過 IP-Adapter 讓 SDXL Turbo 依條件生成圖片。">
   <figcaption id="architecture-caption">兩條 EEG 推論路徑共用 IP-Adapter 和 SDXL Turbo。原論文圖 3 的原始刺激圖另作為參考條件。 <a href="https://medinform.jmir.org/2025/1/e72027">架構來源</a> · <a href="necomimi-architecture.png">開啟大圖</a></figcaption>
@@ -221,14 +230,6 @@
 <p>從第三、四排往回對第一排看，雙階段有時能把場景從一張泛用的風景圖拉回刺激物的類別。可以分別比較類別、構圖和細節。這三件事的好壞可能不同，放大一張成功樣本也很難看出整組輸出有多穩定。</p>
 
 <p>有個分數我會特地翻給你看。論文裡的 CAT score 是對著同一張刺激圖的標籤，逐項看生成圖有沒有保留類別、背景或物件屬性。NERV 的平均分數是 439.7／1,000。想像原圖是停在甲板上的飛機，生成圖留住了飛機，海和甲板卻跑掉了，你就知道為什麼我想把「留住哪個線索」和 FID 的整組影像分布分開看。 <cite><a href="https://medinform.jmir.org/2025/1/e72027">NECOMIMI, Table 3 and the CAT score</a></cite></p>
-
-<figure class="science-chart paper-original" id="paper-figure-2">
-  <figcaption><strong>原論文圖 2 · NERV 怎麼把很多通道的腦波變成一個向量</strong>
-    <span>底部把各通道切成片段，加入位置資訊再送入 Transformer。看右側的交叉注意力，它把訊號表徵整理成影像生成流程所需的輸出特徵。</span>
-  </figcaption>
-  <a class="science-image" href="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/paper-figure-2.jpg" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/paper-figure-2.jpg" width="800" height="496" loading="lazy" alt="NERV 原圖從通道分段、位置編碼到模型輸出，包含多頭注意力、交叉注意力與投影層。"></a>
-  <p class="paper-credit">© Chi-Sheng Chen, Shao-Hsuan Chang, Che-Wei Liu, Tung-Ming Pan. <cite><a href="https://medinform.jmir.org/2025/1/e72027">Exploring the potential of electroencephalography signal-based image generation using diffusion models: Integrative framework combining mixed methods and multimodal analysis</a></cite>. JMIR Medical Informatics 13, e72027 (2025) · 首刊於 JMIR Medical Informatics. 期刊提供原圖 · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
-</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>期刊版的雙階段 EEG 生成在 10 位受試者的平均 FID 為 183.8，將六個後腦電極換成雜訊後升到 240.6。FID 越低表示整組輸出更接近參考分布。預印本也記錄模型有時比起具體物件，更容易產生風景一類的寬泛概念。</p>

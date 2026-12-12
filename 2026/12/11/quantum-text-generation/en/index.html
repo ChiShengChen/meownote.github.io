@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>The study evaluates Transformers, QKSAN, QRWKV, and QASA on sentences, short stories, quantum phrases, haiku, and proverbs. Perplexity, BLEU, vocabulary diversity, and repetition track predictability on the corpus, reference overlap, and the variety of the outputs.</p>
 <p>The experiments ask Transformers, MLPs, and several quantum or quantum-inspired sequence models to generate short sentences, stories, and forms such as haiku. Perplexity tracks how surprising tokens are given the preceding text. Repetition and Distinct-1 give different views of vocabulary use. Together the metrics explain more than one league table.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>Paper Figure 3 · Where are time mixing and channel mixing in Quantum RWKV?</strong>
+    <span>The top traces one layer from input to output. The enlarged view below puts mixing across sequence positions on the left and places the circuit alongside the original feed-forward network on the right. This helps locate the change compared with QASA, another design tested in the paper.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/quantum-text-generation/paper-figure-3.png" aria-label="Open full-size figure 3"><img src="/meownote.github.io/2026/12/11/quantum-text-generation/paper-figure-3.png" width="1536" height="876" loading="lazy" alt="Quantum RWKV time mixing and a channel-mixing block with parallel circuit and feed-forward paths."></a>
+  <p class="paper-credit">CS Chen, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2508.21332v1#page=3">Quantum-enhanced natural language generation: A multi-model framework with hybrid quantum-classical architectures</a></cite>. Author preprint arXiv:2508.21332v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Text datasets</span></li><li><span class="science-step">Compare generators</span></li><li><span class="science-step">Generate outputs</span></li><li><span class="science-step">Score tokens and order separately</span></li></ol>

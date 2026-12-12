@@ -215,6 +215,14 @@
 <p>12.5k 參數的模型在比較中有較低的縮放 MSE、峰值振幅誤差與峰值時間誤差。研究亦把已訓練的快速模組放到 IonQ 與 IBM 裝置，在 1,024 次量測下和無噪聲模擬的相對 MSE 相差約 0.1% 以內。</p>
 <p>表 7 把黑子高峰時間的差用月數算。GQKAN-QKANFWP 的平均誤差是 21.89 個月，長版 LSTM 是 23.34 個月，WaveNet-LSTM 是 27.35 個月。改善有幅度，最好的模型仍可能差上接近兩年。所以這裡適合看長期預報的相對比較，而非把算出的月份當成日期約定。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>原論文圖 3 · 第 23 個太陽週期的實際預測曲線</strong>
+    <span>上半部黑線為實際黑子數，各色是模型的平均預測，色帶顯示五個種子之間的一個標準差。下半部把預測窗放回前四個週期，橫軸 0 是預報的起點。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/paper-figure-3.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/paper-figure-3.png" width="1451" height="1585" loading="lazy" alt="兩張太陽黑子數折線圖，上方比較測試週期的模型預測與實際測量，下方連同四個歷史週期呈現。"></a>
+  <p class="paper-credit">KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, P Tiwari, A Ceschini, CS Chen, YC Hsu, CH Lin, TY Li, A Rosato, M Panella, S See, S Al-Kuwari, KC Chen, NY Chen, HS Goan. <cite><a href="https://arxiv.org/abs/2605.06734">Gated QKAN-FWP: Scalable Quantum-inspired Sequence Learning</a></cite>. arXiv:2605.06734 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <figure class="science-chart" id="science-solar">
   <figcaption><strong>太陽黑子高峰的時間錯開多少？</strong><span>表 7，五個種子的平均。132 個月預報視窗。 <a href="https://arxiv.org/abs/2605.06734">原論文</a></span></figcaption>
   <a class="science-image" href="science-solar.png" aria-label="開啟大圖"><img src="science-solar.png" width="957" height="706" loading="lazy" alt="GQKAN-QKANFWP 21.89; LSTM-L 23.34; WaveNet-LSTM 27.35; Vanilla RNN 39.59"></a>
@@ -223,14 +231,6 @@
       <tbody><tr><th scope="row">GQKAN-QKANFWP</th><td>21.89</td></tr><tr><th scope="row">LSTM-L</th><td>23.34</td></tr><tr><th scope="row">WaveNet-LSTM</th><td>27.35</td></tr><tr><th scope="row">Vanilla RNN</th><td>39.59</td></tr></tbody>
     </table>
   </details>
-</figure>
-
-<figure class="science-chart paper-original" id="paper-figure-3">
-  <figcaption><strong>原論文圖 3 · 第 23 個太陽週期的實際預測曲線</strong>
-    <span>上半部黑線為實際黑子數，各色是模型的平均預測，色帶顯示五個種子之間的一個標準差。下半部把預測窗放回前四個週期，橫軸 0 是預報的起點。</span>
-  </figcaption>
-  <a class="science-image" href="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/paper-figure-3.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/paper-figure-3.png" width="1451" height="1585" loading="lazy" alt="兩張太陽黑子數折線圖，上方比較測試週期的模型預測與實際測量，下方連同四個歷史週期呈現。"></a>
-  <p class="paper-credit">KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, P Tiwari, A Ceschini, CS Chen, YC Hsu, CH Lin, TY Li, A Rosato, M Panella, S See, S Al-Kuwari, KC Chen, NY Chen, HS Goan. <cite><a href="https://arxiv.org/abs/2605.06734">Gated QKAN-FWP: Scalable Quantum-inspired Sequence Learning</a></cite>. arXiv:2605.06734 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
 </figure>
 
 <h2 id="meaning">結果怎麼理解</h2>

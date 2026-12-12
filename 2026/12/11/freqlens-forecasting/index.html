@@ -215,6 +215,22 @@
 <p>交通資料的五次獨立實驗都找到接近一天和半天的成分，平均週期分別是 24.6 ± 0.1 小時與 11.8 ± 0.1 小時。天氣資料還發現週期比輸入窗長約十倍的成分。</p>
 <p>表 3 在交通資料挑 FFT 振幅最大的兩個尖峰，只找到約 24.1 小時的日循環。FreqLens 在這組設計裡學到 24.6 與 11.8 小時。這提示模型學週期時能利用預測目標，和只看訊號振幅的選法會挑到不同成分。交通資料中的週與月週期則沒有在五次都找到。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>原論文圖 3 · 模型找到的週期，有哪些跟交通節奏吻合？</strong>
+    <span>每根柱子對應一個學到的頻率，依週期由短到長排列。縱軸是週期小時數，採對數刻度。綠色表示落在某個已知週期的容許範圍內，像是半天、一天或一週。圖內標題與原文圖說的預測窗標示不一致，因此這裡只用來看週期對照。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/freqlens-forecasting/paper-figure-3.png" aria-label="開啟原圖 3 大圖"><img src="/meownote.github.io/2026/12/11/freqlens-forecasting/paper-figure-3.png" width="1476" height="750" loading="lazy" alt="交通資料的 32 個學得週期。綠色柱接近已知週期，水平虛線標出參考線。"></a>
+  <p class="paper-credit">CS Chen, X Zhang, EJ Kuo, GY Chen, Q Xie, F Zhang. <cite><a href="https://arxiv.org/pdf/2602.08768v1#page=5">FreqLens: Interpretable Frequency Attribution for Time Series Forecasting</a></cite>. 作者預印本 arXiv:2602.08768v1。</p>
+</figure>
+
+<figure class="science-chart paper-original" id="paper-figure-6">
+  <figcaption><strong>原論文圖 6 · 換五個種子後，週期還會出現在同一帶嗎？</strong>
+    <span>左邊是 Traffic，右邊是 Weather，每種顏色對應一次不同種子的訓練。沿著同一個排序位置看，點靠得愈近，代表那一帶的週期在多次重跑後愈穩。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/freqlens-forecasting/paper-figure-6.png" aria-label="開啟原圖 6 大圖"><img src="/meownote.github.io/2026/12/11/freqlens-forecasting/paper-figure-6.png" width="1801" height="363" loading="lazy" alt="兩張頻率穩定性圖，各用五種顏色疊出排序後的學得週期。"></a>
+  <p class="paper-credit">CS Chen, X Zhang, EJ Kuo, GY Chen, Q Xie, F Zhang. <cite><a href="https://arxiv.org/pdf/2602.08768v1#page=7">FreqLens: Interpretable Frequency Attribution for Time Series Forecasting</a></cite>. 作者預印本 arXiv:2602.08768v1。</p>
+</figure>
+
 <figure class="science-chart" id="science-traffic">
   <figcaption><strong>交通資料裡學到的兩個週期</strong><span>表 2，五個種子的平均。日與半日參考週期為 24 和 12 小時。 <a href="https://arxiv.org/abs/2602.08768">原論文</a></span></figcaption>
   <a class="science-image" href="science-traffic.png" aria-label="開啟大圖"><img src="science-traffic.png" width="957" height="706" loading="lazy" alt="日週期 · 參考 24; 日週期 · FreqLens 24.6; 半日 · 參考 12; 半日 · FreqLens 11.8"></a>

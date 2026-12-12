@@ -206,10 +206,6 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究將 selective state-space 模型放進視覺骨幹，透過掃描傳遞較遠位置的資訊，再用深層殘差路徑保留有辨識力的局部資訊。在含 241 個細類的 CNFOOD-241 上，拿 VMamba 與其他影像模型做對照。</p>
 <p>VMamba 用選擇性狀態空間把影像位置整理成掃描路徑，讓較遠的圖像區域也能影響表徵。深層殘差替資料和梯度留一條比較短的通路。專文比較的是同一批菜色與切分方法，而不是直接拿不同資料集的百分比替架構排名。</p>
-<figure class="science-flow" id="method-flow">
-  <figcaption>研究流程示意</figcaption>
-  <ol><li><span class="science-step">菜色照片</span></li><li><span class="science-step">掃描保留遠距資訊</span></li><li><span class="science-step">殘差路徑保留特徵</span></li><li><span class="science-step">預測細分類別</span></li></ol>
-</figure>
 
 <figure class="science-chart paper-original" id="paper-figure-2">
   <figcaption><strong>原論文圖 2 · 視覺狀態空間區塊裡，資料走哪兩條路？</strong>
@@ -217,6 +213,11 @@
   </figcaption>
   <a class="science-image" href="/meownote.github.io/2026/12/11/res-vmamba-food/paper-figure-2.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/res-vmamba-food/paper-figure-2.png" width="1800" height="947" loading="lazy" alt="原論文 VSS 區塊圖。主路徑有深度卷積及 SS2D 掃描，平行支路在乘法節點匯合，外層是殘差相加。"></a>
   <p class="paper-credit">CS Chen, GY Chen, D Zhou, D Jiang, D Chen, SH Chang. <cite><a href="https://doi.org/10.1371/journal.pone.0322695.g002">Improving fine-grained food classification using deep residual learning and selective state space models</a></cite>. PLOS ONE 20, e0322695 (2025). 期刊提供原圖 · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">菜色照片</span></li><li><span class="science-step">掃描保留遠距資訊</span></li><li><span class="science-step">殘差路徑保留特徵</span></li><li><span class="science-step">預測細分類別</span></li></ol>
 </figure>
 
 <h2 id="results">看到了什麼結果</h2>

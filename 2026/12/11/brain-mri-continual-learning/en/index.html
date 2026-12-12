@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>BraTS tumor segmentation arrives first and IXI brain-age estimation second. A pretrained 3D MRI backbone stays frozen. Each task trains its own low-rank adapter and output head, using less than 0.1% trainable parameters per task. Dice measures segmentation overlap, and mean absolute error (MAE) measures age prediction error.</p>
 <p>Segmentation has to recover a three-dimensional location, so features pass into a decoder. In the placement experiment in Table 3, encoder-only LoRA scores 0.19 Dice and adapting both encoder and decoder scores 0.50. Dice measures overlap between two masks on a scale that reaches 1 for an exact match. The age error is the same in that comparison because age uses a separate path to one number.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · One shared backbone, two MRI tasks</strong>
+    <span>The gray backbone stays frozen. Each blue branch has its own trainable LoRA adapter and head. The upper branch returns a tumor mask and the lower one estimates brain age. The split shows how an update to the age branch can leave the segmentation weights intact.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/brain-mri-continual-learning/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/brain-mri-continual-learning/paper-figure-1.png" width="1801" height="465" loading="lazy" alt="An MRI goes through a frozen UNet backbone, then branches into tumor segmentation and age estimation."></a>
+  <p class="paper-credit">CS Chen, X Zhang, GY Chen, Q Xie, F Zhang, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2602.23533v1#page=2">Few-Shot Continual Learning for 3D Brain MRI with Frozen Foundation Models</a></cite>. Author preprint arXiv:2602.23533v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Brain MRI</span></li><li><span class="science-step">Frozen backbone</span></li><li><span class="science-step">Segmentation adapter and head</span><span class="science-step">Brain-age adapter and head</span></li><li><span class="science-step">Tumor mask or age</span></li></ol>

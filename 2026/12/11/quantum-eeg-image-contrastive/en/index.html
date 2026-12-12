@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>One side receives EEG time series and the other processes images. A contrastive objective pulls together the representations from the same trial and separates mismatched pairs. The authors insert a quantum encoder into this training setup and check the learned cross-modal representations.</p>
 <p>Figure 2 has an image side and an EEG side. On ThingsEEG 200-way zero-shot classification, the EEG encoders include QSTConv and QNervFormer, each with a graph-attention variant. Graph attention pools information across EEG channels according to learned relationships before EEG and image vectors are scored.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>Paper Figure 3 · Where does the quantum circuit sit in the EEG encoder?</strong>
+    <span>Follow the feature paths from left to right. Convolutions extract temporal and spatial information before attention mixes features. VQC marks the trainable quantum circuit. This figure zooms in on the EEG encoder within the broader EEG-to-image contrastive pipeline.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/paper-figure-3.png" aria-label="Open full-size figure 3"><img src="/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/paper-figure-3.png" width="1542" height="888" loading="lazy" alt="The original QNervFormer architecture shows spatiotemporal convolution, attention, and a variational quantum circuit."></a>
+  <p class="paper-credit">CS Chen, AHW Tsai, SC Huang. <cite><a href="https://arxiv.org/pdf/2408.13919v4#page=3">Quantum multimodal contrastive learning framework</a></cite>. Author preprint arXiv:2408.13919v4.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Paired EEG and image</span></li><li><span class="science-step">EEG → quantum encoder</span><span class="science-step">Image → visual encoder</span></li><li><span class="science-step">Vector similarity</span></li><li><span class="science-step">Rank 200 candidates</span></li></ol>

@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>The thesis uses EEG from 129 patients to predict response to rTMS and iTBS. It compares classical, quantum, and deep learning methods. ACTSNet uses temporal convolutions and attention on frontal EEG and classifies by proximity to learned class prototypes.</p>
 <p>The thesis compares ACTSNet with TapNet. ACTSNet extracts local time patterns from frontal EEG using convolution, combines them with attention, and predicts based on distance to class prototypes. The two stimulation protocols are separate classification tasks with their own cases and labels.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-3-8">
+  <figcaption><strong>Paper Figure 3.8 · From one EEG segment to the closest group prototype</strong>
+    <span>Start with the multichannel recording on the left. Convolutions and attention in the middle encode the time series. The upper right builds class prototypes from labeled EEG examples. The lower right compares a new example with those prototypes to produce a class prediction.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/paper-figure-3-8.png" aria-label="Open full-size figure 3.8"><img src="/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/paper-figure-3-8.png" width="1801" height="799" loading="lazy" alt="The original ACTSNet diagram shows multiple EEG encoding paths, attention-based class prototypes, and distance-based classification."></a>
+  <p class="paper-credit">CS Chen. <cite><a href="https://chishengchen.github.io/Thesis_library2.pdf#page=58">EEG Analysis for Prediction of Antidepressant Responses of Transcranial Magnetic Stimulation in Major Depressive Disorder Based on Attentional Convolution Time Series Prototypical Neural Network Model and Classical/Quantum Machine Learning Approaches (基於注意力機制之時間序列原型卷積神經網路與傳統及量子機器學習模型應用於重度憂鬱症腦波之經顱磁刺激抗憂鬱療效預測與分析)</a></cite>. National Taiwan University thesis, 2021.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Frontal EEG window</span></li><li><span class="science-step">Convolution and attention</span></li><li><span class="science-step">Compare class prototype distances</span></li><li><span class="science-step">Predict response for each protocol</span></li></ol>

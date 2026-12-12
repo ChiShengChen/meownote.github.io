@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究以變分量子電路處理 U-Net 壓縮後的特徵，並研究量子產生的雜訊和特別設計的雜訊排程。把混合模型和同架構的經典版本在 MNIST 與 MedMNIST 上比較。</p>
 <p>U-Net 像先把畫面縮小、抓整體形狀，再逐層放大補細節。變分量子電路放在最窄的中間這層，研究也測了雜訊來源及排程。這個位置便於和架構相近的經典模型做對照，但雜訊本身仍是需要分開看的改動。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>原論文圖 2 · 量子去噪層裡，資料與可訓練參數放在哪？</strong>
+    <span>從左往右讀。第一組旋轉把輸入特徵轉成角度，虛線框裡則是可訓練的旋轉和連接量子位元的閘門，整個框會重複多次。右側量測把電路輸出交回去噪網路。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/data-scarce-quantum-image-generation/paper-figure-2.png" aria-label="開啟原圖 2 大圖"><img src="/meownote.github.io/2026/12/11/data-scarce-quantum-image-generation/paper-figure-2.png" width="1542" height="888" loading="lazy" alt="多量子位元電路由輸入角度編碼、可重複的旋轉與糾纏區塊及量測構成。"></a>
+  <p class="paper-credit">CS Chen, WA Hou, HW Hu, ZS Cai. <cite><a href="https://arxiv.org/pdf/2504.00034v2#page=3">Quantum Generative Models for Image Generation: Insights from MNIST and MedMNIST</a></cite>. 作者預印本 arXiv:2504.00034v2。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">噪聲與訓練影像</span></li><li><span class="science-step">U-Net 編碼縮小</span></li><li><span class="science-step">經典或量子瓶頸</span></li><li><span class="science-step">放大去噪及評分</span></li></ol>

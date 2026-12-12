@@ -206,10 +206,6 @@
 <h2 id="method">How the study works</h2>
 <p>The visual backbone uses a selective state-space scan to move information across locations. Deep residual connections preserve discriminative local information. The study compares VMamba and other models on the 241 fine-grained categories in CNFOOD-241.</p>
 <p>VMamba uses a selective state-space scan so that distant image positions can influence a representation. Deep residual connections give features and gradients a shorter route through layers. The paper compares models on the same dishes and split, so the percentages stay tied to one evaluation.</p>
-<figure class="science-flow" id="method-flow">
-  <figcaption>Study workflow</figcaption>
-  <ol><li><span class="science-step">Food image</span></li><li><span class="science-step">Scan for long-range cues</span></li><li><span class="science-step">Residual path carries features</span></li><li><span class="science-step">Predict the fine-grained class</span></li></ol>
-</figure>
 
 <figure class="science-chart paper-original" id="paper-figure-2">
   <figcaption><strong>Paper Figure 2 · The two paths inside the visual state-space block</strong>
@@ -217,6 +213,11 @@
   </figcaption>
   <a class="science-image" href="/meownote.github.io/2026/12/11/res-vmamba-food/paper-figure-2.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/res-vmamba-food/paper-figure-2.png" width="1800" height="947" loading="lazy" alt="Original VSS-block diagram with a convolution and SS2D scan on the main path, a parallel projection meeting it at multiplication, and an outer residual addition."></a>
   <p class="paper-credit">CS Chen, GY Chen, D Zhou, D Jiang, D Chen, SH Chang. <cite><a href="https://doi.org/10.1371/journal.pone.0322695.g002">Improving fine-grained food classification using deep residual learning and selective state space models</a></cite>. PLOS ONE 20, e0322695 (2025). Publisher image · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Food image</span></li><li><span class="science-step">Scan for long-range cues</span></li><li><span class="science-step">Residual path carries features</span></li><li><span class="science-step">Predict the fine-grained class</span></li></ol>
 </figure>
 
 <h2 id="results">What the study found</h2>

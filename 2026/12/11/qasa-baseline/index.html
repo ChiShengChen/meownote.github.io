@@ -221,14 +221,6 @@
 <p>在 ETTh1 的真實變壓器油溫比較中，原版、經典瓶頸和 QASA 的 MAE 是 0.0718、0.0621、0.0675。經典瓶頸在這一列更低。再回頭看合成訊號的好幾列，才會發現窄特徵路徑的效果取決於訊號本身。這解釋為何圖要同時給出它幫到和幫不到的例子。</p>
 
 <h3 id="compare-results">三個模型一起看</h3>
-<figure>
-  <img src="mae.png" width="1200" height="670" alt="混沌 logistic 任務的 MAE 依序為原版 0.373、經典瓶頸 0.344、QASA 0.341。阻尼振盪則依序為 0.038、0.064、0.117。">
-  <figcaption>同一實驗協定下的兩個合成任務。數字是 5 個種子的平均 MAE。資料來自論文表 7。</figcaption>
-</figure>
-<p>在混沌 logistic 任務上，QASA 的平均 MAE 從原版的 0.373 降到 0.341。加上經典瓶頸後得到 0.344，和 QASA 的差距落在種子變異內。季節趨勢任務也看到類似的情形。換成乾淨的阻尼振盪序列，原版 Transformer 的平均 MAE 最低，QASA 的最高。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文表 7</a></p>
-<p>真實資料 ETTh1 的案例也值得一起看。表 8 的那次設定下，原版、經典瓶頸和 QASA 的 MAE 分別為 0.0718、0.0621 和 0.0675。經典瓶頸在同一設定下也有最低的 MSE。這些結果支持精簡的特徵瓶頸在部分任務上有用，量子實作在這組對照中帶來的額外預測收益則未獲證實。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文表 8</a></p>
-
-<p>表 7 有一列我很想拉你一起看，方波。QASA 的 MAE 從原版的 0.869 降到 0.795，MSE 卻從 0.987 升到 1.119。平方誤差會給大偏差更多權重，所以如果你在乎偶爾一次預測偏很遠，我會把兩個分數一起攤開，再畫殘差，看大偏差出現在哪些時刻。方波的跳變點就很值得先翻去看。 <cite><a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Quantum Adaptive Self-Attention for Quantum Transformer Models, Table 7</a></cite></p>
 
 <figure class="science-chart paper-original" id="paper-figure-5">
   <figcaption><strong>原論文圖 5 · 量子與經典瓶頸都把資訊集中到少數成分</strong>
@@ -237,6 +229,15 @@
   <a class="science-image" href="/meownote.github.io/2026/12/11/qasa-baseline/paper-figure-5.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/qasa-baseline/paper-figure-5.png" width="1451" height="599" loading="lazy" alt="左圖為混沌 logistic 任務的奇異值譜，右圖為累積譜能量。量子及經典窄瓶頸曲線都以少數成分累積大部分能量。"></a>
   <p class="paper-credit">Chi-Sheng Chen and En-Jui Kuo. <cite><a href="https://doi.org/10.1088/2058-9565/ae8b21">Quantum Adaptive Self-Attention for Quantum Transformer Models</a></cite>. Quantum Science and Technology 11, 035051 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
 </figure>
+
+<figure>
+  <img src="mae.png" width="1200" height="670" alt="混沌 logistic 任務的 MAE 依序為原版 0.373、經典瓶頸 0.344、QASA 0.341。阻尼振盪則依序為 0.038、0.064、0.117。">
+  <figcaption>同一實驗協定下的兩個合成任務。數字是 5 個種子的平均 MAE。資料來自論文表 7。</figcaption>
+</figure>
+<p>在混沌 logistic 任務上，QASA 的平均 MAE 從原版的 0.373 降到 0.341。加上經典瓶頸後得到 0.344，和 QASA 的差距落在種子變異內。季節趨勢任務也看到類似的情形。換成乾淨的阻尼振盪序列，原版 Transformer 的平均 MAE 最低，QASA 的最高。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文表 7</a></p>
+<p>真實資料 ETTh1 的案例也值得一起看。表 8 的那次設定下，原版、經典瓶頸和 QASA 的 MAE 分別為 0.0718、0.0621 和 0.0675。經典瓶頸在同一設定下也有最低的 MSE。這些結果支持精簡的特徵瓶頸在部分任務上有用，量子實作在這組對照中帶來的額外預測收益則未獲證實。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文表 8</a></p>
+
+<p>表 7 有一列我很想拉你一起看，方波。QASA 的 MAE 從原版的 0.869 降到 0.795，MSE 卻從 0.987 升到 1.119。平方誤差會給大偏差更多權重，所以如果你在乎偶爾一次預測偏很遠，我會把兩個分數一起攤開，再畫殘差，看大偏差出現在哪些時刻。方波的跳變點就很值得先翻去看。 <cite><a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Quantum Adaptive Self-Attention for Quantum Transformer Models, Table 7</a></cite></p>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>真正有辨識力的對照，是把路徑同樣變窄、換掉實作方式。它讓開頭的分數有了更具體的解釋：低維瓶頸可以解釋這批比較裡觀察到的改善。</p>

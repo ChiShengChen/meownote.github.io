@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>The study keeps the Transformer fixed and compares Euclidean, Log-Euclidean, and Bures–Wasserstein (BWSPD) embeddings. It derives gradient properties from matrix conditioning, then runs over 1,500 experiments across motor imagery, ERP, and SSVEP data from 36 people.</p>
 <p>SPD matrices are symmetric positive definite. A matrix logarithm moves them to a coordinate system suited to linear operations before making tokens. BWSPD provides a different way to represent distances. The study changes the map into tokens while holding the Transformer design fixed so differences can be tied more closely to the representation.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · Change the geometry and keep the processing path fixed</strong>
+    <span>Start with the covariance matrix. The blue path takes a matrix square root, orange takes a matrix logarithm, and green uses the original matrix. Each extracts the upper triangle and then uses the same projection, normalization, Transformer, and classifier design.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/spd-eeg-geometry/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/spd-eeg-geometry/paper-figure-1.png" width="1464" height="354" loading="lazy" alt="Three representations of a positive-definite matrix are vectorized before entering a shared projection and Transformer classifier design."></a>
+  <p class="paper-credit">CS Chen, EJ Kuo, GY Chen, X Zhang, F Zhang. <cite><a href="https://arxiv.org/pdf/2601.21521v1#page=3">A Unified SPD Token Transformer Framework for EEG Classification: Systematic Comparison of Geometric Embeddings</a></cite>. Author preprint arXiv:2601.21521v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">EEG channels</span></li><li><span class="science-step">Window covariance matrices</span></li><li><span class="science-step">Log-Euclidean</span><span class="science-step">BWSPD</span><span class="science-step">Euclidean map</span></li><li><span class="science-step">One Transformer design</span></li></ol>

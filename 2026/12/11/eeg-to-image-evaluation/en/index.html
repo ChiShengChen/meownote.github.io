@@ -209,6 +209,15 @@
 
 <h3 id="four-rows">Four rows for the same visual stimulus</h3>
 <p>The top row shows the images presented during EEG recording. The second conditions the generator on a CLIP embedding of the original image, which provides a reference for what the generator can do with a rich visual prompt. The third passes an EEG embedding directly to the generator. The fourth first maps the EEG embedding into a CLIP-like representation with a diffusion prior.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>Paper Figure 2 · How NERV turns multichannel EEG into one representation</strong>
+    <span>Start at the bottom. EEG channels are split into patches, given position information, and sent through the Transformer. Cross-attention on the right helps combine the signal into the output features used in the generation pipeline.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/paper-figure-2.jpg" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/paper-figure-2.jpg" width="800" height="496" loading="lazy" alt="The original NERV diagram shows channel patches and position encodings feeding attention, cross-attention, and a projection to output features."></a>
+  <p class="paper-credit">© Chi-Sheng Chen, Shao-Hsuan Chang, Che-Wei Liu, Tung-Ming Pan. <cite><a href="https://medinform.jmir.org/2025/1/e72027">Exploring the potential of electroencephalography signal-based image generation using diffusion models: Integrative framework combining mixed methods and multimodal analysis</a></cite>. JMIR Medical Informatics 13, e72027 (2025) · Originally published in JMIR Medical Informatics. Publisher image · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <figure id="architecture" aria-describedby="architecture-caption">
   <img src="necomimi-architecture.png" width="960" height="804" loading="lazy" alt="NERV encodes multichannel EEG. The one-stage pipeline passes the embedding directly to IP-Adapter. The two-stage pipeline first produces a CLIP-like embedding with a diffusion prior. Both condition SDXL Turbo.">
   <figcaption id="architecture-caption">Both EEG inference paths share the IP-Adapter and SDXL Turbo. The original stimuli in the published Figure 3 provide a separate reference condition. <a href="https://medinform.jmir.org/2025/1/e72027">Paper methods</a> · <a href="necomimi-architecture.png">Full-size diagram</a></figcaption>
@@ -220,14 +229,6 @@
 <p>Compare the third and fourth rows with the stimuli. The two-stage pipeline sometimes changes a generic landscape into an image closer to the stimulus category. Judge the object category, composition, and details separately. A hand-picked example gives little information about how consistently the pipeline preserves each one.</p>
 
 <p>There’s a score in the paper I’d show you next. CAT checks the generated image against tags for the paired stimulus, including object category, background, and attributes. NERV averaged 439.7 out of 1,000. Imagine the stimulus was a plane on a deck and the generated image kept the plane but lost the deck and sea. That’s the kind of detail I want to see alongside FID’s comparison of the two image distributions. <cite><a href="https://medinform.jmir.org/2025/1/e72027">NECOMIMI, Table 3 and the CAT score</a></cite></p>
-
-<figure class="science-chart paper-original" id="paper-figure-2">
-  <figcaption><strong>Paper Figure 2 · How NERV turns multichannel EEG into one representation</strong>
-    <span>Start at the bottom. EEG channels are split into patches, given position information, and sent through the Transformer. Cross-attention on the right helps combine the signal into the output features used in the generation pipeline.</span>
-  </figcaption>
-  <a class="science-image" href="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/paper-figure-2.jpg" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/eeg-to-image-evaluation/paper-figure-2.jpg" width="800" height="496" loading="lazy" alt="The original NERV diagram shows channel patches and position encodings feeding attention, cross-attention, and a projection to output features."></a>
-  <p class="paper-credit">© Chi-Sheng Chen, Shao-Hsuan Chang, Che-Wei Liu, Tung-Ming Pan. <cite><a href="https://medinform.jmir.org/2025/1/e72027">Exploring the potential of electroencephalography signal-based image generation using diffusion models: Integrative framework combining mixed methods and multimodal analysis</a></cite>. JMIR Medical Informatics 13, e72027 (2025) · Originally published in JMIR Medical Informatics. Publisher image · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
-</figure>
 
 <h2 id="results">What the study found</h2>
 <p>In the journal paper, the two-stage EEG generator averages FID 183.8 over ten participants. Replacing six posterior channels with noise raises it to 240.6. Lower FID means a closer match to the reference distribution. The preprint also notes the model’s tendency to generate broad concepts such as landscapes in place of specific objects.</p>

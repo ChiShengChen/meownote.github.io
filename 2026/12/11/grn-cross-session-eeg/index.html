@@ -215,6 +215,14 @@
 <p>IV-2a 準確率改變 +0.25 個百分點，95% 區間為 −0.06 到 +0.56。IV-2b 改變 −0.02 個百分點，區間也涵蓋零。換成平均反應後，兩組資料分別只有 28/12,960 和 13/14,200 次判斷改變。</p>
 <p>表 I 用信賴區間顯示每種訓練流程加 GRN 後的效果。嚴格 IV-2a 估計 +0.25 個百分點，但區間跨零。把驗證方式換成 rotating，原版分數從 76.47% 變 81.71%，GRN 的估計差則只有 −0.31 個百分點。要能比較小模組，比較規則得先固定。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>原論文圖 2 · 總分變動小，逐筆預測有沒有跟著動？</strong>
+    <span>先看（a）的實心點和信賴區間，兩套資料的平均準確率差都靠近零。再看（b）和（c）用固定回應重播後的變化。分類分數被推動時，原本就貼近決策邊界的試次更容易改判，這在整體準確率差裡看不出來。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/grn-cross-session-eeg/paper-figure-2.png" aria-label="開啟原圖 2 大圖"><img src="/meownote.github.io/2026/12/11/grn-cross-session-eeg/paper-figure-2.png" width="1801" height="584" loading="lazy" alt="三個面板依序呈現成對準確率差、分類分數偏移相對於決策落差，以及特徵殘差和改判比例。"></a>
+  <p class="paper-credit">CS Chen, YW Chen. <cite><a href="https://arxiv.org/pdf/2611.39636v2#page=3">Global Response Normalization in a Convolutional Transformer Network for Cross-Session Motor Imagery EEG</a></cite>. 作者預印本 arXiv:2611.39636v2。</p>
+</figure>
+
 <figure class="science-chart" id="science-effect">
   <figcaption><strong>加入 GRN 的效果與 95% 區間</strong><span>表 I，配對估計。垂直線是零差異。 <a href="https://arxiv.org/abs/2611.39636">原論文</a></span></figcaption>
   <a class="science-image" href="science-effect.png" aria-label="開啟大圖"><img src="science-effect.png" width="957" height="706" loading="lazy" alt="IV-2a · strict 0.25; IV-2a · rotating -0.31; IV-2a · refit 0.06; IV-2b · strict -0.02"></a>

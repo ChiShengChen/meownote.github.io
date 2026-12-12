@@ -215,6 +215,14 @@
 <p>CIFAR-10 預印本表 I 比較經典 RL 控制器與混合 QRL。混合控制器參數較少，表列的平均 LPIPS 較低、PSNR 較高，SSIM 在報表精度下持平。另有量子位數與電路深度的比較。</p>
 <p>預印本表 I 的控制器參數由約 9.3k 到 2.5k，LPIPS 從 0.2221 到 0.2142，SSIM 的表列平均同為 0.0438。把它們分開看：省掉不少參數是一個工程結果，感知分數的變化較小，而且同時要看不同圖的變異。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 節錄 · 量子與經典控制器生成的範例</strong>
+    <span>上排是量子方法，下排是經典方法。原圖這兩排從左到右是飛機、汽車、鳥、貓和鹿。可以挑同一欄比較形狀與背景，再回到文中的 FID、LPIPS 看整批輸出。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qrl-diffusion-guidance/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/qrl-diffusion-guidance/paper-figure-1.png" width="1518" height="570" loading="lazy" alt="原論文圖 1 的兩排生成結果，同欄對照量子與經典方法，各有五個影像類別。"></a>
+  <p class="paper-credit">CS Chen, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2509.14163v1#page=3">Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures</a></cite>. 作者預印本 arXiv:2509.14163v1。</p>
+</figure>
+
 <figure class="science-chart" id="science-size">
   <figcaption><strong>去噪控制器的參數預算</strong><span>表 I，約數。圖只比較控制器參數量。 <a href="https://doi.org/10.1109/ICASSP55912.2026.11461991">原論文</a></span></figcaption>
   <a class="science-image" href="science-size.png" aria-label="開啟大圖"><img src="science-size.png" width="957" height="490" loading="lazy" alt="經典 RL（MLP） 9.3; 混合 QRL 2.5"></a>

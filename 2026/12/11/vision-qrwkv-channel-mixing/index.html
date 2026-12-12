@@ -206,10 +206,6 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究在 RWKV 的 channel mixing 放進變分量子電路，保留其餘影像分類架構的比較設定。用 MedMNIST 系列、MNIST 與 FashionMNIST 等 14 個資料集比較經典與混合模型。</p>
 <p>RWKV 的 time mixing 讓不同 token 互通訊息；channel mixing 把同一個 token 的特徵重新組合。研究只在通道混合放量子電路，讓整個分類過程可以在相似的骨架上對照。在影像輸入上，這些 token 來自不同位置。</p>
-<figure class="science-flow" id="method-flow">
-  <figcaption>研究流程示意</figcaption>
-  <ol><li><span class="science-step">影像區塊變成 token</span></li><li><span class="science-step">跨位置傳訊息</span></li><li><span class="science-step">電路混合同一位置的特徵</span></li><li><span class="science-step">比較各影像資料集</span></li></ol>
-</figure>
 
 <figure class="science-chart paper-original" id="paper-figure-1">
   <figcaption><strong>原論文圖 1 節錄 · 電路加在通道混合的哪裡？</strong>
@@ -217,6 +213,11 @@
   </figcaption>
   <a class="science-image" href="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/paper-figure-1-detail.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/paper-figure-1-detail.png" width="1460" height="396" loading="lazy" alt="Vision-QRWKV 原論文圖 1 的下方細節。左側是綠色時間混合，右側是粉紅色通道混合，右區 VQC 與前饋層並排。"></a>
   <p class="paper-credit">© Chi-Sheng Chen. <cite><a href="https://arxiv.org/pdf/2506.06633#page=3">Vision-QRWKV: Exploring Quantum-Enhanced RWKV Models for Image Classification</a></cite>. arXiv:2506.06633 (2025). 取自作者預印本圖 1 下半部。</p>
+</figure>
+
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">影像區塊變成 token</span></li><li><span class="science-step">跨位置傳訊息</span></li><li><span class="science-step">電路混合同一位置的特徵</span></li><li><span class="science-step">比較各影像資料集</span></li></ol>
 </figure>
 
 <h2 id="results">看到了什麼結果</h2>

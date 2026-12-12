@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究把歐氏、Log-Euclidean 和 Bures–Wasserstein（BWSPD）嵌入放在同一套 Transformer 中比較。理論分析從矩陣的條件比出發，推導嵌入的梯度特性，再在動作想像、ERP 和 SSVEP 共 36 名受試者的資料上跑超過 1,500 次實驗。</p>
 <p>SPD 是對稱正定矩陣。對它用矩陣對數，像先換到一張適合做線性運算的地圖，再把值當 token。BWSPD 則用另一種方式表達矩陣距離。論文把嵌入函數換掉、Transformer 維持同一套設計，試著把分類頭和幾何表徵的影響分開。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 只換一個幾何表示，其他路徑共用</strong>
+    <span>從左邊的協方差矩陣出發，藍、橘、綠分別先取矩陣平方根、矩陣對數或直接取上三角。三條路在向量處會合，接同一種投影、正規化、Transformer 和分類頭，讓比較能聚焦在表示法。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/spd-eeg-geometry/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/spd-eeg-geometry/paper-figure-1.png" width="1464" height="354" loading="lazy" alt="三種正定矩陣表示各自向量化，接到相同的投影與 Transformer 分類架構。"></a>
+  <p class="paper-credit">CS Chen, EJ Kuo, GY Chen, X Zhang, F Zhang. <cite><a href="https://arxiv.org/pdf/2601.21521v1#page=3">A Unified SPD Token Transformer Framework for EEG Classification: Systematic Comparison of Geometric Embeddings</a></cite>. 作者預印本 arXiv:2601.21521v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">各通道 EEG</span></li><li><span class="science-step">視窗共變異矩陣</span></li><li><span class="science-step">Log-Euclidean</span><span class="science-step">BWSPD</span><span class="science-step">歐氏映射</span></li><li><span class="science-step">同一 Transformer 比較</span></li></ol>

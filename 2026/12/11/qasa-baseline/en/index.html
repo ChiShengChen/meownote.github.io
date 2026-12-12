@@ -220,14 +220,6 @@
 <p>On ETTh1 transformer oil temperature, MAE is 0.0718 for the original, 0.0621 for the classical bottleneck, and 0.0675 for QASA. The classical bottleneck leads that comparison. Looking back at several synthetic signals shows that a narrower feature path can have different effects depending on the signal. That is why the article visualizes favorable and unfavorable cases.</p>
 
 <h3 id="compare-results">Compare all three models</h3>
-<figure>
-  <img src="mae.png" width="1200" height="670" alt="For the chaotic logistic task, MAE is 0.373 for the original Transformer, 0.344 for the classical bottleneck, and 0.341 for QASA. For the damped oscillator the values are 0.038, 0.064, and 0.117.">
-  <figcaption>Two synthetic tasks under the same protocol. The bars show mean MAE across five seeds. Data from Table 7.</figcaption>
-</figure>
-<p>On the chaotic logistic task, QASA lowered mean MAE from 0.373 for the original Transformer to 0.341. The classical bottleneck reached 0.344, and the gap between the two bottleneck variants was within seed variability. The seasonal trend task showed a similar pattern. On the clean damped oscillator, the original Transformer had the lowest mean MAE and QASA had the highest. <a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Table 7</a></p>
-<p>On the real-world ETTh1 dataset, the original Transformer, classical bottleneck, and QASA had MAEs of 0.0718, 0.0621, and 0.0675 under the Table 8 settings. The classical bottleneck also had the lowest MSE. These comparisons support the use of a compact bottleneck for some tasks. They leave any additional forecasting benefit from the circuit unestablished. <a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Table 8</a></p>
-
-<p>Here’s the row I’d point you to in Table 7. On the square wave, QASA took MAE from 0.869 to 0.795, and MSE went from 0.987 to 1.119. Squaring gives large misses more weight. If an occasional big miss matters to you, I’d read both scores, then plot the residuals and see when those misses show up. The jumps in the square wave are a natural place to look first. <cite><a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Quantum Adaptive Self-Attention for Quantum Transformer Models, Table 7</a></cite></p>
 
 <figure class="science-chart paper-original" id="paper-figure-5">
   <figcaption><strong>Paper Figure 5 · Both bottlenecks concentrate features into fewer components</strong>
@@ -236,6 +228,15 @@
   <a class="science-image" href="/meownote.github.io/2026/12/11/qasa-baseline/paper-figure-5.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/qasa-baseline/paper-figure-5.png" width="1451" height="599" loading="lazy" alt="Singular-value spectra on the left and cumulative spectral energy on the right for chaotic logistic forecasting. Both bottlenecks concentrate most of the energy in fewer components."></a>
   <p class="paper-credit">Chi-Sheng Chen and En-Jui Kuo. <cite><a href="https://doi.org/10.1088/2058-9565/ae8b21">Quantum Adaptive Self-Attention for Quantum Transformer Models</a></cite>. Quantum Science and Technology 11, 035051 (2026). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
 </figure>
+
+<figure>
+  <img src="mae.png" width="1200" height="670" alt="For the chaotic logistic task, MAE is 0.373 for the original Transformer, 0.344 for the classical bottleneck, and 0.341 for QASA. For the damped oscillator the values are 0.038, 0.064, and 0.117.">
+  <figcaption>Two synthetic tasks under the same protocol. The bars show mean MAE across five seeds. Data from Table 7.</figcaption>
+</figure>
+<p>On the chaotic logistic task, QASA lowered mean MAE from 0.373 for the original Transformer to 0.341. The classical bottleneck reached 0.344, and the gap between the two bottleneck variants was within seed variability. The seasonal trend task showed a similar pattern. On the clean damped oscillator, the original Transformer had the lowest mean MAE and QASA had the highest. <a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Table 7</a></p>
+<p>On the real-world ETTh1 dataset, the original Transformer, classical bottleneck, and QASA had MAEs of 0.0718, 0.0621, and 0.0675 under the Table 8 settings. The classical bottleneck also had the lowest MSE. These comparisons support the use of a compact bottleneck for some tasks. They leave any additional forecasting benefit from the circuit unestablished. <a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Table 8</a></p>
+
+<p>Here’s the row I’d point you to in Table 7. On the square wave, QASA took MAE from 0.869 to 0.795, and MSE went from 0.987 to 1.119. Squaring gives large misses more weight. If an occasional big miss matters to you, I’d read both scores, then plot the residuals and see when those misses show up. The jumps in the square wave are a natural place to look first. <cite><a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Quantum Adaptive Self-Attention for Quantum Transformer Models, Table 7</a></cite></p>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The revealing control makes the feature path equally narrow and changes how it is implemented. This pins down a more concrete explanation for the opening score: the low-dimensional bottleneck can account for the improvement seen in these comparisons.</p>

@@ -209,6 +209,15 @@
 
 <h3 id="three-times">把時間戳放到對的位置</h3>
 <p>眼動估計可以記下相機擷取來源影格 <var>t</var><sub>c</sub>、引擎送出凝視座標 <var>t</var><sub>e</sub>，以及前端更新游標後進入的下一個 <code>requestAnimationFrame</code> <var>t</var><sub>r</sub>。論文用前兩者的差量影格到結果的延遲。第三個時間戳讓我們估計到瀏覽器繪製前的延遲。若要量到螢幕真正發光的時間，還需要別的量測方法。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-4">
+  <figcaption><strong>原論文圖 4 · 同一支 Webcam，兩條路怎麼對時？</strong>
+    <span>從最上方的 rVFC 影格時鐘往下看。右路把時間戳記跟著每一格送進 FaceMesh + KRR，左路則替 WebGazer 已產生的樣本事後補標。兩條路雖然共用攝影機，能對到的起算時間精度不同。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/webcam-gaze-latency/paper-figure-4.png" aria-label="開啟原圖 4 大圖"><img src="/meownote.github.io/2026/12/11/webcam-gaze-latency/paper-figure-4.png" width="1801" height="978" loading="lazy" alt="Webcam 影格時鐘分岔至 WebGazer 和 FaceMesh + KRR，之後接到共用的平滑、凝視判定與輸出。"></a>
+  <p class="paper-credit">CS Chen, GA Brat. <cite><a href="https://arxiv.org/pdf/2608.11566v2#page=16">Measuring Browser Webcam Gaze Honestly: A Capture-Clock Methodology and Open Reference Implementation</a></cite>. 作者預印本 arXiv:2608.11566v2。</p>
+</figure>
+
 <figure>
   <img src="timeline.png" width="1200" height="440" alt="影格先擷取，接著呈現，然後引擎送出結果，最後是繪製前的 rAF。從呈現時刻起算的延遲較短。">
   <figcaption>量測事件示意圖。用 <code>presentationTime</code> 起算會縮短區間，因此得到擷取到出結果延遲的下限。</figcaption>

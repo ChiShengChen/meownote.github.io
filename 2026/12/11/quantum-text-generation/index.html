@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究用簡單句、短篇故事、量子片語、俳句和諺語來評估 Transformer、QKSAN、QRWKV 和 QASA 等模型。用困惑度、BLEU、詞彙多樣性和重複率，分別追蹤對語料的預測、與參考文字的重疊和輸出用字。</p>
 <p>實驗讓經典 Transformer、MLP 與幾種量子或量子啟發的序列模型在短句、故事、俳句等不同型態的資料上生成文字。困惑度是在已知前文時模型平均多意外，重複率量的是重複，Distinct-1 則數不同詞。用這群尺一起量，比只看一個總冠軍能解釋更多。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>原論文圖 3 · Quantum RWKV 把時間混合和通道混合放在哪裡？</strong>
+    <span>上半部是一層從輸入到輸出的路徑。下半部把它拆開，左邊沿序列混合資訊，右邊把量子電路和原有前饋層並列。這張圖能幫你對照文章裡另一種設計 QASA 改動的部位。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/quantum-text-generation/paper-figure-3.png" aria-label="開啟原圖 3 大圖"><img src="/meownote.github.io/2026/12/11/quantum-text-generation/paper-figure-3.png" width="1536" height="876" loading="lazy" alt="Quantum RWKV 的時間混合區塊，以及包含平行量子電路與前饋層的通道混合區塊。"></a>
+  <p class="paper-credit">CS Chen, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2508.21332v1#page=3">Quantum-enhanced natural language generation: A multi-model framework with hybrid quantum-classical architectures</a></cite>. 作者預印本 arXiv:2508.21332v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">輸入語料</span></li><li><span class="science-step">比較生成架構</span></li><li><span class="science-step">產生候選文字</span></li><li><span class="science-step">分開量選字與順序</span></li></ol>

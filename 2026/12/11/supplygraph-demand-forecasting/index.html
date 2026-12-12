@@ -205,6 +205,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究比較 MLP、GNN 與 GCN，採用 7:2:1 的訓練、驗證、測試切分並用 MAE、MSE 評分。單節點實驗把 164 個節點的歷史疊成時間窗，鄰接矩陣設定為單位矩陣，各節點只有自迴圈。</p>
 <p>把 164 個節點各自幾天的資料疊起來，可以做出每個時間窗的輸入。鄰接矩陣用單位矩陣時，圖上的聚合保留每個節點自己的訊號。後面的全連接層仍能學出複雜的特徵，研究就有了利用時序本身的對照。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 相鄰供應點的歷史需求怎麼進模型？</strong>
+    <span>左邊是供應節點與連線，上方則疊起各節點的歷史序列。中間的圖層沿著連線傳遞資訊，讓一個節點的預測可以吸收供應網路鄰居的訊號。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/supplygraph-demand-forecasting/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/supplygraph-demand-forecasting/paper-figure-1.png" width="1801" height="1029" loading="lazy" alt="供應網路與節點時間序列經過多層圖神經網路後輸出預測。"></a>
+  <p class="paper-credit">CS Chen, YJ Chen. <cite><a href="https://arxiv.org/pdf/2501.06221v1#page=4">Optimizing supply chain networks with the power of graph neural networks</a></cite>. 作者預印本 arXiv:2501.06221v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">節點需求歷史</span></li><li><span class="science-step">疊成時間窗</span></li><li><span class="science-step">自迴圈圖聚合</span></li><li><span class="science-step">各產品的需求預測</span></li></ol>

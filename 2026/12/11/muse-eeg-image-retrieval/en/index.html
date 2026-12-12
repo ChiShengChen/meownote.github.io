@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>The study compares EEG encoders designed for multichannel time series and pretrains with contrastive learning that preserves similarity structure. Paired EEG and image representations are pulled together while the neighborhoods in both modalities are encouraged to align. At test time, similarity ranks the candidates.</p>
 <p>Contrastive training brings matching EEG and image vectors closer. Similarity keeping adds another idea: if two examples have a relationship on the image side, their EEG representations should retain useful parts of that relationship. That gives you a map of neighboring places as well as a list of addresses.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-4">
+  <figcaption><strong>Paper Figure 4 · Where do features start interacting in each EEG encoder?</strong>
+    <span>The models on the left rely mainly on temporal and spatial convolutions. In the two rightmost columns, NervFormer combines feature paths before cross-attention. BN, IN, and LN stand for batch, instance, and layer normalization.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/paper-figure-4.png" aria-label="Open full-size figure 4"><img src="/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/paper-figure-4.png" width="1801" height="926" loading="lazy" alt="The paper compares EEG encoder designs. Two NervFormer variants on the right combine feature branches and apply cross-attention."></a>
+  <p class="paper-credit">CS Chen, CS Wei. <cite><a href="https://arxiv.org/pdf/2406.16910v1#page=4">Mind&#x27;s eye: Image recognition by EEG via multimodal similarity-keeping contrastive learning</a></cite>. Author preprint arXiv:2406.16910v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Encode the EEG</span><span class="science-step">Encode candidate images</span></li><li><span class="science-step">Align matched pairs</span></li><li><span class="science-step">Keep similarity structure</span></li><li><span class="science-step">Rank candidate images</span></li></ol>

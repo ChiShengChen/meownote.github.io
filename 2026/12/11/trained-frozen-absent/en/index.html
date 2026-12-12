@@ -215,6 +215,14 @@
 <p>Across 500 out-of-sample days, equivalence tests placed the annualized Sharpe difference between trained and frozen circuits within ±0.03 (p = 0.0055). The design could resolve only a wider gap for removing the circuit entirely. After adjustment for backtest selection, no condition separated clearly from zero.</p>
 <p>In the 500 out-of-sample days in Table 4, trained and frozen circuits have Sharpe estimates of −0.088 and −0.096. Their individual confidence intervals are wide. The shared days allow a more precise estimate of the paired difference. The uncertainty around each model still matters for judging whether any delivers risk-adjusted return.</p>
 
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>Paper Figure 2 · How much did training change Sharpe from the same starting point?</strong>
+    <span>Each point pairs results from the same fold and seed. The horizontal axis freezes the circuit and the vertical axis trains it. Points mostly track the diagonal, showing very similar risk-adjusted performance in this paired comparison.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/trained-frozen-absent/paper-figure-2.png" aria-label="Open full-size figure 2"><img src="/meownote.github.io/2026/12/11/trained-frozen-absent/paper-figure-2.png" width="1650" height="1494" loading="lazy" alt="Twenty paired Sharpe observations plot frozen circuits horizontally and trained circuits vertically, close to the equality line."></a>
+  <p class="paper-credit">CS Chen, X Zhang, EJ Kuo, R Fu, Q Xie, F Zhang. <cite><a href="https://arxiv.org/pdf/2611.10801v1#page=14">Trained, Frozen, or Absent: Identifying What a Quantum Layer Contributes to Cross-Sectional Equity Ranking</a></cite>. Author preprint arXiv:2611.10801v1.</p>
+</figure>
+
 <figure class="science-chart" id="science-uncertainty">
   <figcaption><strong>Sharpe estimates and 95% intervals over 500 days</strong><span>Table 4, intervals by condition. Circuit equivalence uses a separate paired test. <a href="https://arxiv.org/abs/2611.10801">Original paper</a></span></figcaption>
   <a class="science-image" href="science-uncertainty.png" aria-label="Open full-size figure"><img src="science-uncertainty.png" width="957" height="598" loading="lazy" alt="Trained circuit -0.088; Frozen circuit -0.096; No circuit -0.006"></a>

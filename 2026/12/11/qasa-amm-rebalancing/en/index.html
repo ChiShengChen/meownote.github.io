@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>It uses BTCUSDC daily data from January 2024 to January 2025 and splits chronologically 70/15/15. This QASA variant uses circuits to produce query, key, and value features, then applies standard softmax attention. The backtest includes classical, hybrid, and pure quantum models.</p>
 <p>In self-attention, a query is like a request for what today needs from history, keys identify which past days match, and values carry what those days contribute. QASA-Sequence uses variational circuits to make those three sets of features, followed by classical softmax attention. It shares ideas with the separate synthetic-series study while using its own architecture.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · Where does the quantum circuit enter the attention model?</strong>
+    <span>The top shows a standard Transformer encoder layer. The bottom shows the version with a quantum circuit. Follow the lower path from multi-head attention to the VQC to see which operations the design keeps classical.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qasa-amm-rebalancing/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/qasa-amm-rebalancing/paper-figure-1.png" width="1536" height="876" loading="lazy" alt="Two encoder paths compare a standard Transformer and an encoder containing a variational quantum circuit."></a>
+  <p class="paper-credit">CS Chen, AHW Tsai. <cite><a href="https://arxiv.org/pdf/2509.16955v1#page=2">Quantum Adaptive Self-Attention for Financial Rebalancing: An Empirical Study on Automated Market Makers in Decentralized Finance</a></cite>. Author preprint arXiv:2509.16955v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">BTCUSDC history</span></li><li><span class="science-step">Circuit generates queries, keys, values</span></li><li><span class="science-step">Attention and binary prediction</span></li><li><span class="science-step">Backtest allocations</span></li></ol>

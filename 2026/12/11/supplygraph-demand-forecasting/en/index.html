@@ -205,6 +205,15 @@
 <h2 id="method">How the study works</h2>
 <p>The study compares MLP, GNN, and GCN models with a 7:2:1 train, validation, and test split and uses MAE and MSE. The single-node experiment builds windows from histories for 164 nodes. It uses an identity adjacency matrix, giving each node only a self-loop.</p>
 <p>The pipeline stacks histories from 164 nodes into windows. An identity adjacency matrix keeps each node’s input unchanged at the aggregation step. Subsequent fully connected layers can still learn complex transformations. The self-loop setup gives a comparison that uses the temporal inputs without passing messages across graph edges.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · How do nearby supply nodes inform a demand forecast?</strong>
+    <span>The network on the left shows supply nodes and links, and the stacked traces above it show their histories. The graph layers in the middle pass information along links, so a node’s forecast can draw on signals from its neighbors.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/supplygraph-demand-forecasting/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/supplygraph-demand-forecasting/paper-figure-1.png" width="1801" height="1029" loading="lazy" alt="A supply network and node time series feed multiple graph neural network layers and produce a prediction."></a>
+  <p class="paper-credit">CS Chen, YJ Chen. <cite><a href="https://arxiv.org/pdf/2501.06221v1#page=4">Optimizing supply chain networks with the power of graph neural networks</a></cite>. Author preprint arXiv:2501.06221v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Node demand histories</span></li><li><span class="science-step">Stack into windows</span></li><li><span class="science-step">Aggregate self-loops</span></li><li><span class="science-step">Forecast demand by product</span></li></ol>

@@ -215,6 +215,14 @@
 <p>500 個樣本外交易日的等效性檢定，把訓練與凍結電路的年化 Sharpe 差異限制在 ±0.03 內（p = 0.0055）。拿掉整層的比較只能排除更大的差距。經回測偏差調整後，沒有條件能和零明確區分。</p>
 <p>表 4 的 500 個樣本外交易日裡，訓練電路 −0.088、凍結電路 −0.096，估計配對差很小。各自的 Sharpe 區間卻都很寬。共用同一串交易日使配對差可以較精確；要判斷任何一條是否真的賺到風險調整後的報酬，還是得看每條線自身的不確定性。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>原論文圖 2 · 同一個起點，訓練電路後的 Sharpe 改了多少？</strong>
+    <span>一個點是同一摺資料、同一隨機種子下的一對結果。橫軸把電路凍結，縱軸讓電路可訓練。點大多沿著對角線走，表示兩種設定在這次成對比較中給出很接近的風險調整績效。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/trained-frozen-absent/paper-figure-2.png" aria-label="開啟原圖 2 大圖"><img src="/meownote.github.io/2026/12/11/trained-frozen-absent/paper-figure-2.png" width="1650" height="1494" loading="lazy" alt="20 組成對 Sharpe 散點，凍結電路在橫軸、訓練電路在縱軸，點接近等值線。"></a>
+  <p class="paper-credit">CS Chen, X Zhang, EJ Kuo, R Fu, Q Xie, F Zhang. <cite><a href="https://arxiv.org/pdf/2611.10801v1#page=14">Trained, Frozen, or Absent: Identifying What a Quantum Layer Contributes to Cross-Sectional Equity Ranking</a></cite>. 作者預印本 arXiv:2611.10801v1。</p>
+</figure>
+
 <figure class="science-chart" id="science-uncertainty">
   <figcaption><strong>500 日回測的 Sharpe 與 95% 區間</strong><span>表 4，各條件的分數區間。訓練與凍結的等效性須另外做配對檢定。 <a href="https://arxiv.org/abs/2611.10801">原論文</a></span></figcaption>
   <a class="science-image" href="science-uncertainty.png" aria-label="開啟大圖"><img src="science-uncertainty.png" width="957" height="598" loading="lazy" alt="訓練電路 -0.088; 凍結電路 -0.096; 無電路 -0.006"></a>

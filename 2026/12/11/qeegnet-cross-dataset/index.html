@@ -215,6 +215,14 @@
 <p>某些資料集上 QEEGNet 具競爭力，也能維持一定的抗噪能力。和傳統方法相比的提升並沒有在各資料集一致出現。這個結果為早期單一基準上的正向結果補上適用範圍。</p>
 <p>表 3 的 BCIC-IV-2b 準確率原版 73.21%、量子 72.62%。KaggleERN 是 70.19% 對 70.65%，PhysioP300 是 64.37% 對 64.86%。各資料集差距小，方向也不同。若只挑一欄看，很容易錯過延伸研究最重要的結果。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-5">
+  <figcaption><strong>原論文圖 5 · 同一位受試者，兩種模型把腦波點投影成什麼樣？</strong>
+    <span>藍點是目標刺激、紅點是非目標。上排是 EEGNet，下排是 QEEGNet；左欄和右欄是不同的降維方法。圖展示 PhysioP300 第 9 位受試者的單一個案，其他人的表現要回到整體測試表比較。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qeegnet-cross-dataset/paper-figure-5.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/qeegnet-cross-dataset/paper-figure-5.png" width="2031" height="1902" loading="lazy" alt="四個特徵空間散點圖，比較 PhysioP300 同一位受試者的 EEGNet 與 QEEGNet 在 t-SNE 和 UMAP 的投影。"></a>
+  <p class="paper-credit">CS Chen, SYC Chen, HH Tseng. <cite><a href="https://link.springer.com/article/10.1007/s11265-025-01979-2/figures/5">Exploring the potential of QEEGNet for cross-task and cross-dataset electroencephalography encoding with quantum machine learning</a></cite>. Journal of Signal Processing Systems 98, 5 (2026). 期刊提供原圖 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a></p>
+</figure>
+
 <figure class="science-chart" id="science-tasks">
   <figcaption><strong>換 EEG 任務後，加電路的影響</strong><span>期刊表 3。圖用同一比例尺呈現不同資料集。 <a href="https://doi.org/10.1007/s11265-025-01979-2">原論文</a></span></figcaption>
   <a class="science-image" href="science-tasks.png" aria-label="開啟大圖"><img src="science-tasks.png" width="957" height="922" loading="lazy" alt="2b · EEGNet 73.21; 2b · QEEGNet 72.62; ERN · EEGNet 70.19; ERN · QEEGNet 70.65; P300 · EEGNet 64.37; P300 · QEEGNet 64.86"></a>
@@ -223,14 +231,6 @@
       <tbody><tr><th scope="row">2b · EEGNet</th><td>73.21</td></tr><tr><th scope="row">2b · QEEGNet</th><td>72.62</td></tr><tr><th scope="row">ERN · EEGNet</th><td>70.19</td></tr><tr><th scope="row">ERN · QEEGNet</th><td>70.65</td></tr><tr><th scope="row">P300 · EEGNet</th><td>64.37</td></tr><tr><th scope="row">P300 · QEEGNet</th><td>64.86</td></tr></tbody>
     </table>
   </details>
-</figure>
-
-<figure class="science-chart paper-original" id="paper-figure-5">
-  <figcaption><strong>原論文圖 5 · 同一位受試者，兩種模型把腦波點投影成什麼樣？</strong>
-    <span>藍點是目標刺激、紅點是非目標。上排是 EEGNet，下排是 QEEGNet；左欄和右欄是不同的降維方法。圖展示 PhysioP300 第 9 位受試者的單一個案，其他人的表現要回到整體測試表比較。</span>
-  </figcaption>
-  <a class="science-image" href="/meownote.github.io/2026/12/11/qeegnet-cross-dataset/paper-figure-5.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/qeegnet-cross-dataset/paper-figure-5.png" width="2031" height="1902" loading="lazy" alt="四個特徵空間散點圖，比較 PhysioP300 同一位受試者的 EEGNet 與 QEEGNet 在 t-SNE 和 UMAP 的投影。"></a>
-  <p class="paper-credit">CS Chen, SYC Chen, HH Tseng. <cite><a href="https://link.springer.com/article/10.1007/s11265-025-01979-2/figures/5">Exploring the potential of QEEGNet for cross-task and cross-dataset electroencephalography encoding with quantum machine learning</a></cite>. Journal of Signal Processing Systems 98, 5 (2026). 期刊提供原圖 · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license">CC BY-NC-ND 4.0</a></p>
 </figure>
 
 <h2 id="meaning">結果怎麼理解</h2>

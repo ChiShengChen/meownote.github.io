@@ -206,10 +206,6 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究在 CNFOOD-241 用兼顧辨識細節與背景抑制的網路做細類分類，並用 Grad-CAM 與特徵圖對照 VGG16 和 RepViT。分數看分類是否成功，視覺化則檢查模型主要在哪些位置取資訊。</p>
 <p>從特徵圖裡選出辨識區域，像在大圖上先找有哪些小地方值得放大，再合併幾種尺度的資訊。預印本圖 4 的熱圖讓你比較 VGG16、RepViT 和 HERBS 各在圖上關注哪裡。熱圖有助於檢查模型使用的線索，大面積亮色本身也要配合分類結果一起讀。</p>
-<figure class="science-flow" id="method-flow">
-  <figcaption>研究流程示意</figcaption>
-  <ol><li><span class="science-step">食物照片</span></li><li><span class="science-step">抽出不同尺度特徵</span></li><li><span class="science-step">保留食物區域</span></li><li><span class="science-step">看首選及候選答案</span></li></ol>
-</figure>
 
 <figure class="science-chart paper-original" id="paper-figure-1">
   <figcaption><strong>原論文圖 1 · 訓練、驗證和測試的菜照怎麼分？</strong>
@@ -217,6 +213,11 @@
   </figcaption>
   <a class="science-image" href="/meownote.github.io/2026/12/11/herbs-food-background/paper-figure-1.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/herbs-food-background/paper-figure-1.png" width="1451" height="762" loading="lazy" alt="CNFOOD-241 原圖資料切分。原訓練資料夾拆為訓練與驗證，原驗證資料夾用作測試。"></a>
   <p class="paper-credit">CS Chen, YH Yang, GY Chen, SH Chang. <cite><a href="https://doi.org/10.20944/preprints202410.2080.v1">Food classification for dietary support using fine-grained visual recognition with the HERBS Network</a></cite>. Preprints.org 202410.2080.v1 (2024). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">食物照片</span></li><li><span class="science-step">抽出不同尺度特徵</span></li><li><span class="science-step">保留食物區域</span></li><li><span class="science-step">看首選及候選答案</span></li></ol>
 </figure>
 
 <h2 id="results">看到了什麼結果</h2>

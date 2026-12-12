@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>A classical temporal encoder extracts features at several scales from technical-indicator sequences. A quantum convolution circuit processes the features. The study builds a long–short portfolio from the ranking and uses out-of-sample Sharpe to score returns relative to their variability.</p>
 <p>Temporal convolution first extracts shapes in each stock’s history. Quantum convolution transforms the compressed vector. Alongside standard models, the paper tests a circuit with entanglement removed and an MLP replacement, giving the experiment some leverage over which part of the architecture matters.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>Paper Figure 2 · What enters the quantum layer after temporal convolution?</strong>
+    <span>The left column prepares stock features and time windows. The main path compresses the sequence with temporal convolution, then angle-encodes the result for the quantum convolution. The prediction head receives circuit measurements along with classical features.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qtcnn-equity-ranking/paper-figure-2.png" aria-label="Open full-size figure 2"><img src="/meownote.github.io/2026/12/11/qtcnn-equity-ranking/paper-figure-2.png" width="1801" height="1205" loading="lazy" alt="The original QTCNN diagram traces preprocessing, temporal convolution, angle encoding, quantum convolution, measurements, and the prediction head."></a>
+  <p class="paper-credit">CS Chen, X Zhang, R Fu, Q Xie, F Zhang. <cite><a href="https://arxiv.org/pdf/2512.06630v2#page=7">Quantum Temporal Convolutional Neural Networks for Cross-Sectional Equity Return Prediction: A Comparative Benchmark Study</a></cite>. Author preprint arXiv:2512.06630v2.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Each stock’s history</span></li><li><span class="science-step">Temporal convolution</span></li><li><span class="science-step">Hybrid circuit scores</span></li><li><span class="science-step">Same-day ranking and backtest</span></li></ol>

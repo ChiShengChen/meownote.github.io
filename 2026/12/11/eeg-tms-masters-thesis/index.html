@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>論文使用 129 位患者的 EEG，研究 rTMS 與 iTBS 療效分類。比較傳統、量子機器學習和深度模型。提出的 ACTSNet 把額前 EEG 做時間卷積和注意力，再用各類的代表性向量（prototype）做分類。</p>
 <p>碩論比較所用的 ACTSNet 與 TapNet。ACTSNet 用時間卷積抽取額前電極的局部型態，搭配注意力組成表徵，再用和類別原型的距離做預測。兩種刺激各做各的反應分類，因為每種介入的病例與標籤不同。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-3-8">
+  <figcaption><strong>原論文圖 3.8 · 從一段腦波到「更像哪一組」</strong>
+    <span>看左側的多通道訊號。中間用卷積和注意力整理時間序列，右上角把已標記的腦波樣本做成各類原型。右下角再比較新樣本離哪個原型較近，據此輸出分類。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/paper-figure-3-8.png" aria-label="開啟原圖 3.8 大圖"><img src="/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/paper-figure-3-8.png" width="1801" height="799" loading="lazy" alt="ACTSNet 論文原圖，腦波經多個編碼分支，再用注意力形成類別原型並按距離分類。"></a>
+  <p class="paper-credit">CS Chen. <cite><a href="https://chishengchen.github.io/Thesis_library2.pdf#page=58">EEG Analysis for Prediction of Antidepressant Responses of Transcranial Magnetic Stimulation in Major Depressive Disorder Based on Attentional Convolution Time Series Prototypical Neural Network Model and Classical/Quantum Machine Learning Approaches (基於注意力機制之時間序列原型卷積神經網路與傳統及量子機器學習模型應用於重度憂鬱症腦波之經顱磁刺激抗憂鬱療效預測與分析)</a></cite>. 國立臺灣大學學位論文，2021。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">前額 EEG 時間窗</span></li><li><span class="science-step">卷積與注意力表徵</span></li><li><span class="science-step">比較各類原型距離</span></li><li><span class="science-step">預測兩種刺激的反應</span></li></ol>

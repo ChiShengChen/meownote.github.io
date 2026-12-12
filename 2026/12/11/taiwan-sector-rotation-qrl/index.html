@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究固定從台股資料抽取的輸入指標，採用 PPO 並替換策略和價值網路。比較經典 LSTM、Transformer 與量子增強的 QNN、QRWKV 和 QASA，對照訓練獎勵與回測累積報酬、Sharpe。</p>
 <p>PPO 反覆調整策略：看到市場狀態後選一個動作，用獎勵估計這個動作值不值得重做。論文固定特徵工程，輪流換經典、量子增強的策略與價值網路。到評估區間時，另用同一套回測指標計算累積報酬、波動和最大回撤。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-5">
+  <figcaption><strong>原論文圖 5 · 查詢與鍵值怎麼進同一個量子電路？</strong>
+    <span>上面兩條線分別帶入查詢 qᵢ 和鍵 kⱼ，再經過受控閘門。這張圖畫的是 QASA 裡產生配對注意力分數的步驟。選哪些產業、如何配置權重，還要經過後續策略。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/paper-figure-5.png" aria-label="開啟原圖 5 大圖"><img src="/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/paper-figure-5.png" width="1476" height="486" loading="lazy" alt="QASA 的查詢與鍵編碼經旋轉及受控閘門，後段有角度參數與量測符號。"></a>
+  <p class="paper-credit">CS Chen, X Zhang, YC Chen. <cite><a href="https://arxiv.org/pdf/2506.20930v2#page=4">Quantum Reinforcement Learning Trading Agent for Sector Rotation in the Taiwan Stock Market</a></cite>. 作者預印本 arXiv:2506.20930v2。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">台股特徵</span></li><li><span class="science-step">策略輸出配置</span></li><li><span class="science-step">依獎勵更新策略</span></li><li><span class="science-step">樣本外回測結果</span></li></ol>

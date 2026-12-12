@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>Using a year of data from 28 Curve pools, the study compares XGBoost, random forest, LSTM, Transformer, and two quantum approaches. MAE, RMSE, and directional accuracy capture typical error, sensitivity to large misses, and the direction of change.</p>
 <p>The study uses a chronological 80/20 split across the pools. A random forest averages trees, while XGBoost adds trees to correct earlier errors. A strategy would also involve allocations, costs, and liquidity. This experiment keeps its focus on forecasting.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · From Curve pool records to a forecast</strong>
+    <span>Start with the input list, which includes yield, virtual price, volume, and pool balances. Lag and volatility features are prepared before fitting the different models. This figure sketches the full forecasting workflow, while the APY scores discussed here are specifically for the yield target.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/curve-yield-forecasting/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/curve-yield-forecasting/paper-figure-1.png" width="1536" height="876" loading="lazy" alt="Curve liquidity-pool data enters feature engineering and is then passed to tree, sequential, and quantum models."></a>
+  <p class="paper-credit">CS Chen, AHW Tsai. <cite><a href="https://arxiv.org/pdf/2508.02685v1#page=2">Benchmarking classical and quantum models for DeFi yield prediction on Curve Finance</a></cite>. Author preprint arXiv:2508.02685v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Pool history features</span></li><li><span class="science-step">Split in chronological order</span></li><li><span class="science-step">Six forecasts</span></li><li><span class="science-step">Score value and direction</span></li></ol>

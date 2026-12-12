@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>The model uses a variational quantum circuit. Training clips gradients per example and adds Gaussian noise during aggregation, tracking ε and δ. On Electricity Transformer Temperature (ETT), the study compares LSTM, QASA, QRWKV, and QLSTM among its baselines.</p>
 <p>The method limits each example’s gradient length, then adds Gaussian noise. Privacy accounting uses the sampling rate, number of training steps, noise level, and target delta to bound epsilon. The ETTh1 benchmark predicts one step from sixteen and lists a set of noise multipliers in Table I.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · Where does privacy noise enter the pipeline?</strong>
+    <span>The upper path encodes a time series for the variational circuit. The lower path returns to classical parameter updates, where the bell curve marks Gaussian noise added to the gradients. Clipping and noise together bound the information an update can reveal about individual examples.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qdpts-private-forecasting/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/qdpts-private-forecasting/paper-figure-1.png" width="1536" height="882" loading="lazy" alt="Time-series encoding and circuit measurement feed a classical gradient update with Gaussian noise."></a>
+  <p class="paper-credit">CS Chen, SYC Chen. <cite><a href="https://arxiv.org/pdf/2508.05036v2#page=1">Q-DPTS: Quantum Differentially Private Time Series Forecasting via Variational Quantum Circuits</a></cite>. Author preprint arXiv:2508.05036v2.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Compute per-example updates</span></li><li><span class="science-step">Clip their gradients</span></li><li><span class="science-step">Add Gaussian noise</span></li><li><span class="science-step">Account for privacy and error</span></li></ol>

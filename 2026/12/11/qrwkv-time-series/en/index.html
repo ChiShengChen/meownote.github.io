@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>The study retains RWKV’s time mixing and puts a differentiable variational circuit into part of the feedforward channel mixer. It compares the hybrid and original on ten engineered sequences, including ARMA, chaotic logistic maps, periodic waves, and regime changes.</p>
 <p>RWKV separates memory across time from mixing features at one step. The hybrid keeps the time route and uses a trainable quantum circuit for part of the channel mixer. The synthetic signals have known origins, so the same architectural change can be compared on similar tasks with and without noise.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · How do time mixing and quantum channel mixing divide the work?</strong>
+    <span>The green block on the left accumulates information across time. The pink block on the right works across features at the same position. Its variational circuit runs alongside the original feed-forward network, and the outputs are added together.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qrwkv-time-series/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/qrwkv-time-series/paper-figure-1.png" width="1801" height="1018" loading="lazy" alt="Green marks time mixing and pink marks channel mixing. The channel block places a variational circuit alongside the RWKV feed-forward layer."></a>
+  <p class="paper-credit">CS Chen, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2505.13524v2#page=3">Quantum-enhanced channel mixing in RWKV models for time series forecasting</a></cite>. Author preprint arXiv:2505.13524v2.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Synthetic signal history</span></li><li><span class="science-step">Keep the time mixer</span></li><li><span class="science-step">Replace part of the channel mixer</span></li><li><span class="science-step">Compare errors by waveform</span></li></ol>

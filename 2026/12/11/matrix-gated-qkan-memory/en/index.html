@@ -205,10 +205,6 @@
 <h2 id="method">How the study works</h2>
 <p>CMG builds a matrix of gates between zero and one using a low-rank head. Each gate weights the old state, and its complement weights the proposed update. The weighted update stays bounded and remains compatible with a parallel prefix scan.</p>
 <p>If a gate for one cell is 0.8, the update keeps 80% of the old value and writes 20% of the new proposal. A neighboring cell can do the reverse. The weights still sum to one. Once you know the step’s coefficients, the affine updates can be composed with a scan rather than processed one by one.</p>
-<figure class="science-flow" id="method-flow">
-  <figcaption>Study workflow</figcaption>
-  <ol><li><span class="science-step">Current input</span></li><li><span class="science-step">Propose new state</span></li><li><span class="science-step">Gate each memory cell</span></li><li><span class="science-step">Update and forecast</span></li></ol>
-</figure>
 
 <figure class="science-chart paper-original" id="paper-figure-1">
   <figcaption><strong>Paper Figure 1 · How one gate controls retention and writing</strong>
@@ -216,6 +212,11 @@
   </figcaption>
   <a class="science-image" href="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/paper-figure-1.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/paper-figure-1.png" width="1451" height="1925" loading="lazy" alt="Three original diagrams compare separate modulation heads, a complementary matrix gate, and classical versus QKAN backbones."></a>
   <p class="paper-credit">KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, TC Huang, P Tiwari, CS Chen, CH Lin, YC Hsu, TY Li, S Al-Kuwari, S See, KC Chen, NY Chen, HS Goan. <cite><a href="https://arxiv.org/abs/2607.27945">Complementary Matrix-Gated QKAN Fast-Weight Programmers for Quantum Dynamics Forecasting</a></cite>. arXiv:2607.27945 (2026). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Current input</span></li><li><span class="science-step">Propose new state</span></li><li><span class="science-step">Gate each memory cell</span></li><li><span class="science-step">Update and forecast</span></li></ol>
 </figure>
 
 <h2 id="results">What the study found</h2>

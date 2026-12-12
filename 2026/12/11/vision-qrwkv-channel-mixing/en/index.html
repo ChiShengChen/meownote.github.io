@@ -206,10 +206,6 @@
 <h2 id="method">How the study works</h2>
 <p>A variational quantum circuit goes into RWKV’s channel mixing block. The study compares the resulting hybrid with the classical version on 14 datasets, including MedMNIST tasks, MNIST, and FashionMNIST.</p>
 <p>RWKV’s time mixing moves information between tokens. Channel mixing recombines the feature channels of a token. The study puts a quantum circuit into the channel mixer, keeping a similar backbone for the comparison. In image inputs the tokens come from different locations.</p>
-<figure class="science-flow" id="method-flow">
-  <figcaption>Study workflow</figcaption>
-  <ol><li><span class="science-step">Image patches become tokens</span></li><li><span class="science-step">Exchange information across positions</span></li><li><span class="science-step">Circuit mixes features within a patch</span></li><li><span class="science-step">Compare across datasets</span></li></ol>
-</figure>
 
 <figure class="science-chart paper-original" id="paper-figure-1">
   <figcaption><strong>Detail from Paper Figure 1 · Where does the circuit enter channel mixing?</strong>
@@ -217,6 +213,11 @@
   </figcaption>
   <a class="science-image" href="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/paper-figure-1-detail.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/paper-figure-1-detail.png" width="1460" height="396" loading="lazy" alt="Detail from the original Vision-QRWKV Figure 1. Green on the left shows time mixing, and pink on the right shows parallel circuit and feed-forward paths in channel mixing."></a>
   <p class="paper-credit">© Chi-Sheng Chen. <cite><a href="https://arxiv.org/pdf/2506.06633#page=3">Vision-QRWKV: Exploring Quantum-Enhanced RWKV Models for Image Classification</a></cite>. arXiv:2506.06633 (2025). Extracted from the lower panel of the author’s preprint Figure 1.</p>
+</figure>
+
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Image patches become tokens</span></li><li><span class="science-step">Exchange information across positions</span></li><li><span class="science-step">Circuit mixes features within a patch</span></li><li><span class="science-step">Compare across datasets</span></li></ol>
 </figure>
 
 <h2 id="results">What the study found</h2>

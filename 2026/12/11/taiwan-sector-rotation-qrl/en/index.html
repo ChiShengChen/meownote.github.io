@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>The study holds the input indicators fixed, uses PPO, and swaps the policy and value networks. It compares classical LSTM and Transformer models with QNN, QRWKV, and QASA variants on training reward, cumulative backtest return, and Sharpe.</p>
 <p>PPO updates a policy by observing the state, trying an action, and using rewards to estimate whether to repeat it. The study fixes its features and swaps classical and quantum-enhanced policy and value networks. Evaluation applies separate backtest measures for cumulative return, volatility, and drawdown.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-5">
+  <figcaption><strong>Paper Figure 5 · How do a query and a key enter the same circuit?</strong>
+    <span>The upper wires encode query qᵢ and key kⱼ, then pass through a controlled gate. This is the QASA step that produces an attention score for a pair. Sector selection and portfolio weights are decided downstream.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/paper-figure-5.png" aria-label="Open full-size figure 5"><img src="/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/paper-figure-5.png" width="1476" height="486" loading="lazy" alt="QASA query and key encodings pass through rotations and a controlled gate, followed by a parameterized rotation and a measurement symbol."></a>
+  <p class="paper-credit">CS Chen, X Zhang, YC Chen. <cite><a href="https://arxiv.org/pdf/2506.20930v2#page=4">Quantum Reinforcement Learning Trading Agent for Sector Rotation in the Taiwan Stock Market</a></cite>. Author preprint arXiv:2506.20930v2.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Taiwan equity features</span></li><li><span class="science-step">Policy chooses an allocation</span></li><li><span class="science-step">Learn from reward</span></li><li><span class="science-step">Out-of-sample backtest</span></li></ol>

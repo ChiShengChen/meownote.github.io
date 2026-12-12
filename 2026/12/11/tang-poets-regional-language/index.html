@@ -215,6 +215,14 @@
 <p>南北分類準確率 0.69，多數類別基準是 0.53。訊號在盛唐弱、晚唐較清楚。吃整個作品集的 GuwenBERT 表徵也只和 TF-IDF 相近。論文另外報告詩語距離與地理距離的相關是探索性的，約為 p = 0.09。</p>
 <p>表 1 中多數基準 53%，線性 SVM 64%，MLP 69%。圖 7 的年代內比較，在盛唐約 50%、晚唐約 68%。這支模型有時把南方詩人猜北方，值得回到作品和生平找例子。宮廷語體的影響是研究提出的解釋，需要由史料再驗證。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-5">
+  <figcaption><strong>原論文圖 5 · 南北詩人，哪些意象與用字比較有區別？</strong>
+    <span>左邊的雷達圖讓南北兩組按同一套意象比較。右邊兩組長條列出對分類最有辨識力的字。兩者放一起看，就能分辨「常見的題材」和「能幫模型區分兩組的用字」。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/tang-poets-regional-language/paper-figure-5.png" aria-label="開啟原圖 5 大圖"><img src="/meownote.github.io/2026/12/11/tang-poets-regional-language/paper-figure-5.png" width="1801" height="844" loading="lazy" alt="左圖是南北詩歌意象的雷達圖，右圖是南北各自有辨識力的漢字長條圖。"></a>
+  <p class="paper-credit">CS Chen, HY Liu. <cite><a href="https://arxiv.org/pdf/2606.24093v1#page=6">Predicting Poets&#x27; Origins from Verse: A Computational Analysis of Regional Linguistic Fingerprints in the Complete Tang Poems</a></cite>. 作者預印本 arXiv:2606.24093v1。</p>
+</figure>
+
 <figure class="science-chart" id="science-origin">
   <figcaption><strong>從詩猜南北，模型比多數猜法準多少？</strong><span>表 1，按詩人做五折交叉驗證。 <a href="https://arxiv.org/abs/2606.24093">原論文</a></span></figcaption>
   <a class="science-image" href="science-origin.png" aria-label="開啟大圖"><img src="science-origin.png" width="957" height="706" loading="lazy" alt="多數基準 53; 線性 SVM 64; 隨機森林 67; MLP 69"></a>

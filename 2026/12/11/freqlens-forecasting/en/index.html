@@ -215,6 +215,22 @@
 <p>All five traffic runs found components close to one day and half a day: 24.6 ± 0.1 hours and 11.8 ± 0.1 hours. On Weather, the model found cycles around ten times longer than its input window.</p>
 <p>In Traffic in Table 3, the two largest FFT peaks recover a period of about 24.1 hours and miss the half-day cycle. FreqLens recovers 24.6 and 11.8 hours in this comparison. A forecast-driven search can choose a component that an amplitude ranking misses. Weekly and monthly periods in Traffic were less consistent across runs.</p>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>Paper Figure 3 · Which learned periods match familiar traffic rhythms?</strong>
+    <span>Each bar is a learned frequency, ordered by period. The vertical axis gives the period in hours on a log scale. Green marks a match within the tolerance for a familiar cycle, such as half a day, a day, or a week. The plot title and paper caption give different forecast horizons, so read this as a comparison of cycles.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/freqlens-forecasting/paper-figure-3.png" aria-label="Open full-size figure 3"><img src="/meownote.github.io/2026/12/11/freqlens-forecasting/paper-figure-3.png" width="1476" height="750" loading="lazy" alt="Thirty-two learned periods from traffic data. Green bars match known cycles, marked by dashed reference lines."></a>
+  <p class="paper-credit">CS Chen, X Zhang, EJ Kuo, GY Chen, Q Xie, F Zhang. <cite><a href="https://arxiv.org/pdf/2602.08768v1#page=5">FreqLens: Interpretable Frequency Attribution for Time Series Forecasting</a></cite>. Author preprint arXiv:2602.08768v1.</p>
+</figure>
+
+<figure class="science-chart paper-original" id="paper-figure-6">
+  <figcaption><strong>Paper Figure 6 · Do the same periods show up across five seeds?</strong>
+    <span>Traffic is on the left and Weather is on the right. Each color is a training run with a different seed. At a given rank, points that sit close together show more agreement about the period across runs.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/freqlens-forecasting/paper-figure-6.png" aria-label="Open full-size figure 6"><img src="/meownote.github.io/2026/12/11/freqlens-forecasting/paper-figure-6.png" width="1801" height="363" loading="lazy" alt="Two frequency stability plots overlay ranked periods from five seeds in different colors."></a>
+  <p class="paper-credit">CS Chen, X Zhang, EJ Kuo, GY Chen, Q Xie, F Zhang. <cite><a href="https://arxiv.org/pdf/2602.08768v1#page=7">FreqLens: Interpretable Frequency Attribution for Time Series Forecasting</a></cite>. Author preprint arXiv:2602.08768v1.</p>
+</figure>
+
 <figure class="science-chart" id="science-traffic">
   <figcaption><strong>Two learned traffic periods</strong><span>Table 2, averages over five seeds. Reference periods are 24 and 12 hours. <a href="https://arxiv.org/abs/2602.08768">Original paper</a></span></figcaption>
   <a class="science-image" href="science-traffic.png" aria-label="Open full-size figure"><img src="science-traffic.png" width="957" height="706" loading="lazy" alt="Daily · reference 24; Daily · FreqLens 24.6; Half-day · reference 12; Half-day · FreqLens 11.8"></a>

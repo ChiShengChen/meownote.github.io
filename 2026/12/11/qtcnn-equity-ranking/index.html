@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>經典時間編碼器從技術指標的序列抽取多尺度特徵，再交給量子卷積電路。研究依預測排名組成多空組合，以樣本外 Sharpe 衡量每單位報酬波動對應的平均報酬表現。</p>
 <p>時間卷積會拿同一檔股票的若干天資訊抽出變化的形狀，量子卷積再轉換壓縮後的向量。論文的對照包括拿掉糾纏的電路和以 MLP 替換的版本，所以不只能比較常見模型，還能探查一部分混合架構裡的改動。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>原論文圖 2 · 時間卷積之後，量子層接到的是什麼？</strong>
+    <span>左邊先整理股票特徵與時間窗。主路徑用時間卷積把序列壓成小向量，做角度編碼再交給量子卷積。輸出端把電路量測值和經典特徵接在一起，最後由預測頭給分。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qtcnn-equity-ranking/paper-figure-2.png" aria-label="開啟原圖 2 大圖"><img src="/meownote.github.io/2026/12/11/qtcnn-equity-ranking/paper-figure-2.png" width="1801" height="1205" loading="lazy" alt="QTCNN 原圖從資料前處理、時間卷積、角度編碼到量子卷積、量測和預測頭。"></a>
+  <p class="paper-credit">CS Chen, X Zhang, R Fu, Q Xie, F Zhang. <cite><a href="https://arxiv.org/pdf/2512.06630v2#page=7">Quantum Temporal Convolutional Neural Networks for Cross-Sectional Equity Return Prediction: A Comparative Benchmark Study</a></cite>. 作者預印本 arXiv:2512.06630v2。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">各股的歷史序列</span></li><li><span class="science-step">時間卷積抽特徵</span></li><li><span class="science-step">混合電路評分</span></li><li><span class="science-step">同日排序後回測</span></li></ol>

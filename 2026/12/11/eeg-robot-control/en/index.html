@@ -205,6 +205,15 @@
 <h2 id="method">How the study works</h2>
 <p>The authors collect a custom motor-imagery dataset. A pretrained Vision Transformer (ViT) classifies segments of recorded EEG, and the predicted classes feed the prototype’s action interface. A classification error in the first part of that pipeline can carry all the way to the final motion.</p>
 <p>The prototype cuts recorded motor-imagery EEG into segments and uses a pretrained Vision Transformer. Think of the model as organizing small regions of the input and then producing one classification for the example. The sketch focuses on how uncertainty moves from a noisy recording into an ordinary device interface.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Detail from Paper Figure 1 · How does EEG turn into one of five classes?</strong>
+    <span>This is the decoding portion of Figure 1(b). The neural network takes EEG signals and predicts one of the five classes shown as colored blocks. The classes were defined for training, and the test results tell us how reliably the decoder distinguished them.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/eeg-robot-control/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/eeg-robot-control/paper-figure-1.png" width="1801" height="477" loading="lazy" alt="Excerpt from Figure 1(b) showing EEG waveforms entering a neural network with five output classes."></a>
+  <p class="paper-credit">CS Chen, WS Wang. <cite><a href="https://arxiv.org/pdf/2411.06414v4#page=3">Psycho Gundam: Electroencephalography based real-time robotic control system with deep learning</a></cite>. Author preprint arXiv:2411.06414v4.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">EEG segments</span></li><li><span class="science-step">Model organizes signals</span></li><li><span class="science-step">Classify the intended category</span></li><li><span class="science-step">Device interface</span></li></ol>

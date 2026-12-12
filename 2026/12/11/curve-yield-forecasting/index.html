@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究用 28 個 Curve 池的一年歷史，比較 XGBoost、隨機森林、LSTM、Transformer 和兩個量子模型。用 MAE、RMSE 和方向準確率衡量測試結果，分別看典型誤差、大誤差以及變動方向。</p>
 <p>論文把同一批池的歷史特徵按時間做 80% 與 20% 切分。隨機森林讓多棵樹平均結果，XGBoost 讓新樹逐步補前面留下的錯誤。線上策略另外有配置、摩擦成本和流動性；這個實驗只比較預測本身。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 從 Curve 資料到下一期預測</strong>
+    <span>先看中間的輸入清單，裡面同時有收益率、虛擬價格、成交量和池內餘額。滯後、波動等特徵在送入不同模型之前先算好。這張原圖畫的是完整的預測流程，文中的 APY 分數則對應收益率那個目標。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/curve-yield-forecasting/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/curve-yield-forecasting/paper-figure-1.png" width="1536" height="876" loading="lazy" alt="Curve 流動性池資料進特徵工程，再送入樹模型、序列模型與量子模型。"></a>
+  <p class="paper-credit">CS Chen, AHW Tsai. <cite><a href="https://arxiv.org/pdf/2508.02685v1#page=2">Benchmarking classical and quantum models for DeFi yield prediction on Curve Finance</a></cite>. 作者預印本 arXiv:2508.02685v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">流動池歷史特徵</span></li><li><span class="science-step">沿時間切分</span></li><li><span class="science-step">六個預測器</span></li><li><span class="science-step">比較數值和方向</span></li></ol>

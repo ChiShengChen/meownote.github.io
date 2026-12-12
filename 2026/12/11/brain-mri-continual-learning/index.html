@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究讓 BraTS 腫瘤分割和 IXI 腦齡估計依序到來。預訓練的 3D MRI 骨幹保持固定，每個任務只訓練自己的 LoRA 低秩調整和輸出頭，每個任務的可訓練參數不到 0.1%。分割看 Dice 重疊分數，腦齡看平均絕對誤差（MAE）。</p>
 <p>腫瘤分割要理解「哪裡是邊界」，因此特徵一路從編碼器經解碼器回到三維位置。原文表 3 裡，在那組放置位置的比較，只調編碼器的 Dice 為 0.19，同時調編碼器和解碼器是 0.50。Dice 是兩片腫瘤遮罩的重疊比例尺度，1 表示完全重疊。兩種架構的腦齡誤差相同，因為它用的是回傳一個數字的另一條路。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 一個共享骨幹，兩種 MRI 任務</strong>
+    <span>灰色骨幹維持固定，兩條藍色支路各有一組可訓練的 LoRA 和輸出頭。上路產生腫瘤遮罩，下路回傳估計腦齡。看分岔點就知道為什麼更新下路時不會順手改到上路。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/brain-mri-continual-learning/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/brain-mri-continual-learning/paper-figure-1.png" width="1801" height="465" loading="lazy" alt="MRI 輸入通過固定 UNet 骨幹，再分成腫瘤遮罩與年齡估計兩路。"></a>
+  <p class="paper-credit">CS Chen, X Zhang, GY Chen, Q Xie, F Zhang, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2602.23533v1#page=2">Few-Shot Continual Learning for 3D Brain MRI with Frozen Foundation Models</a></cite>. 作者預印本 arXiv:2602.23533v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">腦部 MRI</span></li><li><span class="science-step">固定骨幹</span></li><li><span class="science-step">腫瘤分割 LoRA 與輸出頭</span><span class="science-step">腦齡估計 LoRA 與輸出頭</span></li><li><span class="science-step">腫瘤遮罩或年齡</span></li></ol>

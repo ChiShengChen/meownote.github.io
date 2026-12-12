@@ -209,6 +209,15 @@
 
 <h3 id="three-times">Timestamp the three events</h3>
 <p>The first event is the capture of the source frame, <var>t</var><sub>c</sub>. The second is the gaze engine emitting its coordinates, <var>t</var><sub>e</sub>. Their difference measures frame-to-result latency. We also record <var>t</var><sub>r</sub>, the <code>requestAnimationFrame</code> callback following the cursor update, to estimate latency up to the rendering pass. Measuring when the display actually emits light takes a separate measurement.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-4">
+  <figcaption><strong>Paper Figure 4 · How do two gaze trackers share the same camera clock?</strong>
+    <span>Start at the rVFC frame clock. On the right, FaceMesh + KRR carries a timestamp with each frame. On the left, WebGazer samples get a timestamp after the fact. Both paths share the same camera, but the two timestamps support different latency interpretations.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/webcam-gaze-latency/paper-figure-4.png" aria-label="Open full-size figure 4"><img src="/meownote.github.io/2026/12/11/webcam-gaze-latency/paper-figure-4.png" width="1801" height="978" loading="lazy" alt="A camera frame clock branches into WebGazer and FaceMesh + KRR before shared smoothing, fixation detection, and outputs."></a>
+  <p class="paper-credit">CS Chen, GA Brat. <cite><a href="https://arxiv.org/pdf/2608.11566v2#page=16">Measuring Browser Webcam Gaze Honestly: A Capture-Clock Methodology and Open Reference Implementation</a></cite>. Author preprint arXiv:2608.11566v2.</p>
+</figure>
+
 <figure>
   <img src="timeline.png" width="1200" height="440" alt="A frame is captured and then presented. The gaze callback emits a result before the rAF callback. Timing from presentation gives a shorter interval than timing from capture.">
   <figcaption>Measuring from <code>presentationTime</code> gives a lower bound on capture-to-result latency.</figcaption>

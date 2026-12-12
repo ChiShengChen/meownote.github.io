@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>ChineseEEG 子集中，句子約十個字，EEG 有 128 個通道、以 256 Hz 取樣。模型按字切割 EEG，用 NICE-EEG 編碼，搭配遮罩式預訓練和對比學習對齊 MiniLM 的語言表徵。最後用帶 padding mask 的解碼器生成變長句子。</p>
 <p>研究知道眼睛正在讀哪個字，所以能把同一時間點的訊號和它對齊。特徵靠對比訓練進到文字向量附近，再由解碼器依序生成。這個設計讓文字模型能依前面已生成的字往下寫，前面一旦猜錯，也可能把後面的字帶偏。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>原論文圖 2 · 128 路腦波怎麼變成可比對的特徵？</strong>
+    <span>先看左邊的 PCA。每個時間點由 128 路壓成八個成分，89 個時間點仍在。再順箭頭看右邊，卷積先提取特徵，接著由四層 Transformer 整理，產生後續對齊模型使用的輸出。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/chinese-eeg-to-text/paper-figure-2.png" aria-label="開啟原圖 2 大圖"><img src="/meownote.github.io/2026/12/11/chinese-eeg-to-text/paper-figure-2.png" width="1801" height="1125" loading="lazy" alt="腦波先經 PCA 保留八個成分，再經一維卷積和四層 Transformer 產生輸出。"></a>
+  <p class="paper-credit">JTY Lu, J Chiang, CS Chen, ANY Tung, HW Hu, YC Cheng. <cite><a href="https://arxiv.org/pdf/2506.00854v3#page=5">EEG2text-CN: An exploratory study of open-vocabulary chinese text-EEG alignment via large language model and contrastive learning on ChineseEEG</a></cite>. 作者預印本 arXiv:2506.00854v3。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">閱讀字元與 EEG 對時</span></li><li><span class="science-step">編成字元級向量</span></li><li><span class="science-step">對齊語言表徵</span></li><li><span class="science-step">依序生成文字</span></li></ol>

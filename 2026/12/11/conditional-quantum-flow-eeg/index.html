@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>CQFM 用一個 306 參數電路，給它流動時間和類別，從類別先驗出發，把樣本逐步推向目標分布。使用非負頻譜表徵，讓生成器讀出時不必做量子態斷層重建。研究再用合成資料訓練分類器、拿真實資料測試。</p>
 <p>研究先把多通道訊號投影到能區分不同運動想像的空間，再用非負的頻譜表徵。條件流動會從該類的先驗取樣，然後在不同流動時刻調整分布。生成資料用來訓練分類器，再拿真實資料測試，這是 TSTR 在問的問題。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 腦波頻譜怎麼變成可共用的流模型？</strong>
+    <span>（a）先從 CSP 分量挑出有助區分類別的頻率幅度。（b）用同一套電路做一次分布更新，（c）比較參數安排。CQFM 讓同一組參數跨時間步和類別使用，時間與類別仍可透過輸入調整每一步。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/paper-figure-1.png" width="1344" height="1062" loading="lazy" alt="CQFM 原圖包含頻率特徵編碼、單步流更新，以及與逐步獨立分配參數的方法比較。"></a>
+  <p class="paper-credit">CS Chen, SYC Chen. <cite><a href="https://arxiv.org/pdf/2609.14019v1#page=2">Conditional Quantum Flow Matching for Data-Scarce Physiological Signal Augmentation</a></cite>. 作者預印本 arXiv:2609.14019v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">多通道 EEG</span></li><li><span class="science-step">類別頻譜先驗</span></li><li><span class="science-step">條件流動修正樣本</span></li><li><span class="science-step">真實資料驗證分類</span></li></ol>

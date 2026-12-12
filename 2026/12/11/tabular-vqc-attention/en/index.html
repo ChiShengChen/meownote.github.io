@@ -215,6 +215,14 @@
 <p>The fully connected circuits retain about 90–96% of attention-based R² with 40–50% fewer parameters. On Boston Housing, three seeds give mean R² of 0.829 versus 0.753 for an equal-capacity MLP. LayerNorm also helps classification in the fully quantum Transformer.</p>
 <p>In Table II, Boston Housing gives R² of 0.829 to FC-VQC and 0.753 to the compact MLP, while a larger CatBoost reaches 0.862. Winning a parameter-matched comparison and leading all models are different outcomes. On Concrete, the same FC-VQC is at 0.774 versus 0.867 for the compact MLP.</p>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>Paper Figure 3 · Where does test performance land at smaller parameter counts?</strong>
+    <span>Each panel is a regression dataset. The horizontal axis shows parameter count on a log scale and the vertical axis shows test R² averaged across three seeds. Compare points at similar horizontal positions to read accuracy alongside parameter count.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/tabular-vqc-attention/paper-figure-3.png" aria-label="Open full-size figure 3"><img src="/meownote.github.io/2026/12/11/tabular-vqc-attention/paper-figure-3.png" width="1801" height="561" loading="lazy" alt="Three scatterplots of parameter count versus test R² for Boston Housing, CA Housing, and Concrete."></a>
+  <p class="paper-credit">CS Chen, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2604.23931v2#page=7">Do Quantum Transformers Help? A Systematic VQC Architecture Comparison on Tabular Benchmarks</a></cite>. Author preprint arXiv:2604.23931v2.</p>
+</figure>
+
 <figure class="science-chart" id="science-boston">
   <figcaption><strong>Models on the same Boston Housing data</strong><span>Table II, three-seed averages. CatBoost uses a larger parameter budget. <a href="https://arxiv.org/abs/2604.23931">Original paper</a></span></figcaption>
   <a class="science-image" href="science-boston.png" aria-label="Open full-size figure"><img src="science-boston.png" width="957" height="598" loading="lazy" alt="Compact MLP 0.753; FC-VQC 0.829; CatBoost 0.862"></a>

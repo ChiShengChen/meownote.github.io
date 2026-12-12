@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>The study evaluates classical EEGNet and its hybrid version on motor-imagery EEG from BCI Competition IV-2a. It compares decoding subject by subject and also examines sensitivity to noise.</p>
 <p>EEGNet uses convolutions to summarize short temporal changes and combine signals across channels. QEEGNet sends compressed features into a small variational circuit, giving the model another nonlinear transformation. UMAP projections in Figures 3 and 4 help visualize the embeddings; held-out classification is still a separate score.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · Where does quantum encoding change EEGNet?</strong>
+    <span>EEGNet is on top and QEEGNet is below. Both start with the same sequence of temporal and spatial convolutions. Follow the arrows to the right and you can see the change tested in the paper, an additional quantum encoding layer on the lower path.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qeegnet-motor-imagery/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/qeegnet-motor-imagery/paper-figure-1.png" width="1542" height="888" loading="lazy" alt="EEGNet and QEEGNet share the same convolution blocks. The lower path adds quantum encoding before the output."></a>
+  <p class="paper-credit">CS Chen, SYC Chen, AHW Tsai, CS Wei. <cite><a href="https://arxiv.org/pdf/2407.19214v3#page=3">QEEGNet: Quantum machine learning for enhanced electroencephalography encoding</a></cite>. Author preprint arXiv:2407.19214v3.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Motor-imagery EEG</span></li><li><span class="science-step">Temporal and spatial convolution</span></li><li><span class="science-step">Quantum feature transformation</span></li><li><span class="science-step">Compare the same participants</span></li></ol>

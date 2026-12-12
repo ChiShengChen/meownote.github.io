@@ -215,6 +215,14 @@
 <p>Preprint Table I compares a classical RL controller with hybrid QRL on CIFAR-10. The hybrid uses fewer parameters, with lower mean LPIPS, higher mean PSNR, and the same reported mean SSIM to the shown precision. Other experiments vary qubit count and circuit depth.</p>
 <p>Preprint Table I reports about 9.3k versus 2.5k controller parameters and LPIPS of 0.2221 versus 0.2142. The tabulated mean SSIM is 0.0438 in both conditions. The parameter savings describe one engineering result; the smaller perceptual change should be read alongside variability among outputs.</p>
 
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Detail from Paper Figure 1 · Example images from the quantum and classical controllers</strong>
+    <span>The quantum method is in the top row and the classical method is below. From left to right, the examples show airplanes, automobiles, birds, cats, and deer. Compare shape and background within a column, then use FID and LPIPS to assess the full set of outputs.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qrl-diffusion-guidance/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/qrl-diffusion-guidance/paper-figure-1.png" width="1518" height="570" loading="lazy" alt="Two rows of generated images from Figure 1 compare quantum and classical methods across five categories."></a>
+  <p class="paper-credit">CS Chen, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2509.14163v1#page=3">Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures</a></cite>. Author preprint arXiv:2509.14163v1.</p>
+</figure>
+
 <figure class="science-chart" id="science-size">
   <figcaption><strong>Parameter budget of the denoising controller</strong><span>Table I, approximate counts for the controller only. <a href="https://doi.org/10.1109/ICASSP55912.2026.11461991">Original paper</a></span></figcaption>
   <a class="science-image" href="science-size.png" aria-label="Open full-size figure"><img src="science-size.png" width="957" height="490" loading="lazy" alt="Classical RL (MLP) 9.3; Hybrid QRL 2.5"></a>

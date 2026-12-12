@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>LCM 在 Transformer 內同時做時間注意力和頻譜注意力。前者看不同時刻的關係，後者整理頻率成分的關係。研究以自監督學習預訓練，再把模型調整到各下游任務，並拿同一個未預訓練的架構作比較。</p>
 <p>LCM 預訓練時會遮住一部分輸入，讓模型用其餘可見訊號重建被遮住的內容。它也使用對比學習對齊表徵。雙路注意力再分別整理「哪個時段跟哪個有關」和「哪些頻率成分一起變」，把可轉移的特徵留給下游分類器。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 遮住幾塊腦波後，模型怎麼學？</strong>
+    <span>左邊先把連續腦波切成小片，顏色標明通道。往右看，遮蔽後的訊號與保留更多資訊的支路各自產生表徵，最後用對比學習把兩路對上。模型先靠這種練習學訊號結構，再去做下游任務。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/large-cognition-model/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/large-cognition-model/paper-figure-1.png" width="1801" height="1024" loading="lazy" alt="腦波分段、通道編碼、遮蔽、卷積與 Transformer 處理，以及兩條分支最後的對比學習。"></a>
+  <p class="paper-credit">CS Chen, YJ Chen, AHW Tsai. <cite><a href="https://arxiv.org/pdf/2502.17464v1#page=3">Large cognition model: Towards pretrained EEG foundation model</a></cite>. 作者預印本 arXiv:2502.17464v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">多通道電壓</span></li><li><span class="science-step">時間上的關係</span><span class="science-step">頻率成分的關係</span></li><li><span class="science-step">遮罩重建和對比訓練</span></li><li><span class="science-step">下游 EEG 分類</span></li></ol>

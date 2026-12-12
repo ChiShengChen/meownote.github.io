@@ -215,6 +215,14 @@
 <p>全連接電路用少 40% 至 50% 的參數，就達到含注意力電路約 90% 至 96% 的 R²。以 Boston Housing 為例，三組種子的平均 R² 為 0.829，同容量 MLP 為 0.753。全量子 Transformer 的分類也受益於 LayerNorm。</p>
 <p>表 II 的 Boston Housing 上，FC-VQC 的 R² 是 0.829，緊湊 MLP 0.753，使用較多參數的 CatBoost 是 0.862。量子電路贏參數接近的對手，和贏所有對手，是兩個不同的結論。換到 Concrete，FC-VQC 的 0.774 也低於緊湊 MLP 的 0.867。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>原論文圖 3 · 少用參數時，測試表現落在哪裡？</strong>
+    <span>每格是一套迴歸資料。橫軸是參數量，採對數刻度，縱軸是三次重跑的平均測試 R²。先找同一格裡橫向位置接近的點，再比較高低，就能把參數用量與準確度一起看。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/tabular-vqc-attention/paper-figure-3.png" aria-label="開啟原圖 3 大圖"><img src="/meownote.github.io/2026/12/11/tabular-vqc-attention/paper-figure-3.png" width="1801" height="561" loading="lazy" alt="三張散點圖將 Boston Housing、CA Housing 與 Concrete 的參數量對上測試 R²。"></a>
+  <p class="paper-credit">CS Chen, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2604.23931v2#page=7">Do Quantum Transformers Help? A Systematic VQC Architecture Comparison on Tabular Benchmarks</a></cite>. 作者預印本 arXiv:2604.23931v2。</p>
+</figure>
+
 <figure class="science-chart" id="science-boston">
   <figcaption><strong>同一組表格資料的模型比較</strong><span>表 II，三個種子的平均。CatBoost 的參數規模較大。 <a href="https://arxiv.org/abs/2604.23931">原論文</a></span></figcaption>
   <a class="science-image" href="science-boston.png" aria-label="開啟大圖"><img src="science-boston.png" width="957" height="598" loading="lazy" alt="緊湊 MLP 0.753; FC-VQC 0.829; CatBoost 0.862"></a>

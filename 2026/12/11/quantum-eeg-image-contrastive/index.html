@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>一側接收 EEG 時間訊號，一側處理影像。對比目標拉近同一試次的腦波和影像表徵，也讓不配對的表示分開。研究把量子編碼器放進這個既有訓練流程，再用跨模態表徵的表現檢查。</p>
 <p>原文圖 2 用影像和 EEG 兩路編碼。在 200 類零樣本分類的比較裡，EEG 側有量子時空卷積 QSTConv、QNervFormer，以及兩者各加圖注意力的版本。圖注意力能讓 EEG 通道的資訊依學到的關聯聚合，然後再把 EEG 與圖像向量打分。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>原論文圖 3 · 量子層放進腦波編碼器的哪個位置？</strong>
+    <span>從左到右追兩條特徵路徑。卷積先抽取時間和空間資訊，接著注意力在特徵之間交換資訊。圖中的 VQC 是可訓練量子電路。這張圖只放大 EEG 編碼這一側，可以對照前文的 EEG 與影像對比學習流程。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/paper-figure-3.png" aria-label="開啟原圖 3 大圖"><img src="/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/paper-figure-3.png" width="1542" height="888" loading="lazy" alt="QNervFormer 原論文架構，包含時空卷積、注意力與變分量子電路。"></a>
+  <p class="paper-credit">CS Chen, AHW Tsai, SC Huang. <cite><a href="https://arxiv.org/pdf/2408.13919v4#page=3">Quantum multimodal contrastive learning framework</a></cite>. 作者預印本 arXiv:2408.13919v4。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">同次 EEG 與圖片</span></li><li><span class="science-step">EEG → 量子編碼器</span><span class="science-step">圖像 → 影像編碼器</span></li><li><span class="science-step">向量相似度</span></li><li><span class="science-step">從 200 張候選選前幾名</span></li></ol>

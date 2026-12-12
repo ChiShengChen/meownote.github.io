@@ -206,10 +206,6 @@
 <h2 id="method">How the study works</h2>
 <p>The study uses its detail-preserving, background-suppressing network for fine-grained classification on CNFOOD-241. Grad-CAM and feature maps are compared with VGG16 and RepViT. Accuracy scores classification, while the visualizations explore which locations the model uses.</p>
 <p>Selecting regions of a feature map is like finding parts of a large image worth zooming into and joining evidence across scales. The heatmaps in Figure 4 compare where VGG16, RepViT, and HERBS attend. Read the highlighted regions alongside classification results, since a broad bright area is not a score on its own.</p>
-<figure class="science-flow" id="method-flow">
-  <figcaption>Study workflow</figcaption>
-  <ol><li><span class="science-step">Food image</span></li><li><span class="science-step">Extract features at several scales</span></li><li><span class="science-step">Keep relevant regions</span></li><li><span class="science-step">Score the first guess and shortlist</span></li></ol>
-</figure>
 
 <figure class="science-chart paper-original" id="paper-figure-1">
   <figcaption><strong>Paper Figure 1 · How food images are divided for training, validation, and testing</strong>
@@ -217,6 +213,11 @@
   </figcaption>
   <a class="science-image" href="/meownote.github.io/2026/12/11/herbs-food-background/paper-figure-1.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/herbs-food-background/paper-figure-1.png" width="1451" height="762" loading="lazy" alt="Original CNFOOD-241 split diagram. The training folder is divided into training and validation, and the original validation folder supplies the test set."></a>
   <p class="paper-credit">CS Chen, YH Yang, GY Chen, SH Chang. <cite><a href="https://doi.org/10.20944/preprints202410.2080.v1">Food classification for dietary support using fine-grained visual recognition with the HERBS Network</a></cite>. Preprints.org 202410.2080.v1 (2024). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Food image</span></li><li><span class="science-step">Extract features at several scales</span></li><li><span class="science-step">Keep relevant regions</span></li><li><span class="science-step">Score the first guess and shortlist</span></li></ol>
 </figure>
 
 <h2 id="results">What the study found</h2>

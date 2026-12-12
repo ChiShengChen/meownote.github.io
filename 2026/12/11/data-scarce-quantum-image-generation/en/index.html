@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>A variational circuit processes the compressed features, and the authors study quantum-generated noise and a customized noise schedule. They compare the hybrid and its classical architectural counterpart on MNIST and MedMNIST.</p>
 <p>A U-Net compresses an image to extract larger structures and expands it to recover detail. The variational circuit sits at its narrow middle, and the study also varies the source and schedule of noise. The location gives a natural classical comparison while leaving noise as a separate experimental factor.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>Paper Figure 2 · Where do inputs and trainable weights enter the quantum denoising layer?</strong>
+    <span>Read from left to right. The first rotations encode input features as angles. The dashed box contains trainable rotations and gates connecting qubits, and that block repeats. Measurements on the right return circuit outputs to the denoising network.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/data-scarce-quantum-image-generation/paper-figure-2.png" aria-label="Open full-size figure 2"><img src="/meownote.github.io/2026/12/11/data-scarce-quantum-image-generation/paper-figure-2.png" width="1542" height="888" loading="lazy" alt="A multi-qubit circuit has input angle encoding, a repeated rotation and entangling block, and measurements."></a>
+  <p class="paper-credit">CS Chen, WA Hou, HW Hu, ZS Cai. <cite><a href="https://arxiv.org/pdf/2504.00034v2#page=3">Quantum Generative Models for Image Generation: Insights from MNIST and MedMNIST</a></cite>. Author preprint arXiv:2504.00034v2.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Noise and training images</span></li><li><span class="science-step">U-Net compresses features</span></li><li><span class="science-step">Classical or quantum bottleneck</span></li><li><span class="science-step">Expand, denoise, and score</span></li></ol>

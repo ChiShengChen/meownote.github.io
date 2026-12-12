@@ -215,6 +215,14 @@
 <p>A 12.5k-parameter model improves scaled MSE, peak amplitude error, and peak timing error against the recurrent comparisons. The trained fast module also runs on IonQ and IBM devices, staying within 0.1% relative MSE of the noiseless simulation at 1,024 shots.</p>
 <p>Table 7 measures sunspot peak timing in months. GQKAN-QKANFWP averages 21.89 months of error, the larger LSTM 23.34, and WaveNet-LSTM 27.35. The gain has a size, and even the leading model is on average nearly two years off. That is a comparison of long-range forecasts, with limited precision for the date of an individual maximum.</p>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>Paper Figure 3 · Forecast curves for Solar Cycle 23</strong>
+    <span>In the upper panel, the black curve is the observed sunspot count. Colored lines show mean forecasts and shading shows one standard deviation across five seeds. The lower panel places the forecast alongside four earlier cycles, with month zero marking the start of the forecast.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/paper-figure-3.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/paper-figure-3.png" width="1451" height="1585" loading="lazy" alt="Two sunspot plots show forecasts and observations on the test cycle above, and the forecast in the context of four past cycles below."></a>
+  <p class="paper-credit">KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, P Tiwari, A Ceschini, CS Chen, YC Hsu, CH Lin, TY Li, A Rosato, M Panella, S See, S Al-Kuwari, KC Chen, NY Chen, HS Goan. <cite><a href="https://arxiv.org/abs/2605.06734">Gated QKAN-FWP: Scalable Quantum-inspired Sequence Learning</a></cite>. arXiv:2605.06734 (2026). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <figure class="science-chart" id="science-solar">
   <figcaption><strong>How far off is the sunspot peak?</strong><span>Table 7, five-seed averages for the 132-month forecast. <a href="https://arxiv.org/abs/2605.06734">Original paper</a></span></figcaption>
   <a class="science-image" href="science-solar.png" aria-label="Open full-size figure"><img src="science-solar.png" width="957" height="706" loading="lazy" alt="GQKAN-QKANFWP 21.89; LSTM-L 23.34; WaveNet-LSTM 27.35; Vanilla RNN 39.59"></a>
@@ -223,14 +231,6 @@
       <tbody><tr><th scope="row">GQKAN-QKANFWP</th><td>21.89</td></tr><tr><th scope="row">LSTM-L</th><td>23.34</td></tr><tr><th scope="row">WaveNet-LSTM</th><td>27.35</td></tr><tr><th scope="row">Vanilla RNN</th><td>39.59</td></tr></tbody>
     </table>
   </details>
-</figure>
-
-<figure class="science-chart paper-original" id="paper-figure-3">
-  <figcaption><strong>Paper Figure 3 · Forecast curves for Solar Cycle 23</strong>
-    <span>In the upper panel, the black curve is the observed sunspot count. Colored lines show mean forecasts and shading shows one standard deviation across five seeds. The lower panel places the forecast alongside four earlier cycles, with month zero marking the start of the forecast.</span>
-  </figcaption>
-  <a class="science-image" href="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/paper-figure-3.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/paper-figure-3.png" width="1451" height="1585" loading="lazy" alt="Two sunspot plots show forecasts and observations on the test cycle above, and the forecast in the context of four past cycles below."></a>
-  <p class="paper-credit">KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, P Tiwari, A Ceschini, CS Chen, YC Hsu, CH Lin, TY Li, A Rosato, M Panella, S See, S Al-Kuwari, KC Chen, NY Chen, HS Goan. <cite><a href="https://arxiv.org/abs/2605.06734">Gated QKAN-FWP: Scalable Quantum-inspired Sequence Learning</a></cite>. arXiv:2605.06734 (2026). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
 </figure>
 
 <h2 id="meaning">What the results mean</h2>

@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>LCM combines temporal and spectral attention in a Transformer. One models relationships across moments, while the other models relationships among frequency components. The study pretrains with self-supervision, adapts the network to downstream tasks, and also evaluates the architecture without pretraining.</p>
 <p>During pretraining, LCM masks part of its input and tries to reconstruct the hidden material from what remains. It also uses contrastive learning to align representations. The two kinds of attention organize relationships between times and between frequency features, leaving a representation that can be adapted to a classifier.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · How does the model learn after hiding parts of the EEG?</strong>
+    <span>On the left, the continuous EEG is split into patches, with colors tracking channels. On the right, one branch processes the masked signal, while another has access to more of the signal. Contrastive learning brings their representations together before the model is used on downstream tasks.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/large-cognition-model/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/large-cognition-model/paper-figure-1.png" width="1801" height="1024" loading="lazy" alt="EEG patching, channel embeddings, masking, convolution and Transformer processing, followed by contrastive learning between two paths."></a>
+  <p class="paper-credit">CS Chen, YJ Chen, AHW Tsai. <cite><a href="https://arxiv.org/pdf/2502.17464v1#page=3">Large cognition model: Towards pretrained EEG foundation model</a></cite>. Author preprint arXiv:2502.17464v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Multichannel voltage</span></li><li><span class="science-step">Relationships over time</span><span class="science-step">Relationships across frequencies</span></li><li><span class="science-step">Masked and contrastive training</span></li><li><span class="science-step">Downstream EEG classification</span></li></ol>

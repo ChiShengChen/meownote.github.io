@@ -215,6 +215,14 @@
 <p>On IV-2a, accuracy changed by +0.25 percentage points, with a 95% interval from −0.06 to +0.56. IV-2b changed by −0.02 points, also with an interval spanning zero. Using the average response changed just 28 of 12,960 and 13 of 14,200 decisions, respectively.</p>
 <p>Table I shows uncertainty for each training protocol. Strict IV-2a has an estimated gain of 0.25 percentage points, with an interval spanning zero. Switching to rotating validation moves the original baseline from 76.47% to 81.71%; the GRN estimate there is −0.31 points. Protocol changes can dominate the component being tested.</p>
 
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>Paper Figure 2 · Can individual predictions move when accuracy barely changes?</strong>
+    <span>Start with the filled dots and confidence intervals in panel (a), where both mean accuracy differences sit near zero. Then look at what changes in the fixed-response replay in (b) and (c). A score shift can flip a trial that was already close to the decision boundary, even when aggregate accuracy barely moves.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/grn-cross-session-eeg/paper-figure-2.png" aria-label="Open full-size figure 2"><img src="/meownote.github.io/2026/12/11/grn-cross-session-eeg/paper-figure-2.png" width="1801" height="584" loading="lazy" alt="Three panels show paired accuracy differences, score shifts relative to decision margins, and the relation between feature residuals and class flips."></a>
+  <p class="paper-credit">CS Chen, YW Chen. <cite><a href="https://arxiv.org/pdf/2611.39636v2#page=3">Global Response Normalization in a Convolutional Transformer Network for Cross-Session Motor Imagery EEG</a></cite>. Author preprint arXiv:2611.39636v2.</p>
+</figure>
+
 <figure class="science-chart" id="science-effect">
   <figcaption><strong>GRN effects with 95% intervals</strong><span>Table I, paired estimates. The vertical line marks zero change. <a href="https://arxiv.org/abs/2611.39636">Original paper</a></span></figcaption>
   <a class="science-image" href="science-effect.png" aria-label="Open full-size figure"><img src="science-effect.png" width="957" height="706" loading="lazy" alt="IV-2a · strict 0.25; IV-2a · rotating -0.31; IV-2a · refit 0.06; IV-2b · strict -0.02"></a>

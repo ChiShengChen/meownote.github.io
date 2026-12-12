@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究用 2024 年 1 月至 2025 年 1 月的 BTCUSDC 日資料，按時間切成 70%／15%／15%。這個版本的 QASA 用量子電路產生查詢、鍵和值的特徵，再交給標準 softmax 注意力，和經典、混合、純量子模型一起回測。</p>
 <p>自注意力裡的查詢像「今天需要哪種歷史資訊」，鍵像各天的查找標籤，值是當天能貢獻的資訊。QASA-Sequence 用變分電路做出三組特徵，再用經典 softmax 算加權。這個版本跟合成時間序列的低秩對照有共享構想，也有自己的設計。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 量子層接在注意力的哪一步？</strong>
+    <span>上半部是標準 Transformer 編碼層的流程，下半部是加入量子電路的版本。從多頭注意力往後沿著箭頭找 VQC，就能看到原設計保留哪些經典運算。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qasa-amm-rebalancing/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/qasa-amm-rebalancing/paper-figure-1.png" width="1536" height="876" loading="lazy" alt="上下兩條編碼流程比較標準 Transformer 和含變分量子電路的編碼層。"></a>
+  <p class="paper-credit">CS Chen, AHW Tsai. <cite><a href="https://arxiv.org/pdf/2509.16955v1#page=2">Quantum Adaptive Self-Attention for Financial Rebalancing: An Empirical Study on Automated Market Makers in Decentralized Finance</a></cite>. 作者預印本 arXiv:2509.16955v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">BTCUSDC 歷史</span></li><li><span class="science-step">量子電路產生查詢鍵值</span></li><li><span class="science-step">自注意力及二元預測</span></li><li><span class="science-step">配置規則做回測</span></li></ol>

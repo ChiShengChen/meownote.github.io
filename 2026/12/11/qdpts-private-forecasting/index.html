@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究把變分量子電路接入預測模型。每個訓練樣本的梯度先做裁剪，聚合時加高斯雜訊，再記錄 ε 與 δ。用電力變壓器溫度資料（ETT）比較 LSTM、QASA、QRWKV 與 QLSTM 等基準。</p>
 <p>先給每筆梯度設最大長度，把超出的裁短。加高斯雜訊後，還要用批次採樣率、訓練步數、雜訊量與目標 δ 一起計算 ε。ETTh1 的實驗用 16 個時間格預測下一格，表 I 對應的是幾種相同設定下的雜訊倍率。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 隱私雜訊進入模型的哪一步？</strong>
+    <span>從上排看，時間序列先被編碼送入變分電路。下排回到經典電腦更新參數，圖中鐘形的高斯雜訊加在梯度裡。裁剪與加噪共同約束一次更新能透露多少個別樣本資訊。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qdpts-private-forecasting/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/qdpts-private-forecasting/paper-figure-1.png" width="1536" height="882" loading="lazy" alt="時間序列編碼、變分電路量測，回到經典電腦做含高斯雜訊的梯度更新。"></a>
+  <p class="paper-credit">CS Chen, SYC Chen. <cite><a href="https://arxiv.org/pdf/2508.05036v2#page=1">Q-DPTS: Quantum Differentially Private Time Series Forecasting via Variational Quantum Circuits</a></cite>. 作者預印本 arXiv:2508.05036v2。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">每筆輸入算更新</span></li><li><span class="science-step">裁剪單筆梯度</span></li><li><span class="science-step">加入高斯雜訊</span></li><li><span class="science-step">同時量隱私與誤差</span></li></ol>

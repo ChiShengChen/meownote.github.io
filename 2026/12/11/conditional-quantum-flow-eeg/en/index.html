@@ -206,6 +206,15 @@
 <h2 id="method">How the study works</h2>
 <p>CQFM uses a 306-parameter circuit conditioned on flow time and class. It starts with samples from a class prior and moves them toward the target distribution. A nonnegative spectral representation avoids state tomography at readout. The study trains a classifier on synthetic samples and tests on real data.</p>
 <p>The method first projects multichannel signals into components useful for motor-imagery distinctions and builds a nonnegative spectral representation. The conditional flow starts with samples from the class prior and reshapes them over time. Train on the synthetic examples and test on real ones to see whether the useful distinctions carried through.</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · How do EEG spectra enter a flow model with shared parameters?</strong>
+    <span>Panel (a) selects frequency magnitudes that help distinguish classes from CSP components. Panel (b) shows one update with the shared circuit. Panel (c) compares parameter layouts. CQFM reuses the same parameters across flow steps and classes while still feeding time and class information into each update.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/paper-figure-1.png" aria-label="Open full-size figure 1"><img src="/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/paper-figure-1.png" width="1344" height="1062" loading="lazy" alt="The original CQFM diagram covers frequency feature encoding, one flow update, and a comparison with a design that assigns parameters separately at each step."></a>
+  <p class="paper-credit">CS Chen, SYC Chen. <cite><a href="https://arxiv.org/pdf/2609.14019v1#page=2">Conditional Quantum Flow Matching for Data-Scarce Physiological Signal Augmentation</a></cite>. Author preprint arXiv:2609.14019v1.</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>Study workflow</figcaption>
   <ol><li><span class="science-step">Multichannel EEG</span></li><li><span class="science-step">Class spectral prior</span></li><li><span class="science-step">Conditional flow reshapes it</span></li><li><span class="science-step">Score classification on real EEG</span></li></ol>

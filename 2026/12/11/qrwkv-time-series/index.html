@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究保留 RWKV 的 time mixing，在部分前饋通道混合換上可微的變分量子電路。用十種人工序列與原版做對照，包括 ARMA、混沌 logistic map、週期波與狀態切換。</p>
 <p>RWKV 把時間上的記憶和同一時刻的特徵混合分開。混合版本保留這條時序路徑，只把前饋的部分通道運算交給一個可學的量子電路。人工波形的來源已知，可以直接比同一個改動在有雜訊與沒有雜訊的近似任務上怎麼變。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 時間混合和量子通道混合怎麼分工？</strong>
+    <span>左邊綠色模組沿時間累積資訊。右邊粉紅模組處理同一位置的不同特徵，讓量子電路與原本的前饋網路並行，最後把結果加回去。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qrwkv-time-series/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/qrwkv-time-series/paper-figure-1.png" width="1801" height="1018" loading="lazy" alt="原圖中綠色是時間混合，粉紅色是通道混合。通道模組並排放置 VQC 與 RWKV 前饋層。"></a>
+  <p class="paper-credit">CS Chen, EJ Kuo. <cite><a href="https://arxiv.org/pdf/2505.13524v2#page=3">Quantum-enhanced channel mixing in RWKV models for time series forecasting</a></cite>. 作者預印本 arXiv:2505.13524v2。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">人工訊號歷史</span></li><li><span class="science-step">保留原本時間混合</span></li><li><span class="science-step">換掉部分通道混合</span></li><li><span class="science-step">逐波形比較誤差</span></li></ol>

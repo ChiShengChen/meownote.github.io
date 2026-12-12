@@ -205,10 +205,6 @@
 <h2 id="method">研究怎麼做</h2>
 <p>CMG 由低秩模組產生一張介於零和一之間的閘門矩陣。每個元素把閘門當成舊狀態的權重，把一減閘門當成新提案的權重。加權仍是有界的，也保留可用平行前綴掃描計算的結構。</p>
 <p>以某一格為例，閘門是 0.8，就留下 80% 舊值，加入 20% 新提案。另一格可以取反方向的比例。兩項權重加起來仍然是一，保持更新的尺度有界；固定各時間的係數後，各步都是仿射更新，可以把許多步用掃描式組合。</p>
-<figure class="science-flow" id="method-flow">
-  <figcaption>研究流程示意</figcaption>
-  <ol><li><span class="science-step">目前輸入</span></li><li><span class="science-step">產生新狀態提案</span></li><li><span class="science-step">每格決定保留比例</span></li><li><span class="science-step">更新記憶再預測</span></li></ol>
-</figure>
 
 <figure class="science-chart paper-original" id="paper-figure-1">
   <figcaption><strong>原論文圖 1 · 同一張閘門怎麼控制舊記憶與新內容</strong>
@@ -216,6 +212,11 @@
   </figcaption>
   <a class="science-image" href="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/paper-figure-1.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/paper-figure-1.png" width="1451" height="1925" loading="lazy" alt="原論文的三塊架構圖比較兩個獨立閘門、互補矩陣閘門、以及經典與 QKAN 骨架。"></a>
   <p class="paper-credit">KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, TC Huang, P Tiwari, CS Chen, CH Lin, YC Hsu, TY Li, S Al-Kuwari, S See, KC Chen, NY Chen, HS Goan. <cite><a href="https://arxiv.org/abs/2607.27945">Complementary Matrix-Gated QKAN Fast-Weight Programmers for Quantum Dynamics Forecasting</a></cite>. arXiv:2607.27945 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">目前輸入</span></li><li><span class="science-step">產生新狀態提案</span></li><li><span class="science-step">每格決定保留比例</span></li><li><span class="science-step">更新記憶再預測</span></li></ol>
 </figure>
 
 <h2 id="results">看到了什麼結果</h2>

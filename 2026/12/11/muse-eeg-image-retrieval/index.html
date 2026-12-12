@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究比較適合多通道時間序列的 EEG 編碼器，並用帶相似度限制的對比學習預訓練。目標是讓配對的腦波和影像表徵靠近，也讓兩個模態的相似度關係能對上。測試時再按相似度替候選圖排序。</p>
 <p>配對訓練讓同次的腦波和圖片在向量空間靠近。相似度保留還多看一層：如果圖像裡兩類本來就相近，腦波表徵不應隨意把這種關係抹掉。這像一張有街道相對位置的地圖，不只有一串孤立地址。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-4">
+  <figcaption><strong>原論文圖 4 · 腦波編碼器哪裡開始交換資訊？</strong>
+    <span>左邊幾個模型主要用時間與空間卷積。看最右邊兩欄，NervFormer 把不同特徵路徑組合起來，再進交叉注意力。圖裡的 BN、IN、LN 分別是批次、實例和層正規化。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/paper-figure-4.png" aria-label="開啟原圖 4 大圖"><img src="/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/paper-figure-4.png" width="1801" height="926" loading="lazy" alt="多種 EEG 編碼器的原論文比較圖，右側是兩個合併特徵分支再做交叉注意力的 NervFormer 版本。"></a>
+  <p class="paper-credit">CS Chen, CS Wei. <cite><a href="https://arxiv.org/pdf/2406.16910v1#page=4">Mind&#x27;s eye: Image recognition by EEG via multimodal similarity-keeping contrastive learning</a></cite>. 作者預印本 arXiv:2406.16910v1。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">EEG 訊號編碼</span><span class="science-step">候選圖片編碼</span></li><li><span class="science-step">配對向量拉近</span></li><li><span class="science-step">保留相似關係</span></li><li><span class="science-step">依分數排候選圖</span></li></ol>

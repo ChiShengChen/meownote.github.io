@@ -215,6 +215,14 @@
 <p>HQKAN 在多數整體及少數類別指標上有改善。MIT-BIH 減少 37.35% 可訓練參數和 24.89% 通訊成本，INCART 分別減少 44.81% 和 36.41%。</p>
 <p>在 32 個客戶端、資料分布不同的設定，MIT-BIH 的 macro-F1 從 0.698 到 0.761，INCART 從 0.838 到 0.850。macro-F1 先對每個類別單獨算，再讓它們等權平均。若某種少見心律始終猜錯，很多常見心律答對也無法把它抵掉。</p>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>原論文圖 3 · 各端的病例分布愈不同，分數怎麼變？</strong>
+    <span>橫軸愈往右，各客戶端病例標籤的分布差異愈大。比較同類線型的紅藍兩條線，實線量 AUROC，虛線量精確率與召回率曲線下面積 AUPRC。這張是 MIT-BIH、32 個客戶端的實驗。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" width="1451" height="1082" loading="lazy" alt="MIT-BIH 聯邦訓練原圖。橫軸標籤分布距離，紅線 HQKAN、藍線 MLP，虛線的下降比實線明顯。"></a>
+  <p class="paper-credit">CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan. <cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite>. arXiv:2608.13914 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <figure class="science-chart" id="science-clients">
   <figcaption><strong>32 個客戶端上的聯邦 ECG 分類</strong><span>表 I、II，資料分布不同的 32-client 設定，五個種子的平均。 <a href="https://arxiv.org/abs/2608.13914">原論文</a></span></figcaption>
   <a class="science-image" href="science-clients.png" aria-label="開啟大圖"><img src="science-clients.png" width="957" height="706" loading="lazy" alt="MIT-BIH · MLP 0.698; MIT-BIH · HQKAN 0.761; INCART · MLP 0.838; INCART · HQKAN 0.850"></a>
@@ -223,14 +231,6 @@
       <tbody><tr><th scope="row">MIT-BIH · MLP</th><td>0.698</td></tr><tr><th scope="row">MIT-BIH · HQKAN</th><td>0.761</td></tr><tr><th scope="row">INCART · MLP</th><td>0.838</td></tr><tr><th scope="row">INCART · HQKAN</th><td>0.850</td></tr></tbody>
     </table>
   </details>
-</figure>
-
-<figure class="science-chart paper-original" id="paper-figure-3">
-  <figcaption><strong>原論文圖 3 · 各端的病例分布愈不同，分數怎麼變？</strong>
-    <span>橫軸愈往右，各客戶端病例標籤的分布差異愈大。比較同類線型的紅藍兩條線，實線量 AUROC，虛線量精確率與召回率曲線下面積 AUPRC。這張是 MIT-BIH、32 個客戶端的實驗。</span>
-  </figcaption>
-  <a class="science-image" href="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" width="1451" height="1082" loading="lazy" alt="MIT-BIH 聯邦訓練原圖。橫軸標籤分布距離，紅線 HQKAN、藍線 MLP，虛線的下降比實線明顯。"></a>
-  <p class="paper-credit">CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan. <cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite>. arXiv:2608.13914 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
 </figure>
 
 <h2 id="meaning">結果怎麼理解</h2>

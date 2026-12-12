@@ -206,6 +206,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究在 BCI Competition IV-2a 上比較 EEGNet 與嵌入量子層的混合版本。兩種模型接同類運動想像 EEG，逐受試者比較辨識分數，也檢查噪聲下的穩定性。</p>
 <p>EEGNet 以卷積整理一段時間內的變化，再混合通道位置的線索。QEEGNet 將壓縮過的特徵送進少量量子位元的變分層，測試多一種非線性轉換的差別。原文圖 3、4 用 UMAP 把高維特徵投影出來，可以看群聚形狀；評分仍要用保留的測試資料。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · EEGNet 加了量子編碼後，哪裡有變？</strong>
+    <span>上排是 EEGNet，下排是 QEEGNet。從左邊的腦波輸入往右，兩條路先走過同樣的時間和空間卷積。到最右側才看到下排多了一層量子編碼，這就是實驗想比較的改動。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qeegnet-motor-imagery/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/qeegnet-motor-imagery/paper-figure-1.png" width="1542" height="888" loading="lazy" alt="EEGNet 與 QEEGNet 同樣先走過卷積，下排在出口前多了一層量子編碼。"></a>
+  <p class="paper-credit">CS Chen, SYC Chen, AHW Tsai, CS Wei. <cite><a href="https://arxiv.org/pdf/2407.19214v3#page=3">QEEGNet: Quantum machine learning for enhanced electroencephalography encoding</a></cite>. 作者預印本 arXiv:2407.19214v3。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">運動想像腦波</span></li><li><span class="science-step">時間與空間卷積</span></li><li><span class="science-step">量子特徵轉換</span></li><li><span class="science-step">同一受試者對照</span></li></ol>

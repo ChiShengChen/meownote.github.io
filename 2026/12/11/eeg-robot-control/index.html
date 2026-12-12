@@ -205,6 +205,15 @@
 <h2 id="method">研究怎麼做</h2>
 <p>研究用自建的運動想像資料，讓預訓練的 Vision Transformer（ViT）判斷錄到的 EEG 分段對應哪一類，再把預測類別接到原型的動作介面。從訊號到動作，前半段的分類錯誤會一路傳到後半段。</p>
 <p>這個原型把錄到的運動想像 EEG 分段，餵給預訓練的 Vision Transformer。可以把模型理解成把一小塊訊號當成一個區段來看，最後把整個樣本送到分類輸出。示意圖畫到模型和一般裝置介面為止，重點是 EEG 的不確定性怎麼傳到介面。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 節錄 · 從腦波到五種分類，訊號怎麼走？</strong>
+    <span>這是圖 1（b）中負責解碼的部分。腦波送入神經網路，右邊的五個色塊代表五類輸出。圖解的是訓練時已定義好的類別，實際能分對多少還得看測試結果。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/eeg-robot-control/paper-figure-1.png" aria-label="開啟原圖 1 大圖"><img src="/meownote.github.io/2026/12/11/eeg-robot-control/paper-figure-1.png" width="1801" height="477" loading="lazy" alt="圖 1（b）的腦波解碼節錄。波形經神經網路轉成五類輸出。"></a>
+  <p class="paper-credit">CS Chen, WS Wang. <cite><a href="https://arxiv.org/pdf/2411.06414v4#page=3">Psycho Gundam: Electroencephalography based real-time robotic control system with deep learning</a></cite>. 作者預印本 arXiv:2411.06414v4。</p>
+</figure>
+
 <figure class="science-flow" id="method-flow">
   <figcaption>研究流程示意</figcaption>
   <ol><li><span class="science-step">腦波片段</span></li><li><span class="science-step">模型整理訊號</span></li><li><span class="science-step">辨識意圖類別</span></li><li><span class="science-step">裝置介面</span></li></ol>
