@@ -230,6 +230,14 @@
 
 <p>表 7 有一列我很想拉你一起看，方波。QASA 的 MAE 從原版的 0.869 降到 0.795，MSE 卻從 0.987 升到 1.119。平方誤差會給大偏差更多權重，所以如果你在乎偶爾一次預測偏很遠，我會把兩個分數一起攤開，再畫殘差，看大偏差出現在哪些時刻。方波的跳變點就很值得先翻去看。 <cite><a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Quantum Adaptive Self-Attention for Quantum Transformer Models, Table 7</a></cite></p>
 
+<figure class="science-chart paper-original" id="paper-figure-5">
+  <figcaption><strong>原論文圖 5 · 量子與經典瓶頸都把資訊集中到少數成分</strong>
+    <span>看右圖。橫軸是保留的成分數，縱軸是累積譜能量。越快接近 1，代表用愈少的成分就收下大部分特徵。量子瓶頸後的紅線和經典瓶頸的紫線都比原版最後一層更早接近頂端。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qasa-baseline/paper-figure-5.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/qasa-baseline/paper-figure-5.png" width="1451" height="599" loading="lazy" alt="左圖為混沌 logistic 任務的奇異值譜，右圖為累積譜能量。量子及經典窄瓶頸曲線都以少數成分累積大部分能量。"></a>
+  <p class="paper-credit">Chi-Sheng Chen and En-Jui Kuo. <cite><a href="https://doi.org/10.1088/2058-9565/ae8b21">Quantum Adaptive Self-Attention for Quantum Transformer Models</a></cite>. Quantum Science and Technology 11, 035051 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>真正有辨識力的對照，是把路徑同樣變窄、換掉實作方式。它讓開頭的分數有了更具體的解釋：低維瓶頸可以解釋這批比較裡觀察到的改善。</p>
 

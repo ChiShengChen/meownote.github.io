@@ -225,6 +225,21 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 4 數據 · 16 與 32 筆樣本下的 LoRA 比較</strong>
+    <span>表 4 的樣本數消融。兩個種子的平均與標準差，和前面的表 1 主實驗分開解讀。 <a href="https://arxiv.org/abs/2602.23533">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="16 與 32 筆樣本下的 LoRA 比較">
+    <table aria-label="16 與 32 筆樣本下的 LoRA 比較">
+      <thead><tr><th scope="col">樣本數</th><th scope="col">分割 Dice</th><th scope="col">腦齡 MAE</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">16</th><td>0.45 ± 0.04</td><td>0.33 ± 0.01</td></tr>
+      <tr><th scope="row">32</th><td>0.62 ± 0.07</td><td>0.16 ± 0.05</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>舊任務不退步，是因為它的骨幹、調整模組和輸出頭都沒被改到。這換來較有保障的任務保留，分割的最高分仍然是只學第一個任務時的全量微調。論文也發現 LoRA 會系統性低估腦齡，所以平均誤差之外還要看偏差方向。</p>
 

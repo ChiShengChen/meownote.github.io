@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table I · Scores before and after GRN across training protocols</strong>
+    <span>Accuracy and paired intervals from Table I. Brackets give 95% intervals and changes are in percentage points. <a href="https://arxiv.org/abs/2611.39636">Original paper</a></span>
+  </figcaption>
+  <p class="paper-table-hint">Scroll horizontally for all columns</p>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Scores before and after GRN across training protocols">
+    <table aria-label="Scores before and after GRN across training protocols">
+      <thead><tr><th scope="col">Protocol</th><th scope="col">CTNet (%)</th><th scope="col">With GRN (%)</th><th scope="col">Change and interval</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">IV-2a strict</th><td>76.47</td><td>76.72</td><td>+0.25 [−0.06, +0.56]</td></tr>
+      <tr><th scope="row">IV-2a rotating</th><td>81.71</td><td>81.40</td><td>−0.31 [−0.81, +0.15]</td></tr>
+      <tr><th scope="row">IV-2a refit</th><td>79.30</td><td>79.36</td><td>+0.06 [−0.31, +0.33]</td></tr>
+      <tr><th scope="row">IV-2b strict</th><td>85.72</td><td>85.70</td><td>−0.02 [−0.21, +0.15]</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>Here is a direct check on an adaptive component: fix the part that changes trial by trial, then count how often the final decisions move. They rarely did in this experiment. Changing the training and validation protocol moved scores more than the estimated GRN effect.</p>
 

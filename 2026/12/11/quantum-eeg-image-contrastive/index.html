@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 I、II 數據 · 四種量子腦波編碼器的配對結果</strong>
+    <span>原表 I、II 的平均欄，各為十位受試者。這組比較使用 200 張候選圖。 <a href="https://doi.org/10.1109/ICASSP49660.2025.10889504">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="四種量子腦波編碼器的配對結果">
+    <table aria-label="四種量子腦波編碼器的配對結果">
+      <thead><tr><th scope="col">EEG 編碼器</th><th scope="col">Top-1</th><th scope="col">Top-5</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">QSTConv</th><td>3.5%</td><td>13.7%</td></tr>
+      <tr><th scope="row">QSTConv-GA</th><td>4.0%</td><td>16.8%</td></tr>
+      <tr><th scope="row">QNervFormer</th><td>5.1%</td><td>20.2%</td></tr>
+      <tr><th scope="row">QNervFormer-GA</th><td>5.2%</td><td>20.3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>把編碼器換掉時，配對資料、候選數和訓練目標都會影響分數。若要把改善精確歸到量子元件，可以用相同資料與訓練設定，試一個容量接近的經典編碼器。</p>
 

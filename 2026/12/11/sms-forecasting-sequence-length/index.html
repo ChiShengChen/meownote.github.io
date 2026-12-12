@@ -225,6 +225,25 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 II 數據 · 不同窗長下的簡訊流量預測誤差</strong>
+    <span>表 II 節錄三種模型的 MAE，每一格是十分鐘。 <a href="https://doi.org/10.1109/GCWkshps68340.2025.11590888">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="不同窗長下的簡訊流量預測誤差">
+    <table aria-label="不同窗長下的簡訊流量預測誤差">
+      <thead><tr><th scope="col">歷史格數</th><th scope="col">LSTM</th><th scope="col">QLSTM</th><th scope="col">QASA</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">4</th><td>1.0316</td><td>1.0322</td><td>1.1613</td></tr>
+      <tr><th scope="row">8</th><td>1.0340</td><td>1.0324</td><td>1.1654</td></tr>
+      <tr><th scope="row">12</th><td>1.0351</td><td>1.0466</td><td>1.1587</td></tr>
+      <tr><th scope="row">16</th><td>1.0347</td><td>1.0456</td><td>1.2004</td></tr>
+      <tr><th scope="row">32</th><td>1.0407</td><td>1.0634</td><td>1.2752</td></tr>
+      <tr><th scope="row">64</th><td>1.0939</td><td>1.0933</td><td>1.4035</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>四格代表看到 40 分鐘，64 格代表看到超過十小時。較長的輸入能帶進更早的模式，也要求模型能挑出對下一格有用的資訊。把不同窗長的分數畫成曲線，會比只挑出各家最好一格更容易看出差別。</p>
 

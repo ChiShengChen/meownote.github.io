@@ -229,6 +229,14 @@
 
 <p>Here’s the row I’d point you to in Table 7. On the square wave, QASA took MAE from 0.869 to 0.795, and MSE went from 0.987 to 1.119. Squaring gives large misses more weight. If an occasional big miss matters to you, I’d read both scores, then plot the residuals and see when those misses show up. The jumps in the square wave are a natural place to look first. <cite><a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Quantum Adaptive Self-Attention for Quantum Transformer Models, Table 7</a></cite></p>
 
+<figure class="science-chart paper-original" id="paper-figure-5">
+  <figcaption><strong>Paper Figure 5 · Both bottlenecks concentrate features into fewer components</strong>
+    <span>Read the right panel first. The horizontal axis counts feature components and the vertical axis shows cumulative spectral energy. A curve reaching one sooner puts more of the features into fewer components. Both bottleneck curves climb faster than the original model’s final-layer curve.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/qasa-baseline/paper-figure-5.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/qasa-baseline/paper-figure-5.png" width="1451" height="599" loading="lazy" alt="Singular-value spectra on the left and cumulative spectral energy on the right for chaotic logistic forecasting. Both bottlenecks concentrate most of the energy in fewer components."></a>
+  <p class="paper-credit">Chi-Sheng Chen and En-Jui Kuo. <cite><a href="https://doi.org/10.1088/2058-9565/ae8b21">Quantum Adaptive Self-Attention for Quantum Transformer Models</a></cite>. Quantum Science and Technology 11, 035051 (2026). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>The revealing control makes the feature path equally narrow and changes how it is implemented. This pins down a more concrete explanation for the opening score: the low-dimensional bottleneck can account for the improvement seen in these comparisons.</p>
 

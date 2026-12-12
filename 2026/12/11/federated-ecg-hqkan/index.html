@@ -225,6 +225,14 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-3">
+  <figcaption><strong>原論文圖 3 · 各端的病例分布愈不同，分數怎麼變？</strong>
+    <span>橫軸愈往右，各客戶端病例標籤的分布差異愈大。比較同類線型的紅藍兩條線，實線量 AUROC，虛線量精確率與召回率曲線下面積 AUPRC。這張是 MIT-BIH、32 個客戶端的實驗。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/federated-ecg-hqkan/paper-figure-3.png" width="1451" height="1082" loading="lazy" alt="MIT-BIH 聯邦訓練原圖。橫軸標籤分布距離，紅線 HQKAN、藍線 MLP，虛線的下降比實線明顯。"></a>
+  <p class="paper-credit">CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan. <cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite>. arXiv:2608.13914 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>參數少和網路上實際少傳多少，是兩個要分開算的數字。聯邦訓練這裡的設計重點是原始 ECG 留在來源處，傳的是模型更新。上面量到的好處是分類和通訊效率。</p>
 

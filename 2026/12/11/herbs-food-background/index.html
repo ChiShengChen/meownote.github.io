@@ -211,6 +211,14 @@
   <ol><li><span class="science-step">食物照片</span></li><li><span class="science-step">抽出不同尺度特徵</span></li><li><span class="science-step">保留食物區域</span></li><li><span class="science-step">看首選及候選答案</span></li></ol>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 訓練、驗證和測試的菜照怎麼分？</strong>
+    <span>看上方的原訓練資料夾，這批圖再分出 119,514 張訓練和 51,354 張驗證。下方原本名為 Val600×600 的資料夾則用來測試，有 20,943 張。拿不同模型的分數比較時，用的是同一條測試分支。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/herbs-food-background/paper-figure-1.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/herbs-food-background/paper-figure-1.png" width="1451" height="762" loading="lazy" alt="CNFOOD-241 原圖資料切分。原訓練資料夾拆為訓練與驗證，原驗證資料夾用作測試。"></a>
+  <p class="paper-credit">CS Chen, YH Yang, GY Chen, SH Chang. <cite><a href="https://doi.org/10.20944/preprints202410.2080.v1">Food classification for dietary support using fine-grained visual recognition with the HERBS Network</a></cite>. Preprints.org 202410.2080.v1 (2024). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="results">看到了什麼結果</h2>
 <p>預印本在表 2 報告測試 top-1 82.72%、top-5 97.19%。例圖中，HERBS 的關注範圍可覆蓋較多食物區域。top-5 較高表示答案常已進入候選，最可能的一類有時仍會猜錯。</p>
 <p>表 2 把同一批測試圖上的 top-1、top-5 分開。HERBS 是 82.72% 和 97.19%，表內 ResVMamba 是 81.70% 和 96.83%。這組多出的 1.02 個 top-1 百分點發生在相同資料切分的比較，有助區分模型改動和測試圖片差異。</p>

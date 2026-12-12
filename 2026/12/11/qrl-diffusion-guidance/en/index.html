@@ -225,6 +225,22 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table I · How does denoising change as the controller gets smaller?</strong>
+    <span>Table I. Scores are mean ± standard deviation. The parameter count is for the controller alone. <a href="https://arxiv.org/abs/2509.14163">Original paper</a></span>
+  </figcaption>
+  <p class="paper-table-hint">Scroll horizontally for all columns</p>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="How does denoising change as the controller gets smaller?">
+    <table aria-label="How does denoising change as the controller gets smaller?">
+      <thead><tr><th scope="col">Controller</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">Parameters (K)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Classical RL</th><td>9.6454 ± 1.6090</td><td>0.0438 ± 0.0657</td><td>0.2221 ± 0.0722</td><td>≈9.3</td></tr>
+      <tr><th scope="row">Hybrid QRL</th><td>9.9456 ± 1.7202</td><td>0.0438 ± 0.0616</td><td>0.2142 ± 0.0650</td><td>≈2.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>A fixed schedule knows the step number. A controller can also respond to the state of the image at that step. The headline numbers describe the full feedback design and circuit. Comparing with classical feedback under the same objective helps separate their roles.</p>
 

@@ -212,7 +212,15 @@
 
 <h2 id="results">看到了什麼結果</h2>
 <p>作者在這些模型重建固定與隨時間變化的耗散率，並在指定假設下分析了少數可觀測量是否足以唯一決定跳躍速率。數值重建回答能不能估準，唯一性分析回答能不能從這些量辨認。</p>
-<p>原文圖 3 比較模擬中的真值係數和模型估計。能重建帶參數的曲線，成立在動力模型與速率表示的設定下。若要測量腔損失和量子位元衰退都不同的裝置，還要先確認能量到哪些軌跡，哪些部分來自相同的讀值。</p>
+<p>期刊圖 5 比較模擬中的真值係數和模型估計。能重建帶參數的曲線，成立在動力模型與速率表示的設定下。若要測量腔損失和量子位元衰退都不同的裝置，還要先確認能量到哪些軌跡，哪些部分來自相同的讀值。</p>
+
+<figure class="science-chart paper-original" id="paper-figure-5">
+  <figcaption><strong>原論文圖 5 · 從動態量測找回兩條耗散曲線的六個係數</strong>
+    <span>每小格比較一個係數，橫軸是模擬設定的真值，縱軸是模型估計。點貼近對角線表示估得準。上、下兩排各對應一條耗散率，而這些結果都是 Jaynes–Cummings 模擬下的估計。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/lindblad-dissipation-inference/paper-figure-5.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/lindblad-dissipation-inference/paper-figure-5.png" width="1451" height="1142" loading="lazy" alt="六張散點圖，橫軸為實際係數，縱軸為預測係數，多數點接近對角線。"></a>
+  <p class="paper-credit">Chi-Sheng Chen and En-Jui Kuo. <cite><a href="https://doi.org/10.1103/gsxk-45mk">Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics</a></cite>. Physical Review A 112, 042227 (2025). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>如果兩種耗散率在你量得到的變數上留下同一條軌跡，單靠模型就沒有線索選出哪個是真的。這篇的理論結果說的是哪些測量和假設可以讓這個反問題解得出來。</p>

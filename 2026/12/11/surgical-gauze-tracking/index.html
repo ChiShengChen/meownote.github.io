@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 4 數據 · 時間軸過濾強弱如何改變漏報與誤報</strong>
+    <span>表 4 節錄，外部影片測試。k 越大，召回率下降、精確率上升；研究中 F1 在 k=30 最高。 <a href="https://doi.org/10.1007/s11517-025-03471-2">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="時間軸過濾強弱如何改變漏報與誤報">
+    <table aria-label="時間軸過濾強弱如何改變漏報與誤報">
+      <thead><tr><th scope="col">調節強度</th><th scope="col">召回率</th><th scope="col">精確率</th><th scope="col">F1</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">k=0</th><td>0.893</td><td>0.812</td><td>0.851</td></tr>
+      <tr><th scope="row">k=20</th><td>0.859</td><td>0.864</td><td>0.861</td></tr>
+      <tr><th scope="row">k=30</th><td>0.848</td><td>0.876</td><td>0.862</td></tr>
+      <tr><th scope="row">k=60</th><td>0.816</td><td>0.891</td><td>0.852</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>時間軸是「在哪幾秒值得回看」的線索。相同的逐格分數可能對應截然不同的體驗，例如零星插錯幀，或整段漏掉一次出現。能不能有用，還要看紗布進出畫面時的區間有沒有保留下來。</p>
 

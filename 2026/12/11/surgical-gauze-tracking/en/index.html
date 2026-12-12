@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 4 · How stronger timeline filtering changes misses and false alarms</strong>
+    <span>Selected rows and columns from Table 4, external video test. Recall drops and precision rises as k increases. F1 peaks at k=30 in the study. <a href="https://doi.org/10.1007/s11517-025-03471-2">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="How stronger timeline filtering changes misses and false alarms">
+    <table aria-label="How stronger timeline filtering changes misses and false alarms">
+      <thead><tr><th scope="col">Filter strength</th><th scope="col">Recall</th><th scope="col">Precision</th><th scope="col">F1</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">k=0</th><td>0.893</td><td>0.812</td><td>0.851</td></tr>
+      <tr><th scope="row">k=20</th><td>0.859</td><td>0.864</td><td>0.861</td></tr>
+      <tr><th scope="row">k=30</th><td>0.848</td><td>0.876</td><td>0.862</td></tr>
+      <tr><th scope="row">k=60</th><td>0.816</td><td>0.891</td><td>0.852</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>The timeline tells you which seconds are worth revisiting. The same frame-level score can reflect very different errors, from a few stray frames to missing an entire appearance. For reviewing footage, those entry and exit intervals matter.</p>
 

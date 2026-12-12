@@ -211,6 +211,14 @@
   <ol><li><span class="science-step">Food image</span></li><li><span class="science-step">Extract features at several scales</span></li><li><span class="science-step">Keep relevant regions</span></li><li><span class="science-step">Score the first guess and shortlist</span></li></ol>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · How food images are divided for training, validation, and testing</strong>
+    <span>The upper branch begins with the original training folder and splits it into 119,514 training and 51,354 validation images. The original Val600×600 folder below supplies 20,943 test images. The compared models use that same test branch.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/herbs-food-background/paper-figure-1.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/herbs-food-background/paper-figure-1.png" width="1451" height="762" loading="lazy" alt="Original CNFOOD-241 split diagram. The training folder is divided into training and validation, and the original validation folder supplies the test set."></a>
+  <p class="paper-credit">CS Chen, YH Yang, GY Chen, SH Chang. <cite><a href="https://doi.org/10.20944/preprints202410.2080.v1">Food classification for dietary support using fine-grained visual recognition with the HERBS Network</a></cite>. Preprints.org 202410.2080.v1 (2024). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="results">What the study found</h2>
 <p>Table 2 of the preprint gives 82.72% test top-1 and 97.19% top-5. In the examples, HERBS covers more of the food region. The high top-5 means the right answer often makes the shortlist even when the first guess is wrong.</p>
 <p>Table 2 reports top-1 and top-5 on the same test split. HERBS gives 82.72% and 97.19%; the ResVMamba row gives 81.70% and 96.83%. The 1.02-point top-1 difference comes from one split of the dataset, making it easier to separate the model comparison from changes to the test images.</p>

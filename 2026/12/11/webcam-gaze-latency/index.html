@@ -257,6 +257,23 @@ async function measureFrame&lt;T&gt;(
 
 <p>論文裡我最想拿來聊的是那條 50 ms 的線。假設你量到的是下限，52 ms 就足以判定超過預算，因為真實延遲至少有那麼長。如果量到 48 ms，我會先追到真正的來源影格，再確認過不過關。這也是為什麼我們把時鐘來源寫進 CSV。看兩個數字之前，先讓自己知道它們是從哪裡開始算的。 <cite><a href="https://arxiv.org/abs/2608.11566">Measuring Browser Webcam Gaze Honestly</a></cite></p>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 1 數據 · 各任務的推論與顯示管線延遲</strong>
+    <span>表 1 延遲兩欄。兩欄都是 p95、單位為毫秒。WebGazer 的 † 為下限，全部來自同一位測試者。 <a href="https://arxiv.org/abs/2608.11566">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="各任務的推論與顯示管線延遲">
+    <table aria-label="各任務的推論與顯示管線延遲">
+      <thead><tr><th scope="col">引擎和任務</th><th scope="col">推論 p95（ms）</th><th scope="col">管線 p95（ms）</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">WebGazer 掃動</th><td>52.0†</td><td>52.2†</td></tr>
+      <tr><th scope="row">FaceMesh＋KRR 掃動</th><td>27.0</td><td>27.3</td></tr>
+      <tr><th scope="row">WebGazer 漂移</th><td>50.6†</td><td>51.0†</td></tr>
+      <tr><th scope="row">FaceMesh＋KRR 漂移</th><td>26.8</td><td>27.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>把計時的起點往前移，才看得見攝影、排隊和推論造成的延遲。用較晚的 presentationTime 會少算已經過去的時間。看到有下限標示的結果，仍然可以知道至少等了多久。</p>
 

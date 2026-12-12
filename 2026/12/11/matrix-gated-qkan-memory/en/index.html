@@ -210,6 +210,14 @@
   <ol><li><span class="science-step">Current input</span></li><li><span class="science-step">Propose new state</span></li><li><span class="science-step">Gate each memory cell</span></li><li><span class="science-step">Update and forecast</span></li></ol>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Paper Figure 1 · How one gate controls retention and writing</strong>
+    <span>Look at panel (b). The slow programmer sends one gate matrix, G, along the dashed connection. Old content is weighted by G and the new proposal by 1−G. Panel (c) shows the interchangeable programmer backbones.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/paper-figure-1.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/paper-figure-1.png" width="1451" height="1925" loading="lazy" alt="Three original diagrams compare separate modulation heads, a complementary matrix gate, and classical versus QKAN backbones."></a>
+  <p class="paper-credit">KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, TC Huang, P Tiwari, CS Chen, CH Lin, YC Hsu, TY Li, S Al-Kuwari, S See, KC Chen, NY Chen, HS Goan. <cite><a href="https://arxiv.org/abs/2607.27945">Complementary Matrix-Gated QKAN Fast-Weight Programmers for Quantum Dynamics Forecasting</a></cite>. arXiv:2607.27945 (2026). Extracted from the paper PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="results">What the study found</h2>
 <p>The study compares four modulation rules across four fast-weight architectures and five sequence lengths. CMG helps most consistently when the fast programmer uses QKAN. On simulated Jaynes–Cummings and transmon–resonator dynamics, it keeps MSE around 0.001 or less at 4, 8, and 16 steps, at least 91.2% below scalar gating.</p>
 <p>The paper tests both one-step and direct multi-step forecasting. The single step asks about the very next point; the 4-, 8-, or 16-step versions ask how well the model predicts farther ahead. Errors in the underlying dynamics can become clearer there, which is why the paper tests complementary and scalar gates on two simulated quantum systems.</p>

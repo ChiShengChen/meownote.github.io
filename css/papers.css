@@ -177,3 +177,54 @@
     padding: .75rem;
   }
 }
+
+.paper-original figcaption span {
+  font-size: .91rem;
+}
+
+.paper-original .paper-credit {
+  color: inherit;
+  font-size: .79rem;
+  line-height: 1.55;
+  margin: .65rem 0 0;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.paper-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.paper-table-scroll:focus-visible {
+  outline: 2px solid #005e91;
+  outline-offset: 2px;
+}
+
+.post-body .paper-table table {
+  font-size: .88rem;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.paper-table th,
+.paper-table td {
+  text-align: start;
+}
+
+.paper-table td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.post-body .paper-table-hint {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .post-body .paper-table-hint {
+    display: block;
+    font-size: .82rem;
+    margin: 0 0 .4rem;
+  }
+}

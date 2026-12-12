@@ -211,6 +211,14 @@
   <ol><li><span class="science-step">菜色照片</span></li><li><span class="science-step">掃描保留遠距資訊</span></li><li><span class="science-step">殘差路徑保留特徵</span></li><li><span class="science-step">預測細分類別</span></li></ol>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>原論文圖 2 · 視覺狀態空間區塊裡，資料走哪兩條路？</strong>
+    <span>在中間的分支點，主路徑經過卷積和紅色的 SS2D 掃描區塊；另一條投影路徑接到乘法節點。最外圈的線把輸入帶到最後的加法節點。這張 VSS 區塊圖對應模型中的一層。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/res-vmamba-food/paper-figure-2.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/res-vmamba-food/paper-figure-2.png" width="1800" height="947" loading="lazy" alt="原論文 VSS 區塊圖。主路徑有深度卷積及 SS2D 掃描，平行支路在乘法節點匯合，外層是殘差相加。"></a>
+  <p class="paper-credit">CS Chen, GY Chen, D Zhou, D Jiang, D Chen, SH Chang. <cite><a href="https://doi.org/10.1371/journal.pone.0322695.g002">Improving fine-grained food classification using deep residual learning and selective state space models</a></cite>. PLOS ONE 20, e0322695 (2025). 期刊提供原圖 · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="results">看到了什麼結果</h2>
 <p>PLOS ONE 期刊版的 ResVMamba 報告 top-1 81.70%、top-5 96.83%，top-1 比同表的 VMamba-S 高 1.12 個百分點。早期預印本的無預訓練設定報告 79.54%，是另一個設定。</p>
 <p>原文表 3 的 CMAL-Net top-1 是 78.56%，VMamba-S 是 80.58%，ResVMamba 是 81.70%。換句話說，這個設定下殘差版的增量相對 VMamba-S 是 1.12 個百分點。top-5 差距則小得多，適合把問題定位到「正解已在候選裡，能否排到第一」。</p>

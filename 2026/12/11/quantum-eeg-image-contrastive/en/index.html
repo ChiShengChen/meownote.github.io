@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table I and II · Matching results for four quantum EEG encoders</strong>
+    <span>Average columns from Tables I and II, across ten participants. Each trial has 200 candidates. <a href="https://doi.org/10.1109/ICASSP49660.2025.10889504">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Matching results for four quantum EEG encoders">
+    <table aria-label="Matching results for four quantum EEG encoders">
+      <thead><tr><th scope="col">EEG encoder</th><th scope="col">Top-1</th><th scope="col">Top-5</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">QSTConv</th><td>3.5%</td><td>13.7%</td></tr>
+      <tr><th scope="row">QSTConv-GA</th><td>4.0%</td><td>16.8%</td></tr>
+      <tr><th scope="row">QNervFormer</th><td>5.1%</td><td>20.2%</td></tr>
+      <tr><th scope="row">QNervFormer-GA</th><td>5.2%</td><td>20.3%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>Pairs, test candidate counts, and the training objective all affect the score. To isolate the encoder’s contribution, the comparison I would look for uses the same data and objective with a classical encoder of comparable capacity.</p>
 

@@ -210,6 +210,14 @@
   <ol><li><span class="science-step">目前輸入</span></li><li><span class="science-step">產生新狀態提案</span></li><li><span class="science-step">每格決定保留比例</span></li><li><span class="science-step">更新記憶再預測</span></li></ol>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 · 同一張閘門怎麼控制舊記憶與新內容</strong>
+    <span>看中間的（b）。慢模組產生一張 G 矩陣，沿虛線交給更新模組。舊內容乘 G，新內容乘 1−G。最下面的（c）是慢模組與快速模組都可替換的骨架。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/paper-figure-1.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/paper-figure-1.png" width="1451" height="1925" loading="lazy" alt="原論文的三塊架構圖比較兩個獨立閘門、互補矩陣閘門、以及經典與 QKAN 骨架。"></a>
+  <p class="paper-credit">KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, TC Huang, P Tiwari, CS Chen, CH Lin, YC Hsu, TY Li, S Al-Kuwari, S See, KC Chen, NY Chen, HS Goan. <cite><a href="https://arxiv.org/abs/2607.27945">Complementary Matrix-Gated QKAN Fast-Weight Programmers for Quantum Dynamics Forecasting</a></cite>. arXiv:2607.27945 (2026). 擷取自論文 PDF · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="results">看到了什麼結果</h2>
 <p>研究比較四種調制方法、四種 fast-weight 架構與五個序列長度。CMG 在使用 QKAN 快速模組的架構上改善最穩定。模擬 Jaynes–Cummings 和 transmon–resonator 動態時，4、8、16 步的 MSE 約在 0.001 或以下，比純量閘門至少低 91.2%。</p>
 <p>論文同時測單步和直接多步。單步只問「下一點差多少」，4、8 或 16 步是請模型一次說出幾段後的發展。若會積累時間動態的偏差，遠處預測較容易顯形。這也是作者特別在兩種模擬量子系統比較獨立閘門和純量閘門的原因。</p>

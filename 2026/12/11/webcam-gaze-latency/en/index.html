@@ -256,6 +256,23 @@ async function measureFrame&lt;T&gt;(
 
 <p>The part of the paper I like discussing is the 50 ms line. Say all you have is a lower bound. At 52 ms you already know the budget has been exceeded. At 48 ms I’d trace the result back to its actual source frame before calling it a pass. That’s why we write the clock source into the CSV. When you put two latency numbers side by side, check where each clock starts. <cite><a href="https://arxiv.org/abs/2608.11566">Measuring Browser Webcam Gaze Honestly</a></cite></p>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 1 · Inference and display-pipeline latency by task</strong>
+    <span>Latency columns from Table 1. Both columns are p95 in milliseconds. † marks lower bounds for WebGazer, and all runs were from one participant. <a href="https://arxiv.org/abs/2608.11566">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Inference and display-pipeline latency by task">
+    <table aria-label="Inference and display-pipeline latency by task">
+      <thead><tr><th scope="col">Engine and task</th><th scope="col">Inference p95 (ms)</th><th scope="col">Pipeline p95 (ms)</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">WebGazer sweep</th><td>52.0†</td><td>52.2†</td></tr>
+      <tr><th scope="row">FaceMesh + KRR sweep</th><td>27.0</td><td>27.3</td></tr>
+      <tr><th scope="row">WebGazer drift</th><td>50.6†</td><td>51.0†</td></tr>
+      <tr><th scope="row">FaceMesh + KRR drift</th><td>26.8</td><td>27.4</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>Moving the start of the clock earlier exposes time spent in capture, queuing, and inference. A later presentation timestamp leaves some of that interval out. A reported lower bound still tells you how long the engine took at a minimum.</p>
 

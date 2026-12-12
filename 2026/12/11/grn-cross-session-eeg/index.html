@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 I 數據 · 各種訓練流程下，GRN 加入前後的分數</strong>
+    <span>表 I 的準確率與成對差異區間。括號內是 95% 區間，差值使用百分點。 <a href="https://arxiv.org/abs/2611.39636">論文出處</a></span>
+  </figcaption>
+  <p class="paper-table-hint">左右滑動可看完整表格</p>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="各種訓練流程下，GRN 加入前後的分數">
+    <table aria-label="各種訓練流程下，GRN 加入前後的分數">
+      <thead><tr><th scope="col">流程</th><th scope="col">CTNet（%）</th><th scope="col">加入 GRN（%）</th><th scope="col">差值及區間</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">IV-2a strict</th><td>76.47</td><td>76.72</td><td>+0.25 [−0.06, +0.56]</td></tr>
+      <tr><th scope="row">IV-2a rotating</th><td>81.71</td><td>81.40</td><td>−0.31 [−0.81, +0.15]</td></tr>
+      <tr><th scope="row">IV-2a refit</th><td>79.30</td><td>79.36</td><td>+0.06 [−0.31, +0.33]</td></tr>
+      <tr><th scope="row">IV-2b strict</th><td>85.72</td><td>85.70</td><td>−0.02 [−0.21, +0.15]</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>實驗給了一個很直接的檢查：固定機制裡真正會隨試次變動的部分，再看看分類決策變了多少。這裡改變的判斷很少，訓練與驗證流程造成的分數變動也大於 GRN 的估計效果。</p>
 

@@ -211,6 +211,14 @@
   <ol><li><span class="science-step">Food image</span></li><li><span class="science-step">Scan for long-range cues</span></li><li><span class="science-step">Residual path carries features</span></li><li><span class="science-step">Predict the fine-grained class</span></li></ol>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-2">
+  <figcaption><strong>Paper Figure 2 · The two paths inside the visual state-space block</strong>
+    <span>At the split, the main path runs through a convolution and the red SS2D scan, while a parallel projection reaches the multiplication node. The outer connection carries the input to the final addition. This is the VSS block used within the model.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/res-vmamba-food/paper-figure-2.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/res-vmamba-food/paper-figure-2.png" width="1800" height="947" loading="lazy" alt="Original VSS-block diagram with a convolution and SS2D scan on the main path, a parallel projection meeting it at multiplication, and an outer residual addition."></a>
+  <p class="paper-credit">CS Chen, GY Chen, D Zhou, D Jiang, D Chen, SH Chang. <cite><a href="https://doi.org/10.1371/journal.pone.0322695.g002">Improving fine-grained food classification using deep residual learning and selective state space models</a></cite>. PLOS ONE 20, e0322695 (2025). Publisher image · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+</figure>
+
 <h2 id="results">What the study found</h2>
 <p>The PLOS ONE version reports 81.70% top-1 and 96.83% top-5, with top-1 improving by 1.12 percentage points over VMamba-S in the same table. The earlier preprint reports 79.54% for a setup without pretrained weights.</p>
 <p>Table 3 gives top-1 of 78.56% for CMAL-Net, 80.58% for VMamba-S, and 81.70% for ResVMamba. In that setup, adding the residual design is a 1.12-point gain over VMamba-S. The top-5 difference is smaller, suggesting a useful next check: when the answer is already on the shortlist, how often does the model put it first?</p>
