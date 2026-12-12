@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="Guessing a command from EEG and getting a physical robot to act on it are different jobs. This paper puts EEG, deep-learning decoding, and real-time robot control into a prototype so the signal and action sides can be tried together.">
+  <meta name="description" content="A brain-signal classifier is only one part of controlling a device. This study builds a small robot prototype to see whether motor-imagery EEG can feed a real-time action pipeline.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Classifying EEG is only one step in controlling a robot">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-robot-control/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="Guessing a command from EEG and getting a physical robot to act on it are different jobs. This paper puts EEG, deep-learning decoding, and real-time robot control into a prototype so the signal and action sides can be tried together.">
+<meta property="og:description" content="A brain-signal classifier is only one part of controlling a device. This study builds a small robot prototype to see whether motor-imagery EEG can feed a real-time action pipeline.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>Guessing a command from EEG and getting a physical robot to act on it are different jobs. This paper puts EEG, deep-learning decoding, and real-time robot control into a prototype so the signal and action sides can be tried together.</p>
-<p>In a demo like this, I’d distinguish producing a movement from producing it reliably. After a correct classification, the time window, consecutive errors, and command update rate still matter. The paper gives us an end-to-end path to study, and the same path is what I’d evaluate.</p>
+<h2 id="research-question">The research question</h2>
+<p>A brain-signal classifier is only one part of controlling a device. This study builds a small robot prototype to see whether motor-imagery EEG can feed a real-time action pipeline.</p>
+
+<h2 id="method">How the study works</h2>
+<p>The authors collect a custom motor-imagery dataset. A pretrained Vision Transformer (ViT) classifies segments of recorded EEG, and the predicted classes feed the prototype’s action interface. A classification error in the first part of that pipeline can carry all the way to the final motion.</p>
+
+<h2 id="results">What the study found</h2>
+<p>The results section reports 57.41% overall classification accuracy on the custom dataset. The team connects EEG classification to device motion and identifies variability across people and sessions as a challenge for stable control.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>That percentage measures classification on the dataset. Live control also depends on how often predictions flicker across classes and how long a movement takes to follow the input. Separating these evaluations shows where the prototype still struggles.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2411.06414">Psycho Gundam: Electroencephalography based real-time robotic control system with deep learning</a></cite><br>CS Chen, WS Wang · arXiv preprint</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

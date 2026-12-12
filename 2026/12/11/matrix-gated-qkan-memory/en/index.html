@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="A fast-weight programmer updates a temporary set of weights as it reads a sequence. A scalar gate uses the same retention fraction for every coordinate. The complementary matrix gate gives each coordinate a fraction, with complementary weights for old memory and the new proposal.">
+  <meta name="description" content="A sequence model has to decide how much memory to keep at each step. With one gate across a memory matrix, fast and slow features must share a retention rate. This paper gives each element its own gate.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Should every coordinate of a sequence model forget at the same rate?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="A fast-weight programmer updates a temporary set of weights as it reads a sequence. A scalar gate uses the same retention fraction for every coordinate. The complementary matrix gate gives each coordinate a fraction, with complementary weights for old memory and the new proposal.">
+<meta property="og:description" content="A sequence model has to decide how much memory to keep at each step. With one gate across a memory matrix, fast and slow features must share a retention rate. This paper gives each element its own gate.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>A fast-weight programmer updates a temporary set of weights as it reads a sequence. A scalar gate uses the same retention fraction for every coordinate. The complementary matrix gate gives each coordinate a fraction, with complementary weights for old memory and the new proposal.</p>
-<p>The update stays bounded and keeps an affine prefix-scan structure. On simulated Jaynes–Cummings and transmon-resonator dynamics, the paper reports lower direct multi-step forecast errors than scalar gating. I’d check which fast-weight architectures and forecast horizons account for the gain.</p>
+<h2 id="research-question">The research question</h2>
+<p>A sequence model has to decide how much memory to keep at each step. With one gate across a memory matrix, fast and slow features must share a retention rate. This paper gives each element its own gate.</p>
+
+<h2 id="method">How the study works</h2>
+<p>CMG builds a matrix of gates between zero and one using a low-rank head. Each gate weights the old state, and its complement weights the proposed update. The weighted update stays bounded and remains compatible with a parallel prefix scan.</p>
+
+<h2 id="results">What the study found</h2>
+<p>The study compares four modulation rules across four fast-weight architectures and five sequence lengths. CMG helps most consistently when the fast programmer uses QKAN. On simulated Jaynes–Cummings and transmon–resonator dynamics, it keeps MSE around 0.001 or less at 4, 8, and 16 steps, at least 91.2% below scalar gating.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>Per-element control lets some weights hold context while others follow a new input. The multi-step comparison shows the gain persists as the forecast moves farther out, relative to scalar gating in the same family.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2607.27945">Complementary Matrix-Gated QKAN Fast-Weight Programmers for Quantum Dynamics Forecasting</a></cite><br>KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, TC Huang, P Tiwari, CS Chen, CH Lin, YC Hsu, TY Li, S Al-Kuwari, S See, KC Chen, NY Chen, HS Goan · arXiv preprint</p>
@@ -264,7 +274,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

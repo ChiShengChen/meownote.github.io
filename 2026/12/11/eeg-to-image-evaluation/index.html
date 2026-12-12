@@ -20,15 +20,16 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="用 NECOMIMI 的生成範例和 EEG 通道擾動實驗，看圖像語意與生成分數各自能回答什麼。">
+  <meta name="description" content="從 EEG 生出一張看起來像的圖片，像在哪裡？NECOMIMI 把問題拆成腦波表徵能否配對到圖片，以及生成圖是否保留了人看到的物件或場景概念。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EEG 生成的圖很像，該怎麼知道模型抓到了什麼？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-to-image-evaluation/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="用 NECOMIMI 的生成範例和 EEG 通道擾動實驗，看圖像語意與生成分數各自能回答什麼。">
+<meta property="og:description" content="從 EEG 生出一張看起來像的圖片，像在哪裡？NECOMIMI 把問題拆成腦波表徵能否配對到圖片，以及生成圖是否保留了人看到的物件或場景概念。">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-to-image-evaluation/necomimi-figure-3.jpg">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -145,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -197,9 +198,13 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>你看 EEG 生成的圖，大概也會先挑一張最像的。我會想拉你回去看受試者原本看的是什麼，再一起猜猜把那段腦波的幾個通道換成雜訊，生成的東西會怎麼變。NECOMIMI 的幾組對照就是為了把這兩件事聊清楚。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>從 EEG 生出一張看起來像的圖片，像在哪裡？NECOMIMI 把問題拆成腦波表徵能否配對到圖片，以及生成圖是否保留了人看到的物件或場景概念。</p>
 
-<h2 id="four-rows">同一個刺激，四排圖各有用途</h2>
+<h2 id="method">研究怎麼做</h2>
+<p>NERV 將 EEG 編成能與圖像表徵對齊的向量。研究先用這個向量做未見類別的配對測試，再把它當作擴散模型的條件生成圖像。額外用 CAT 分數評估類別語意，讓生成品質和配對表現各有量尺。</p>
+
+<h3 id="four-rows">同一個刺激，四排圖各有用途</h3>
 <p>下面第一排是受試者看過的刺激圖。第二排把刺激圖自己的 CLIP embedding 交給生成器，讓我們看見條件充分時生成器能做什麼。第三排把 EEG embedding 直接交給生成器。第四排先用 diffusion prior 把 EEG embedding 映射到較接近 CLIP 的空間，再用它來生成影像。</p>
 <figure id="architecture" aria-describedby="architecture-caption">
   <img src="necomimi-architecture.png" width="960" height="804" loading="lazy" alt="NERV 把多通道 EEG 編成 embedding。單階段直接送入 IP-Adapter，雙階段先經過 diffusion prior 取得類 CLIP embedding。兩者都透過 IP-Adapter 讓 SDXL Turbo 依條件生成圖片。">
@@ -214,7 +219,10 @@
 
 <p>有個分數我會特地翻給你看。論文裡的 CAT score 是對著同一張刺激圖的標籤，逐項看生成圖有沒有保留類別、背景或物件屬性。NERV 的平均分數是 439.7／1,000。想像原圖是停在甲板上的飛機，生成圖留住了飛機，海和甲板卻跑掉了，你就知道為什麼我想把「留住哪個線索」和 FID 的整組影像分布分開看。 <cite><a href="https://medinform.jmir.org/2025/1/e72027">NECOMIMI, Table 3 and the CAT score</a></cite></p>
 
-<h2 id="perturbation">動六個通道，再看整組輸出</h2>
+<h2 id="results">看到了什麼結果</h2>
+<p>期刊版的雙階段 EEG 生成在 10 位受試者的平均 FID 為 183.8，將六個後腦電極換成雜訊後升到 240.6。FID 越低表示整組輸出更接近參考分布。預印本也記錄模型有時比起具體物件，更容易產生風景一類的寬泛概念。</p>
+
+<h3 id="perturbation">動六個通道，再看整組輸出</h3>
 <p>論文把 O1、O2、Oz、PO3、PO4、POz 的訊號換成高斯雜訊，其他 EEG 通道維持原樣。這些電極位在後頭皮。針對模型做這種輸入擾動，可以直接問它對這組通道有多敏感。<a href="https://medinform.jmir.org/2025/1/e72027">論文擾動實驗與表 5</a></p>
 <table>
   <caption>10 位受試者的平均 FID（括號為標準差，越低越好）</caption>
@@ -226,9 +234,16 @@
 </table>
 <p>雙階段的平均 FID 從 183.8 升到 240.6，顯示這個模型的生成結果對六個後方通道敏感。FID 比較的是兩組影像的特徵分布，每張圖和其對應刺激是否同類，還要另外評估。把通道換成雜訊也改變了整體輸入分布。若要進一步比較位置的作用，我會再以同樣方法擾動其他位置的六個通道，並把每位受試者的 FID 差值一起畫出來。</p>
 
-<h2 id="try-it">沿同一欄比較四排圖</h2>
+<h2 id="meaning">結果怎麼理解</h2>
+<p>配對題已經給出候選圖，生成題得自己補出細節。這就是為什麼可以在配對表現好，生成的車種、形狀或數量卻對不上。把語意分數和具體例圖並排，才知道 EEG 條件傳過去的是哪一層資訊。</p>
+
+<h3 id="try-it">沿同一欄比較四排圖</h3>
 <p>隨機挑圖 3 的一欄，先用一句話描述第一排刺激圖的物件和背景。再看第三、四排，記下哪個物件類別保留了、哪個細節是生成器補出的。最後去看同一篇論文的圖 5，觀察擾動訊號後還剩下哪些線索。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12242056/#figure5">通道擾動的生成範例</a></p>
-    <p><a href="/meownote.github.io/papers/#clinical">同主題的論文導讀</a></p>
+
+<h2 id="paper">論文原文</h2>
+<p class="paper-source"><cite><a href="https://medinform.jmir.org/2025/1/e72027">Exploring the potential of electroencephalography signal-based image generation using diffusion models: Integrative framework combining mixed methods and multimodal analysis</a></cite></p>
+<h2 id="related">相關論文解說</h2>
+<p><a href="/meownote.github.io/papers/#clinical">同主題的論文解說</a></p>
     </div>
     <footer class="post-footer">
       <nav class="post-nav" aria-label="相鄰文章">
@@ -292,7 +307,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#four-rows"><span class="nav-number">1.</span> <span class="nav-text">同一個刺激，四排圖各有用途</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#perturbation"><span class="nav-number">2.</span> <span class="nav-text">動六個通道，再看整組輸出</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#try-it"><span class="nav-number">3.</span> <span class="nav-text">沿同一欄比較四排圖</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#four-rows"><span class="nav-text">同一個刺激，四排圖各有用途</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#perturbation"><span class="nav-text">動六個通道，再看整組輸出</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#try-it"><span class="nav-text">沿同一欄比較四排圖</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">論文原文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">相關論文解說</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

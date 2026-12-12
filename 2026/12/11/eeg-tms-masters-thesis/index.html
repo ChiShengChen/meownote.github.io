@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="這篇碩論從 129 位重度憂鬱症患者的 EEG 出發，比較傳統、量子與深度學習模型，研究兩種經顱磁刺激的療效預測。提出的 ACTSNet 把注意力、時間序列卷積和 prototype 型學習放在一起。">
+  <meta name="description" content="兩位憂鬱症患者接受相似刺激，改善程度可能很不同。這篇碩論想了解，治療前的腦波裡能不能先看出一些差異，而且兩種刺激方式都能測。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="回頭看碩論，從治療前的腦波問療效預測">
+<meta property="og:title" content="治療前的 EEG，能預測經顱磁刺激的療效嗎？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="這篇碩論從 129 位重度憂鬱症患者的 EEG 出發，比較傳統、量子與深度學習模型，研究兩種經顱磁刺激的療效預測。提出的 ACTSNet 把注意力、時間序列卷積和 prototype 型學習放在一起。">
+<meta property="og:description" content="兩位憂鬱症患者接受相似刺激，改善程度可能很不同。這篇碩論想了解，治療前的腦波裡能不能先看出一些差異，而且兩種刺激方式都能測。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -46,7 +47,7 @@
   };
 </script>
 
-  <title>回頭看碩論，從治療前的腦波問療效預測 | 隨藝喵一下</title>
+  <title>治療前的 EEG，能預測經顱磁刺激的療效嗎？ | 隨藝喵一下</title>
 
 
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -183,7 +184,7 @@
       <meta itemprop="name" content="Michael Chen">
     </span>
     <header class="post-header">
-      <h1 class="post-title" itemprop="name headline">回頭看碩論，從治療前的腦波問療效預測</h1>
+      <h1 class="post-title" itemprop="name headline">治療前的 EEG，能預測經顱磁刺激的療效嗎？</h1>
       <div class="post-meta">
         <span class="post-meta-item">
           <span class="post-meta-item-icon"><i class="fa fa-calendar-o" aria-hidden="true"></i></span>
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>這篇碩論從 129 位重度憂鬱症患者的 EEG 出發，比較傳統、量子與深度學習模型，研究兩種經顱磁刺激的療效預測。提出的 ACTSNet 把注意力、時間序列卷積和 prototype 型學習放在一起。</p>
-<p>在碩論所比的深度模型中，ACTSNet 對兩種刺激形式有較好的表現。把這段當成研究起點時，我最想看的是過擬合怎麼控制、測試樣本和訓練樣本怎麼分，再往後對照期刊論文的跨資料集驗證。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>兩位憂鬱症患者接受相似刺激，改善程度可能很不同。這篇碩論想了解，治療前的腦波裡能不能先看出一些差異，而且兩種刺激方式都能測。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>論文使用 129 位患者的 EEG，研究 rTMS 與 iTBS 療效分類。比較傳統、量子機器學習和深度模型。提出的 ACTSNet 把額前 EEG 做時間卷積和注意力，再用各類的代表性向量（prototype）做分類。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>碩論表 4.3 在門診資料的驗證結果中，ACTSNet 的 rTMS 與 iTBS 準確率是 83.5% 與 93.6%，TapNet 為 76.3% 與 68.4%。同表也記錄了 ACTSNet 較短的訓練時間。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>原型分類把問題變成這段腦波的表徵比較靠近哪類典型樣本。表 4.3 是門診資料上的驗證分數，下一個問題是把模型放到來自另一批患者的資料時，這種距離關係是否依舊。後續期刊文解說了跨資料集比較。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://chishengchen.github.io/Thesis_library2.pdf">基於注意力機制之時間序列原型卷積神經網路與傳統及量子機器學習模型應用於重度憂鬱症腦波之經顱磁刺激抗憂鬱療效預測與分析</a></cite> · <a href="https://hdl.handle.net/11296/58m9z5">臺灣博碩士論文知識加值系統</a><br>CS Chen · 國立臺灣大學碩士論文</p>
@@ -264,7 +274,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

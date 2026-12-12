@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="Five table columns and five tokens in a sentence can call for different architectures. This study compares fully connected and residual variational circuits with hybrid and fully quantum Transformers.">
+  <meta name="description" content="How much does attention help when tabular features go into a quantum circuit? This study compares simple fully connected circuits through fully quantum Transformers while counting parameters as well as scoring predictions.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Is attention worth its extra parameters on tabular VQC tasks?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="Five table columns and five tokens in a sentence can call for different architectures. This study compares fully connected and residual variational circuits with hybrid and fully quantum Transformers.">
+<meta property="og:description" content="How much does attention help when tabular features go into a quantum circuit? This study compares simple fully connected circuits through fully quantum Transformers while counting parameters as well as scoring predictions.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>Five table columns and five tokens in a sentence can call for different architectures. This study compares fully connected and residual variational circuits with hybrid and fully quantum Transformers.</p>
-<p>The paper reports that fully connected VQCs reached about 90–96% of the attention-based circuits’ R² with 40–50% fewer parameters. I’d plot performance against parameter count, then check it against matched MLPs and the noise experiment to see what the extra complexity bought.</p>
+<h2 id="research-question">The research question</h2>
+<p>How much does attention help when tabular features go into a quantum circuit? This study compares simple fully connected circuits through fully quantum Transformers while counting parameters as well as scoring predictions.</p>
+
+<h2 id="method">How the study works</h2>
+<p>Across five classification and regression benchmarks, the team compares fully connected, residual, hybrid Transformer, and fully quantum Transformer circuits. Some fully connected layouts already mix features across blocks. That gives the study a way to ask how much explicit attention adds.</p>
+
+<h2 id="results">What the study found</h2>
+<p>The fully connected circuits retain about 90–96% of attention-based R² with 40–50% fewer parameters. On Boston Housing, three seeds give mean R² of 0.829 versus 0.753 for an equal-capacity MLP. LayerNorm also helps classification in the fully quantum Transformer.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>The value of attention depends on how much feature mixing the simpler circuit already does. That makes its connectivity an important part of the baseline. The study measures an accuracy–parameter trade-off on five tabular benchmarks. Runtime is a separate comparison.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2604.23931">Do Quantum Transformers Help? A Systematic VQC Architecture Comparison on Tabular Benchmarks</a></cite><br>CS Chen, EJ Kuo · arXiv preprint</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

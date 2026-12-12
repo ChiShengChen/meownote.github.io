@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="這篇用 YOLOv8 從影片抓兩位舞者的關節位置，組成肢段向量，用長度正規化之後逐格比較。最後把各個肢段的同步分數加權，得到能回看哪些動作一起完成的分數。">
+  <meta name="description" content="看兩組雙人舞，評審可能覺得其中一組更整齊，但不容易說差在第幾秒、哪個肢段。這篇把「一起動」拆成逐格可以檢查的方向相似度。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="雙人舞跳得很同步，鏡頭怎麼算出來？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/ballroom-synchrony/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="這篇用 YOLOv8 從影片抓兩位舞者的關節位置，組成肢段向量，用長度正規化之後逐格比較。最後把各個肢段的同步分數加權，得到能回看哪些動作一起完成的分數。">
+<meta property="og:description" content="看兩組雙人舞，評審可能覺得其中一組更整齊，但不容易說差在第幾秒、哪個肢段。這篇把「一起動」拆成逐格可以檢查的方向相似度。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -145,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -197,9 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>這篇用 YOLOv8 從影片抓兩位舞者的關節位置，組成肢段向量，用長度正規化之後逐格比較。最後把各個肢段的同步分數加權，得到能回看哪些動作一起完成的分數。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>看兩組雙人舞，評審可能覺得其中一組更整齊，但不容易說差在第幾秒、哪個肢段。這篇把「一起動」拆成逐格可以檢查的方向相似度。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>從雙人舞影片用 YOLOv8 取兩位舞者的關節座標。把關節連成肢段向量，長度正規化後比較方向，再將多個肢段的分數加權。這讓分數可以回到影片裡的片段。</p>
 <figure id="method-flow" class="paper-flow"><ol><li>雙人舞影片</li><li>YOLOv8 關節位置</li><li>正規化肢段向量</li><li>逐格比較並加權</li></ol><figcaption>先把影像轉成兩位舞者的肢段向量，再比較各個肢段的同步程度。</figcaption></figure>
-<p>和三位評審的排序相比，電腦和人選出同一組第一名，第二、第三名則排得不一樣。我會回頭看分歧大的片段。同步指標可以指出某些差異，評審同時還會看很多同步以外的表演面向。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>與三位評審的排名比較，系統和評審選出同一組第一名，第二與第三名的順序則不同。這份預印本的比較顯示動作同步分數與人工整體評價有重疊，也有分歧。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>正規化後，一長一短的手臂只要方向相近，就可以拿來比姿態。要解釋和評審的差異，可以回看片段，判斷機器看到的肢段同步，和人看重的整體表現各在哪裡出現。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.2139/ssrn.5603878">AI-Based Performance Evaluation in Synchronized Ballroom Dance via Custom Vector Similarity and YOLOv8 Pose Estimation</a></cite><br>HW Hu, CM Huang, HJ Chiang, LJ Chen, CS Chen, PY Lin, KB Cheng · SSRN 預印本</p>
@@ -265,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

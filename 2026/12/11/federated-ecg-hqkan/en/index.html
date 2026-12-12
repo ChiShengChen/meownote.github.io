@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="With federated learning, each client keeps its raw ECG and sends model updates. This study compares a quantum-inspired HQKAN with an MLP under FedAvg, with differing arrhythmia distributions across clients.">
+  <meta name="description" content="ECG collections from different hospitals or devices can have different proportions of arrhythmia types. This study asks whether a smaller classifier can keep up on accuracy and reduce communication while raw ECG stays with its original source.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What does a smaller model save in federated ECG learning?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="With federated learning, each client keeps its raw ECG and sends model updates. This study compares a quantum-inspired HQKAN with an MLP under FedAvg, with differing arrhythmia distributions across clients.">
+<meta property="og:description" content="ECG collections from different hospitals or devices can have different proportions of arrhythmia types. This study asks whether a smaller classifier can keep up on accuracy and reduce communication while raw ECG stays with its original source.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>With federated learning, each client keeps its raw ECG and sends model updates. This study compares a quantum-inspired HQKAN with an MLP under FedAvg, with differing arrhythmia distributions across clients.</p>
-<p>On MIT-BIH, HQKAN used 37.35% fewer trainable parameters and cut reported communication cost by 24.89%. I’d read those numbers alongside minority-class metrics and ask separately what privacy guarantees apply to the updates being shared.</p>
+<h2 id="research-question">The research question</h2>
+<p>ECG collections from different hospitals or devices can have different proportions of arrhythmia types. This study asks whether a smaller classifier can keep up on accuracy and reduce communication while raw ECG stays with its original source.</p>
+
+<h2 id="method">How the study works</h2>
+<p>A quantum-inspired Kolmogorov–Arnold network and an MLP run under the same FedAvg protocol. Clients train on their local samples and exchange model updates. The team tests five classes on MIT-BIH and three on INCART under multiple client configurations.</p>
+
+<h2 id="results">What the study found</h2>
+<p>HQKAN improves most aggregate and minority-class metrics. On MIT-BIH, it uses 37.35% fewer trainable parameters and 24.89% less communication. The reductions on INCART are 44.81% and 36.41%.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>Parameter savings and actual communication savings are different things to measure. This federated setup keeps the raw ECG at its source and shares updates. The measured benefits concern classification and communication efficiency.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite><br>CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan · arXiv preprint</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

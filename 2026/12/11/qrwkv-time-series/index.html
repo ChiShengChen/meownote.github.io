@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="RWKV 的時間混合和通道混合處理不同的資訊。QuantumRWKV 保留時間混合，只把通道混合的部分前饋模組換成變分電路，讓經典與混合版本在十個合成任務上對比。">
+  <meta name="description" content="看到一條平滑正弦波、混沌序列和突然換段的訊號，都叫做預測下一點，難點卻不一樣。這篇把它們分開，問量子 channel mixing 在哪種波形比較有用。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="在 RWKV 裡只換通道混合，哪些序列變得好預測？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="RWKV 的時間混合和通道混合處理不同的資訊。QuantumRWKV 保留時間混合，只把通道混合的部分前饋模組換成變分電路，讓經典與混合版本在十個合成任務上對比。">
+<meta property="og:description" content="看到一條平滑正弦波、混沌序列和突然換段的訊號，都叫做預測下一點，難點卻不一樣。這篇把它們分開，問量子 channel mixing 在哪種波形比較有用。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>RWKV 的時間混合和通道混合處理不同的資訊。QuantumRWKV 保留時間混合，只把通道混合的部分前饋模組換成變分電路，讓經典與混合版本在十個合成任務上對比。</p>
-<p>混合模型在十題裡贏了六題，包含混沌 logistic 和幾種振盪訊號。遇到分段切換或其他週期型態，經典版有時更好。我會把任務一題一題拆開看，因為平均勝場會把模型究竟怕哪種訊號藏起來。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>看到一條平滑正弦波、混沌序列和突然換段的訊號，都叫做預測下一點，難點卻不一樣。這篇把它們分開，問量子 channel mixing 在哪種波形比較有用。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究保留 RWKV 的 time mixing，在部分前饋通道混合換上可微的變分量子電路。用十種人工序列與原版做對照，包括 ARMA、混沌 logistic map、週期波與狀態切換。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>混合版本在十種裡贏六種，包括混沌 logistic、正弦、三角波與 ARMA。突然換段、方波和季節趨勢等任務上，原版分數較好。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>人工資料的好處是知道各條序列有哪些結構。六勝四負提醒我們回去看信號是連續、突然跳變，還是有噪聲，再分析通道混合改動幫的是哪種預測。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2505.13524">Quantum-enhanced channel mixing in RWKV models for time series forecasting</a></cite><br>CS Chen, EJ Kuo · arXiv 預印本</p>
@@ -264,7 +274,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

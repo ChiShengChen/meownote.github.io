@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="fast-weight programmer 會一路更新一塊暫存權重。用一個 scalar gate，所有座標都用同一個保留比例。這篇的 complementary matrix gate 給每個座標各自的比例，舊記憶和新提議的權重互補。">
+  <meta name="description" content="序列模型每步都要決定記住多少舊資訊。用同一個閘門控制整張記憶矩陣時，快變的特徵和慢變的特徵得共用一個遺忘速度。這篇把控制細到每個元素。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="序列模型裡，每一格記憶都該用同一個速度忘記嗎？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/matrix-gated-qkan-memory/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="fast-weight programmer 會一路更新一塊暫存權重。用一個 scalar gate，所有座標都用同一個保留比例。這篇的 complementary matrix gate 給每個座標各自的比例，舊記憶和新提議的權重互補。">
+<meta property="og:description" content="序列模型每步都要決定記住多少舊資訊。用同一個閘門控制整張記憶矩陣時，快變的特徵和慢變的特徵得共用一個遺忘速度。這篇把控制細到每個元素。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>fast-weight programmer 會一路更新一塊暫存權重。用一個 scalar gate，所有座標都用同一個保留比例。這篇的 complementary matrix gate 給每個座標各自的比例，舊記憶和新提議的權重互補。</p>
-<p>這樣仍能保留有界的更新和 affine prefix scan。研究在 Jaynes–Cummings 與 transmon-resonator 模擬上直接預測多步，報告這個改動比 scalar gate 降低誤差。我讀到這裡會追問，效益是在哪些快權重架構和預測跨度出現的。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>序列模型每步都要決定記住多少舊資訊。用同一個閘門控制整張記憶矩陣時，快變的特徵和慢變的特徵得共用一個遺忘速度。這篇把控制細到每個元素。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>CMG 由低秩模組產生一張介於零和一之間的閘門矩陣。每個元素把閘門當成舊狀態的權重，把一減閘門當成新提案的權重。加權仍是有界的，也保留可用平行前綴掃描計算的結構。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>研究比較四種調制方法、四種 fast-weight 架構與五個序列長度。CMG 在使用 QKAN 快速模組的架構上改善最穩定。模擬 Jaynes–Cummings 和 transmon–resonator 動態時，4、8、16 步的 MSE 約在 0.001 或以下，比純量閘門至少低 91.2%。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>把空間分到每個元素後，一些權重可以保留久一點，另一些就能追上新輸入。這組多步實驗的重要之處，是改善在預測目標往後移時還留得住。比較對象是同一族架構裡的純量閘門。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2607.27945">Complementary Matrix-Gated QKAN Fast-Weight Programmers for Quantum Dynamics Forecasting</a></cite><br>KC Peng, SYC Chen, JC Jiang, CY Liu, EJ Kuo, YY Wang, TC Huang, P Tiwari, CS Chen, CH Lin, YC Hsu, TY Li, S Al-Kuwari, S See, KC Chen, NY Chen, HS Goan · arXiv 預印本</p>
@@ -264,7 +274,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="When a traffic forecast follows the peaks, I want to know whether it picked up the daily rhythm or a few local turns. FreqLens learns frequency bases from the data and then attributes the forecast to those frequencies.">
+  <meta name="description" content="A traffic model predicts another jam tomorrow morning. Is it using a daily commuting cycle or a half-day pattern with two peaks? FreqLens tries to answer that at the level of frequencies.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Which cycles drive a traffic forecast?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/freqlens-forecasting/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="When a traffic forecast follows the peaks, I want to know whether it picked up the daily rhythm or a few local turns. FreqLens learns frequency bases from the data and then attributes the forecast to those frequencies.">
+<meta property="og:description" content="A traffic model predicts another jam tomorrow morning. Is it using a daily commuting cycle or a half-day pattern with two peaks? FreqLens tries to answer that at the level of frequencies.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -84,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -196,8 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>When a traffic forecast follows the peaks, I want to know whether it picked up the daily rhythm or a few local turns. FreqLens learns frequency bases from the data and then attributes the forecast to those frequencies.</p>
-<p>All five Traffic runs found near-daily and half-daily cycles, averaging 24.6 and 11.8 hours. The attribution has a formal connection to Shapley values. I’d use that to understand what the model used, then ask a separate question about what created the cycles in the data.</p>
+<h2 id="research-question">The research question</h2>
+<p>A traffic model predicts another jam tomorrow morning. Is it using a daily commuting cycle or a half-day pattern with two peaks? FreqLens tries to answer that at the level of frequencies.</p>
+
+<h2 id="method">How the study works</h2>
+<p>The model learns its frequency parameters and uses diversity regularization to keep components from clustering at the same frequency. Once it has learned the periods, Shapley-equivalent attribution measures each frequency’s contribution to a specific forecast. The frequency and its contribution are two separate outputs.</p>
+<figure id="method-flow" class="paper-flow"><ol><li>Recent observations</li><li>Frequencies learned from data</li><li>Time series forecast</li><li>Attribution by frequency</li></ol><figcaption>Frequency discovery finds candidate periods, and attribution measures each period’s role in a specific forecast.</figcaption></figure>
+
+<h2 id="results">What the study found</h2>
+<p>All five traffic runs found components close to one day and half a day: 24.6 ± 0.1 hours and 11.8 ± 0.1 hours. On Weather, the model found cycles around ten times longer than its input window.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>The model can learn a frequency across training cases even if one input window is shorter than a full week. Attribution asks how much a particular forecast used that component. That separates the existence of a cycle in the data from reliance on it in a prediction.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2602.08768">FreqLens: Interpretable Frequency Attribution for Time Series Forecasting</a></cite><br>CS Chen, X Zhang, EJ Kuo, GY Chen, Q Xie, F Zhang · arXiv preprint (under review)</p>
@@ -263,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

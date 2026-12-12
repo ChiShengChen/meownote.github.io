@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="如果已經知道每類 EEG 在頻譜上大致長什麼樣子，生成器可以先從那個分布起跑。CQFM 用同一個 306 參數電路接收時間和類別，把條件先驗搬向目標分布。">
+  <meta name="description" content="標註到的 EEG 太少時，生成模型可以補樣本。但如果手上已經有各類的頻譜分布，還有必要讓生成器每次從純雜訊開始嗎？">
 <meta property="og:type" content="article">
 <meta property="og:title" content="替腦波造訓練資料，從類別先驗出發有多重要？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="如果已經知道每類 EEG 在頻譜上大致長什麼樣子，生成器可以先從那個分布起跑。CQFM 用同一個 306 參數電路接收時間和類別，把條件先驗搬向目標分布。">
+<meta property="og:description" content="標註到的 EEG 太少時，生成模型可以補樣本。但如果手上已經有各類的頻譜分布，還有必要讓生成器每次從純雜訊開始嗎？">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -84,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -144,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>如果已經知道每類 EEG 在頻譜上大致長什麼樣子，生成器可以先從那個分布起跑。CQFM 用同一個 306 參數電路接收時間和類別，把條件先驗搬向目標分布。</p>
-<p>在 IV-2a，有資訊的先驗相較 QuDDPM 多了約 5.1 個準確率點；在那個設定下，單用類別 Gaussian 也追得上。換成從其他受試者移來的先驗，傳輸模型才拉開差距，TSTR 增加 7.2 點。我會把先驗品質和傳輸的貢獻拆開計。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>標註到的 EEG 太少時，生成模型可以補樣本。但如果手上已經有各類的頻譜分布，還有必要讓生成器每次從純雜訊開始嗎？</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>CQFM 用一個 306 參數電路，給它流動時間和類別，從類別先驗出發，把樣本逐步推向目標分布。使用非負頻譜表徵，讓生成器讀出時不必做量子態斷層重建。研究再用合成資料訓練分類器、拿真實資料測試。</p>
+<figure id="method-flow" class="paper-flow"><ol><li>依類別抽樣的頻譜先驗</li><li>由類別和流動時間控制的電路</li><li>合成 EEG 表徵</li><li>用真實 EEG 評估分類</li></ol><figcaption>以合成資料訓練分類器，再看真實資料的分類是否改善。</figcaption></figure>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>在 BCI IV-2a，從類別先驗出發比從雜訊開始的 QuDDPM 高 5.1 個準確率百分點，但簡單的類別高斯先驗也能追上 CQFM。當先驗改從其他受試者轉移時，加上流動模型可拿回 7.2 個百分點，9 位受試者都有改善。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>同一個生成器的貢獻會隨先驗品質改變。現成先驗已經貼近資料時，直接取樣就能拿到大部分好處。跨人先驗有偏差時，學習怎麼把分布推回來才顯出用途。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2609.14019">Conditional Quantum Flow Matching for Data-Scarce Physiological Signal Augmentation</a></cite><br>CS Chen, SYC Chen · arXiv 預印本</p>
@@ -263,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

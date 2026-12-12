@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="The paper casts AMM rebalancing as a binary detection problem and feeds recent market data to a hybrid QASA attention module. The experiment uses a year of daily BTC/USDC observations with a chronological train, validation, and test split.">
+  <meta name="description" content="An automated market maker’s rebalancing decision can be framed as a binary prediction: does today show a signal to adjust? The paper compares models for predicting that label from daily data.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Turning AMM rebalancing into a yes-or-no detection task">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="The paper casts AMM rebalancing as a binary detection problem and feeds recent market data to a hybrid QASA attention module. The experiment uses a year of daily BTC/USDC observations with a chronological train, validation, and test split.">
+<meta property="og:description" content="An automated market maker’s rebalancing decision can be framed as a binary prediction: does today show a signal to adjust? The paper compares models for predicting that label from daily data.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>The paper casts AMM rebalancing as a binary detection problem and feeds recent market data to a hybrid QASA attention module. The experiment uses a year of daily BTC/USDC observations with a chronological train, validation, and test split.</p>
-<p>QASA-Sequence reports 13.99% return and 1.76 Sharpe in that comparison. That result belongs to one trading pair and one split. I’d read it with drawdown, turnover, and costs in view, and reserve another market period to see how the behavior travels.</p>
+<h2 id="research-question">The research question</h2>
+<p>An automated market maker’s rebalancing decision can be framed as a binary prediction: does today show a signal to adjust? The paper compares models for predicting that label from daily data.</p>
+
+<h2 id="method">How the study works</h2>
+<p>It uses BTCUSDC daily data from January 2024 to January 2025 and splits chronologically 70/15/15. This QASA variant uses circuits to produce query, key, and value features, then applies standard softmax attention. The backtest includes classical, hybrid, and pure quantum models.</p>
+
+<h2 id="results">What the study found</h2>
+<p>QASA-Sequence returns 13.99% with a Sharpe ratio of 1.76 in the paper’s single-model comparison. Average returns are 11.2% for hybrid models, 9.8% for classical ones, and 4.4% for pure quantum ones. Maximum drawdown describes the largest peak-to-trough decline.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>The target is a signal, and the backtest scores what happens when an allocation rule uses that signal. Return, Sharpe, and drawdown make the outcomes comparable within this particular market period.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/ICASSP55912.2026.11460972">Quantum Adaptive Self-Attention for Financial Rebalancing: An Empirical Study on Automated Market Makers in Decentralized Finance</a></cite> · <a href="https://arxiv.org/abs/2509.16955">arXiv preprint</a><br>CS Chen, AHW Tsai · 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)</p>
@@ -265,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="這篇研究把檢驗、生命徵象、病況推理分給不同 agent，再交給後段整合與驗證。聽到分工做得更細，我也會想看看它讓哪一項評估進步了。">
+  <meta name="description" content="把加護病房的檢驗、生命徵象和臨床背景交給不同 AI 助手，最後再合併，它會比一個助手自己做得好嗎？這篇用同一批病歷來比兩種設計。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="多幾個臨床 AI agent，預測和透明度會一起變好嗎？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="這篇研究把檢驗、生命徵象、病況推理分給不同 agent，再交給後段整合與驗證。聽到分工做得更細，我也會想看看它讓哪一項評估進步了。">
+<meta property="og:description" content="把加護病房的檢驗、生命徵象和臨床背景交給不同 AI 助手，最後再合併，它會比一個助手自己做得好嗎？這篇用同一批病歷來比兩種設計。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -84,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -144,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>這篇研究把檢驗、生命徵象、病況推理分給不同 agent，再交給後段整合與驗證。聽到分工做得更細，我也會想看看它讓哪一項評估進步了。</p>
-<p>eICU 實驗中，多 agent 的死亡預測 accuracy 是 59%，單 agent 是 56%，住院天數誤差也較低。透明度指標卻是單 agent 略高。這讓我會把預測好不好和人能不能順著解釋查到依據分開測。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>把加護病房的檢驗、生命徵象和臨床背景交給不同 AI 助手，最後再合併，它會比一個助手自己做得好嗎？這篇用同一批病歷來比兩種設計。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>多代理版本先讓各代理讀各自的 eICU 資料，再透過共享記憶交給整合、預測、透明度和驗證代理。對照是一個代理處理任務。實驗分開看死亡預測、住院天數的誤差和透明度。</p>
+<figure id="method-flow" class="paper-flow"><ol><li>檢驗、生命徵象與臨床背景</li><li>各自分析的代理</li><li>共享記憶與整合</li><li>預測、透明度、驗證</li></ol><figcaption>多代理實驗的資料流。單代理負責相同任務作為比較。</figcaption></figure>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>多代理的死亡預測準確率是 59%，單代理為 56%。住院天數的平均誤差由 5.82 天降到 4.37 天。透明度分數則是單代理 86.21、多代理 85.5。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>分工讓不同資料能各自整理，合併後也多了一層需要追查的資訊傳遞。實驗中住院天數估計有改善，透明度分數沒有跟著提高。兩個數字各回答一個問題。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/CIBCB66090.2025.11177136">Enhancing Clinical Decision-Making: Integrating Multi-Agent Systems with Ethical AI Governance</a></cite> · <a href="https://arxiv.org/abs/2504.03699">arXiv 預印本</a><br>YJ Chen, A Albarqawi, CS Chen · 2025 IEEE Conference on Computational Intelligence in Bioinformatics and Computational Biology (CIBCB)</p>
@@ -263,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

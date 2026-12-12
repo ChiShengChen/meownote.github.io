@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="想比較真的量子硬體和經典方法，最起碼要讓兩邊看到同一組特徵。這篇從代謝體量測選出四個特徵，用量子 kernel SVM 在 IBM Quantum 硬體上做自閉症類別辨識，並用同一組特徵建立經典 SVM 對照。">
+  <meta name="description" content="量子電腦能不能拿來算生物資料分類的相似度？這篇挑一個小規模、可以真的上機的問題，看看量子核 SVM 和相同輸入的經典 SVM 差多少。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="生醫分類真的上量子硬體跑，和經典 SVM 差多少？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="想比較真的量子硬體和經典方法，最起碼要讓兩邊看到同一組特徵。這篇從代謝體量測選出四個特徵，用量子 kernel SVM 在 IBM Quantum 硬體上做自閉症類別辨識，並用同一組特徵建立經典 SVM 對照。">
+<meta property="og:description" content="量子電腦能不能拿來算生物資料分類的相似度？這篇挑一個小規模、可以真的上機的問題，看看量子核 SVM 和相同輸入的經典 SVM 差多少。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>想比較真的量子硬體和經典方法，最起碼要讓兩邊看到同一組特徵。這篇從代謝體量測選出四個特徵，用量子 kernel SVM 在 IBM Quantum 硬體上做自閉症類別辨識，並用同一組特徵建立經典 SVM 對照。</p>
-<p>研究報告的平均準確率是 0.9434 和 0.9371。我會把這個差距和硬體雜訊、特徵選取、計算成本一起看。這組結果回答的是硬體上的可行性，延伸到臨床篩檢還要全新的外部驗證。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>量子電腦能不能拿來算生物資料分類的相似度？這篇挑一個小規模、可以真的上機的問題，看看量子核 SVM 和相同輸入的經典 SVM 差多少。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>先在模擬中搜尋四個代謝體特徵，並比較特徵送進量子電路的角度編碼。量子裝置算出的核把樣本相似度交給 SVM，經典版本拿同樣四個特徵做對照。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>IBM 真實量子硬體上的最佳量子核 SVM 平均準確率為 0.9434，經典 SVM 為 0.9371。這個資料集上的數字很接近，論文也記錄噪聲與硬體通訊的負擔。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>這裡跨過的是「能上機完成比較」的門檻。把特徵固定住才有辦法比較核函數。要把兩個接近的分數推成更普遍的結論，還需要看重複試驗的不確定性和新資料。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1007/s10439-026-04204-8">Quantum Machine Learning for Biomedical Classification Problems: A Feasibility Study on Real Quantum Hardware</a></cite><br>H Liu, Z Zhang, K Zheng, Z Liang, CS Chen, C Carothers, J Hahn · Annals of Biomedical Engineering</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

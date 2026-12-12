@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="在聯邦設定裡，ECG 原始資料留在各端，訓練時要傳模型更新。這篇用 FedAvg，比的是量子啟發的 HQKAN 和 MLP，還要面對各客戶端的心律類別分布不同。">
+  <meta name="description" content="使用不同醫院或裝置的心電圖時，各地病例比例不見得一樣。HQKAN 這篇問的是，在原始 ECG 留在各端的前提下，較小的分類模型能不能兼顧辨識和傳輸成本。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ECG 做聯邦學習，模型小一點能省下什麼？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="在聯邦設定裡，ECG 原始資料留在各端，訓練時要傳模型更新。這篇用 FedAvg，比的是量子啟發的 HQKAN 和 MLP，還要面對各客戶端的心律類別分布不同。">
+<meta property="og:description" content="使用不同醫院或裝置的心電圖時，各地病例比例不見得一樣。HQKAN 這篇問的是，在原始 ECG 留在各端的前提下，較小的分類模型能不能兼顧辨識和傳輸成本。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>在聯邦設定裡，ECG 原始資料留在各端，訓練時要傳模型更新。這篇用 FedAvg，比的是量子啟發的 HQKAN 和 MLP，還要面對各客戶端的心律類別分布不同。</p>
-<p>在 MIT-BIH，HQKAN 比 MLP 少 37.35% 可訓練參數，研究報告的通訊成本也少 24.89%。我會拿這些數字和少數類別表現一起看，再另外問更新本身有哪些隱私保障。資料不集中只是設計的一部分。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>使用不同醫院或裝置的心電圖時，各地病例比例不見得一樣。HQKAN 這篇問的是，在原始 ECG 留在各端的前提下，較小的分類模型能不能兼顧辨識和傳輸成本。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究把量子啟發的 Kolmogorov–Arnold 網路與 MLP 放在相同的 FedAvg 流程。各端先據自身樣本訓練，再交換模型更新。MIT-BIH 分五類心律，INCART 分三類，並比較不同用戶端配置。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>HQKAN 在多數整體及少數類別指標上有改善。MIT-BIH 減少 37.35% 可訓練參數和 24.89% 通訊成本，INCART 分別減少 44.81% 和 36.41%。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>參數少和網路上實際少傳多少，是兩個要分開算的數字。聯邦訓練這裡的設計重點是原始 ECG 留在來源處，傳的是模型更新。上面量到的好處是分類和通訊效率。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite><br>CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan · arXiv 預印本</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

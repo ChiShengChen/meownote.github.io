@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="The initial QEEGNet question was whether quantum layers could be integrated into EEGNet. This journal extension broadens the test to cognitive and motor datasets and examines generalization and robustness.">
+  <meta name="description" content="After QEEGNet was tested on motor imagery, the next question was whether the same gains would show up for other EEG tasks. The journal version widens the evaluation across datasets.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Does QEEGNet’s advantage travel across EEG tasks?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="The initial QEEGNet question was whether quantum layers could be integrated into EEGNet. This journal extension broadens the test to cognitive and motor datasets and examines generalization and robustness.">
+<meta property="og:description" content="After QEEGNet was tested on motor imagery, the next question was whether the same gains would show up for other EEG tasks. The journal version widens the evaluation across datasets.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>The initial QEEGNet question was whether quantum layers could be integrated into EEGNet. This journal extension broadens the test to cognitive and motor datasets and examines generalization and robustness.</p>
-<p>The hybrid is competitive on some datasets, and improvements vary across settings. That per-dataset spread is what makes the follow-up interesting. It gives us concrete places to ask whether the task, subject split, or signal processing changes the result.</p>
+<h2 id="research-question">The research question</h2>
+<p>After QEEGNet was tested on motor imagery, the next question was whether the same gains would show up for other EEG tasks. The journal version widens the evaluation across datasets.</p>
+
+<h2 id="method">How the study works</h2>
+<p>The hybrid keeps its EEGNet base and quantum layers. The study compares it with conventional deep learning models on motor and cognitive tasks across datasets and learning settings, examining performance and noise robustness.</p>
+
+<h2 id="results">What the study found</h2>
+<p>QEEGNet remains competitive and robust in some settings. Improvements over standard methods vary by dataset. That gives the positive outcome on the earlier benchmark a more specific scope.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>New datasets can change participants, signal properties, tasks, and preprocessing together. The dataset-level comparison tells us which settings are worth investigating one factor at a time. That is what the journal extension adds to the original conference study.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1007/s11265-025-01979-2">Exploring the potential of QEEGNet for cross-task and cross-dataset electroencephalography encoding with quantum machine learning</a></cite><br>CS Chen, SYC Chen, HH Tseng · Journal of Signal Processing Systems</p>
@@ -264,7 +274,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

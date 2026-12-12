@@ -20,15 +20,16 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="Compare NECOMIMI&#x27;s generation paths and channel perturbations to see what the images and FID can tell you.">
+  <meta name="description" content="When an EEG-generated picture looks right, what part did it get right? NECOMIMI separates two questions: whether an EEG representation matches the image and whether a generated image preserves the object or scene concept the participant saw.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What did an EEG-to-image model actually pick up?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-to-image-evaluation/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="Compare NECOMIMI&#x27;s generation paths and channel perturbations to see what the images and FID can tell you.">
+<meta property="og:description" content="When an EEG-generated picture looks right, what part did it get right? NECOMIMI separates two questions: whether an EEG representation matches the image and whether a generated image preserves the object or scene concept the participant saw.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-to-image-evaluation/necomimi-figure-3.jpg">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -197,9 +198,13 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>When somebody shows me an EEG-generated image, I’m tempted to pick the best-looking one too. Then I want to go back to what the participant actually saw and ask what happens if we disrupt a few channels in that same recording. Those are two of the comparisons we set up in NECOMIMI.</p>
+<h2 id="research-question">The research question</h2>
+<p>When an EEG-generated picture looks right, what part did it get right? NECOMIMI separates two questions: whether an EEG representation matches the image and whether a generated image preserves the object or scene concept the participant saw.</p>
 
-<h2 id="four-rows">Four rows for the same visual stimulus</h2>
+<h2 id="method">How the study works</h2>
+<p>NERV encodes EEG into a vector aligned with image representations. The study first does matching on unseen categories, then uses the vector to condition a diffusion generator. Its CAT score adds a category-level semantic check for the outputs.</p>
+
+<h3 id="four-rows">Four rows for the same visual stimulus</h3>
 <p>The top row shows the images presented during EEG recording. The second conditions the generator on a CLIP embedding of the original image, which provides a reference for what the generator can do with a rich visual prompt. The third passes an EEG embedding directly to the generator. The fourth first maps the EEG embedding into a CLIP-like representation with a diffusion prior.</p>
 <figure id="architecture" aria-describedby="architecture-caption">
   <img src="necomimi-architecture.png" width="960" height="804" loading="lazy" alt="NERV encodes multichannel EEG. The one-stage pipeline passes the embedding directly to IP-Adapter. The two-stage pipeline first produces a CLIP-like embedding with a diffusion prior. Both condition SDXL Turbo.">
@@ -213,7 +218,10 @@
 
 <p>There’s a score in the paper I’d show you next. CAT checks the generated image against tags for the paired stimulus, including object category, background, and attributes. NERV averaged 439.7 out of 1,000. Imagine the stimulus was a plane on a deck and the generated image kept the plane but lost the deck and sea. That’s the kind of detail I want to see alongside FID’s comparison of the two image distributions. <cite><a href="https://medinform.jmir.org/2025/1/e72027">NECOMIMI, Table 3 and the CAT score</a></cite></p>
 
-<h2 id="perturbation">Perturb six channels and compare the full set</h2>
+<h2 id="results">What the study found</h2>
+<p>In the journal paper, the two-stage EEG generator averages FID 183.8 over ten participants. Replacing six posterior channels with noise raises it to 240.6. Lower FID means a closer match to the reference distribution. The preprint also notes the model’s tendency to generate broad concepts such as landscapes in place of specific objects.</p>
+
+<h3 id="perturbation">Perturb six channels and compare the full set</h3>
 <p>We replaced signals from O1, O2, Oz, PO3, PO4, and POz with Gaussian noise and kept the other channels intact. These electrodes sit on the posterior scalp. Perturbing those inputs tests the model's sensitivity to that set of channels. <a href="https://medinform.jmir.org/2025/1/e72027">Perturbation experiment and Table 5</a></p>
 <table>
   <caption>Average FID across 10 participants (standard deviation in parentheses, lower is better)</caption>
@@ -225,9 +233,16 @@
 </table>
 <p>The two-stage mean FID rose from 183.8 to 240.6 after perturbation, indicating sensitivity to the six posterior channels. FID compares feature distributions across image sets. Whether a given image matches its paired stimulus category takes a separate evaluation. Replacing channels with noise also changes the input distribution. To test the importance of location more closely, I would perturb six channels in a different region using the same method and show the FID change for each participant.</p>
 
-<h2 id="try-it">Read across four rows in one column</h2>
+<h2 id="meaning">What the results mean</h2>
+<p>Matching provides candidate images, while generation has to fill in the details. A model can match well and still miss the object subtype, shape, or count when it draws. Putting category scores beside examples tells you how much information the EEG conditioning actually carried.</p>
+
+<h3 id="try-it">Read across four rows in one column</h3>
 <p>Pick a column in Figure 3 at random. Describe the stimulus object and background in a sentence, then record which categories survive in the third and fourth rows and which details appear only in the generated image. Look at Figure 5 to see which cues survive the perturbation. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12242056/#figure5">Generation examples under perturbation</a></p>
-    <p><a href="/meownote.github.io/papers/en/#clinical">Paper notes on this topic</a></p>
+
+<h2 id="paper">Original paper</h2>
+<p class="paper-source"><cite><a href="https://medinform.jmir.org/2025/1/e72027">Exploring the potential of electroencephalography signal-based image generation using diffusion models: Integrative framework combining mixed methods and multimodal analysis</a></cite></p>
+<h2 id="related">Related paper explainers</h2>
+<p><a href="/meownote.github.io/papers/en/#clinical">Paper explainers on this topic</a></p>
     </div>
     <footer class="post-footer">
       <nav class="post-nav" aria-label="Adjacent articles">
@@ -291,7 +306,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#four-rows"><span class="nav-number">1.</span> <span class="nav-text">Four rows for the same visual stimulus</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#perturbation"><span class="nav-number">2.</span> <span class="nav-text">Perturb six channels and compare the full set</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#try-it"><span class="nav-number">3.</span> <span class="nav-text">Read across four rows in one column</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#four-rows"><span class="nav-text">Four rows for the same visual stimulus</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#perturbation"><span class="nav-text">Perturb six channels and compare the full set</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#try-it"><span class="nav-text">Read across four rows in one column</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Original paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related paper explainers</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

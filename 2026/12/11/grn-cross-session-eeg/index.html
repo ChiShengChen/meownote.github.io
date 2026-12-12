@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="GRN 可以按每個 trial 調整特徵增益。我原本會想，運動想像 EEG 換一次錄製時條件會變，這種調整或許很有用。實驗於是加了同樣多 32 個參數的 affine 對照，配對五個種子做跨 session 評估。">
+  <meta name="description" content="同一人今天做運動想像和下次回來做，腦波振幅可能不同。GRN 讓模型按每個試次的特徵強度調整增益，研究想知道這個機制能不能改善跨次量測分類。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="換天測腦波，GRN 的幫助有多大？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="GRN 可以按每個 trial 調整特徵增益。我原本會想，運動想像 EEG 換一次錄製時條件會變，這種調整或許很有用。實驗於是加了同樣多 32 個參數的 affine 對照，配對五個種子做跨 session 評估。">
+<meta property="og:description" content="同一人今天做運動想像和下次回來做，腦波振幅可能不同。GRN 讓模型按每個試次的特徵強度調整增益，研究想知道這個機制能不能改善跨次量測分類。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>GRN 可以按每個 trial 調整特徵增益。我原本會想，運動想像 EEG 換一次錄製時條件會變，這種調整或許很有用。實驗於是加了同樣多 32 個參數的 affine 對照，配對五個種子做跨 session 評估。</p>
-<p>兩個資料集的準確率變化是 +0.25 和 −0.02 個百分點，信賴區間都涵蓋零。換訓練與驗證協定時，基線分數反倒移動得比較多。我會先把切分和評估寫清楚，再決定一個小模組值不值得留。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>同一人今天做運動想像和下次回來做，腦波振幅可能不同。GRN 讓模型按每個試次的特徵強度調整增益，研究想知道這個機制能不能改善跨次量測分類。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究把 GRN 加進 CTNet，用五組配對種子跑 IV-2a 和 IV-2b。另設同樣多 32 個參數的仿射對照，並用訓練集的平均反應取代逐試次調整，看預測實際有多少變動。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>IV-2a 準確率改變 +0.25 個百分點，95% 區間為 −0.06 到 +0.56。IV-2b 改變 −0.02 個百分點，區間也涵蓋零。換成平均反應後，兩組資料分別只有 28/12,960 和 13/14,200 次判斷改變。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>實驗給了一個很直接的檢查：固定機制裡真正會隨試次變動的部分，再看看分類決策變了多少。這裡改變的判斷很少，訓練與驗證流程造成的分數變動也大於 GRN 的估計效果。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2611.39636">Global Response Normalization in a Convolutional Transformer Network for Cross-Session Motor Imagery EEG</a></cite><br>CS Chen, YW Chen · arXiv 預印本</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

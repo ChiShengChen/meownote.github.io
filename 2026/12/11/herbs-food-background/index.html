@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="有的配料藏在畫面角落，背景的桌面顏色卻可能搶走注意力。HERBS 試著讓視覺模型同時保留多尺度的辨識線索，降低不相關的背景特徵。這篇拿 CNFOOD-241 來檢查這種作法。">
+  <meta name="description" content="拍菜時桌面常比食物佔更多畫面，卻不一定能告訴我們這是哪道菜。HERBS 想讓分類器保留食物的多尺度線索，把不相關的背景壓下去。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="分辨很像的菜時，模型應該多看一些，還是少看背景？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="有的配料藏在畫面角落，背景的桌面顏色卻可能搶走注意力。HERBS 試著讓視覺模型同時保留多尺度的辨識線索，降低不相關的背景特徵。這篇拿 CNFOOD-241 來檢查這種作法。">
+<meta property="og:description" content="拍菜時桌面常比食物佔更多畫面，卻不一定能告訴我們這是哪道菜。HERBS 想讓分類器保留食物的多尺度線索，把不相關的背景壓下去。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>有的配料藏在畫面角落，背景的桌面顏色卻可能搶走注意力。HERBS 試著讓視覺模型同時保留多尺度的辨識線索，降低不相關的背景特徵。這篇拿 CNFOOD-241 來檢查這種作法。</p>
-<p>預印本報告 top-1 是 82.72%、top-5 是 97.19%，還用特徵圖和 VGG16、RepViT 比較模型看的位置。如果拿這些分數做飲食紀錄，我會把菜名辨識和份量、實際食材的估計分成不同的測試。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>拍菜時桌面常比食物佔更多畫面，卻不一定能告訴我們這是哪道菜。HERBS 想讓分類器保留食物的多尺度線索，把不相關的背景壓下去。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究在 CNFOOD-241 用兼顧辨識細節與背景抑制的網路做細類分類，並用 Grad-CAM 與特徵圖對照 VGG16 和 RepViT。分數看分類是否成功，視覺化則檢查模型主要在哪些位置取資訊。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>預印本在表 2 報告測試 top-1 82.72%、top-5 97.19%。例圖中，HERBS 的關注範圍可覆蓋較多食物區域。top-5 較高表示答案常已進入候選，最可能的一類有時仍會猜錯。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>這個模型能幫飲食紀錄提出菜名候選。碗裡實際放了多少、有哪些看不見的食材，仍是不同的預測目標。把任務拆開，才能知道菜名高分會幫到哪一段。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://www.preprints.org/manuscript/202410.2080/v1">Food classification for dietary support using fine-grained visual recognition with the HERBS Network</a></cite><br>CS Chen, YH Yang, GY Chen, SH Chang · Preprints 預印本</p>
@@ -264,7 +274,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

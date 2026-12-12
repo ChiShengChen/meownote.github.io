@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="把短句、故事、俳句和諺語交給同一批模型，可以看見不同類型的文字各在考什麼。這篇把 perplexity、BLEU、詞彙多樣性和重複率分開記，對照 Transformer 和數種量子啟發架構。">
+  <meta name="description" content="語言模型可以少重複、用詞多樣，寫出的句子卻離目標很遠。這篇拿幾種量子與經典文字生成模型比較，想看每個分數究竟反映哪個表現。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="比較量子文字生成時，一個 BLEU 夠用嗎？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="把短句、故事、俳句和諺語交給同一批模型，可以看見不同類型的文字各在考什麼。這篇把 perplexity、BLEU、詞彙多樣性和重複率分開記，對照 Transformer 和數種量子啟發架構。">
+<meta property="og:description" content="語言模型可以少重複、用詞多樣，寫出的句子卻離目標很遠。這篇拿幾種量子與經典文字生成模型比較，想看每個分數究竟反映哪個表現。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>把短句、故事、俳句和諺語交給同一批模型，可以看見不同類型的文字各在考什麼。這篇把 perplexity、BLEU、詞彙多樣性和重複率分開記，對照 Transformer 和數種量子啟發架構。</p>
-<p>經典 Transformer 的整體平均 perplexity 和 BLEU-1 領先。QKSAN 的 BLEU-1 接近，在研究報告的設定裡還有低重複的特性。我會接著翻實際生成句子，確認多樣性是內容多了，還是只換了些表面詞彙。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>語言模型可以少重複、用詞多樣，寫出的句子卻離目標很遠。這篇拿幾種量子與經典文字生成模型比較，想看每個分數究竟反映哪個表現。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究用簡單句、短篇故事、量子片語、俳句和諺語來評估 Transformer、QKSAN、QRWKV 和 QASA 等模型。用困惑度、BLEU、詞彙多樣性和重複率，分別追蹤對語料的預測、與參考文字的重疊和輸出用字。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>經典 Transformer 的平均困惑度最低（1.21）、BLEU-1 最高（0.2895）。QKSAN 的 BLEU-1 為 0.2800，且報告的重複率為零。QRWKV 在部分任務的 Distinct-1 達 1.000。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>Distinct-1 達 1.000 代表這個輸出裡的單詞都不重複。它也可能發生在短句或詞序不通的句子。把同一批生成例子和幾個分數一起看，才好判斷模型改善的是詞彙覆蓋還是整體句子。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2508.21332">Quantum-enhanced natural language generation: A multi-model framework with hybrid quantum-classical architectures</a></cite><br>CS Chen, EJ Kuo · arXiv 預印本</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

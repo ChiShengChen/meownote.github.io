@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="If you already know roughly what each EEG class looks like in frequency space, you can start generation from that prior. CQFM uses one 306-parameter circuit conditioned on time and class to transport a compact prior toward the target distribution.">
+  <meta name="description" content="Labeled EEG can be scarce, so a generator can supply extra examples. But if we already know something about the spectrum of each class, why make the generator start from pure noise?">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How much does the starting prior matter for synthetic EEG?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="If you already know roughly what each EEG class looks like in frequency space, you can start generation from that prior. CQFM uses one 306-parameter circuit conditioned on time and class to transport a compact prior toward the target distribution.">
+<meta property="og:description" content="Labeled EEG can be scarce, so a generator can supply extra examples. But if we already know something about the spectrum of each class, why make the generator start from pure noise?">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -84,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -196,8 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>If you already know roughly what each EEG class looks like in frequency space, you can start generation from that prior. CQFM uses one 306-parameter circuit conditioned on time and class to transport a compact prior toward the target distribution.</p>
-<p>On IV-2a, starting with an informative prior was worth about 5.1 accuracy points over QuDDPM, and a class-conditional Gaussian matched CQFM in that setting. With a prior transferred from other subjects, the transport recovered 7.2 points when training on synthetic and testing on real data. I’d score the prior and the transport separately.</p>
+<h2 id="research-question">The research question</h2>
+<p>Labeled EEG can be scarce, so a generator can supply extra examples. But if we already know something about the spectrum of each class, why make the generator start from pure noise?</p>
+
+<h2 id="method">How the study works</h2>
+<p>CQFM uses a 306-parameter circuit conditioned on flow time and class. It starts with samples from a class prior and moves them toward the target distribution. A nonnegative spectral representation avoids state tomography at readout. The study trains a classifier on synthetic samples and tests on real data.</p>
+<figure id="method-flow" class="paper-flow"><ol><li>Class-conditional spectral prior</li><li>Circuit conditioned on time and class</li><li>Synthetic EEG representations</li><li>Classification on real EEG</li></ol><figcaption>Train a classifier on synthetic data and check whether it improves on real signals.</figcaption></figure>
+
+<h2 id="results">What the study found</h2>
+<p>On BCI IV-2a, starting from a class prior beat noise-starting QuDDPM by 5.1 accuracy points. A simple class Gaussian matched CQFM in that setting. When the prior came from other subjects, the learned flow regained 7.2 points and helped all nine subjects.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>The value of the generator depends on the quality of the prior. If the prior is already close, direct sampling supplies much of the benefit. When the prior shifts across people, learning how to move the distribution makes a measurable difference.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2609.14019">Conditional Quantum Flow Matching for Data-Scarce Physiological Signal Augmentation</a></cite><br>CS Chen, SYC Chen · arXiv preprint</p>
@@ -263,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

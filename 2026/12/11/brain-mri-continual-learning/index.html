@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="想像你剛教一個模型在 3D MRI 上圈出腫瘤，下一批資料只標了腦齡。你手上沒有前一批影像，還得保留原來的分割功能。這篇研究把共享的預訓練骨幹凍結，腫瘤分割和腦齡估計各自訓練一個 LoRA adapter 與輸出頭。">
+  <meta name="description" content="先教模型圈出腫瘤，再給它一批只有腦齡標籤的 MRI。如果舊影像已經不能拿來重播，下一次更新還能把原本的分割功能留下來嗎？">
 <meta property="og:type" content="article">
 <meta property="og:title" content="同一個 MRI 模型，學了腦齡還記得怎麼找腫瘤嗎？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="想像你剛教一個模型在 3D MRI 上圈出腫瘤，下一批資料只標了腦齡。你手上沒有前一批影像，還得保留原來的分割功能。這篇研究把共享的預訓練骨幹凍結，腫瘤分割和腦齡估計各自訓練一個 LoRA adapter 與輸出頭。">
+<meta property="og:description" content="先教模型圈出腫瘤，再給它一批只有腦齡標籤的 MRI。如果舊影像已經不能拿來重播，下一次更新還能把原本的分割功能留下來嗎？">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -145,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -197,9 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>想像你剛教一個模型在 3D MRI 上圈出腫瘤，下一批資料只標了腦齡。你手上沒有前一批影像，還得保留原來的分割功能。這篇研究把共享的預訓練骨幹凍結，腫瘤分割和腦齡估計各自訓練一個 LoRA adapter 與輸出頭。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>先教模型圈出腫瘤，再給它一批只有腦齡標籤的 MRI。如果舊影像已經不能拿來重播，下一次更新還能把原本的分割功能留下來嗎？</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究讓 BraTS 腫瘤分割和 IXI 腦齡估計依序到來。預訓練的 3D MRI 骨幹保持固定，每個任務只訓練自己的 LoRA 低秩調整和輸出頭，每個任務的可訓練參數不到 0.1%。分割看 Dice 重疊分數，腦齡看平均絕對誤差（MAE）。</p>
 <figure id="method-flow" class="paper-flow"><ol><li>3D 腦部 MRI</li><li>凍結的共用骨幹</li><li>各任務的 LoRA 與輸出頭</li><li>腫瘤分割或腦齡估計</li></ol><figcaption>共用的骨幹保持固定，各任務透過自己的 LoRA 與輸出頭產生預測。</figcaption></figure>
-<p>教完第二個任務後，依序全量微調的分割 Dice 從 0.80 掉到 0.16。LoRA 的分割 Dice 是 0.62，比全量微調原先的最高點低，它的好處是原本的 adapter 保持固定。讀這張表時，我會連模型怎麼選 adapter、腦齡估計出現的系統性低估一起看。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>全量微調的分割 Dice 在學第二個任務後從 0.80 掉到 0.16。只訓練線性輸出頭能維持 0.79 的 Dice，腦齡 MAE 卻是 1.45。LoRA 有 0.62 ± 0.07 的 Dice、0.16 ± 0.05 的腦齡 MAE，前一個任務的表現也維持不變。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>舊任務不退步，是因為它的骨幹、調整模組和輸出頭都沒被改到。這換來較有保障的任務保留，分割的最高分仍然是只學第一個任務時的全量微調。論文也發現 LoRA 會系統性低估腦齡，所以平均誤差之外還要看偏差方向。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2602.23533">Few-Shot Continual Learning for 3D Brain MRI with Frozen Foundation Models</a></cite><br>CS Chen, X Zhang, GY Chen, Q Xie, F Zhang, EJ Kuo · arXiv 預印本</p>
@@ -265,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

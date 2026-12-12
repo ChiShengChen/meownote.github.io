@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="Fine-grained food photos can look almost alike. The useful clues may be cuts, toppings, or texture. Res-VMamba combines a visual selective state-space backbone with a deep residual path for local and global features.">
+  <meta name="description" content="Similar-looking dishes may differ in the cut, garnish, or texture. ResVMamba asks how one model can keep track of an entire plate while retaining cues from small ingredients.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How does Res-VMamba tell similar dishes apart?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="Fine-grained food photos can look almost alike. The useful clues may be cuts, toppings, or texture. Res-VMamba combines a visual selective state-space backbone with a deep residual path for local and global features.">
+<meta property="og:description" content="Similar-looking dishes may differ in the cut, garnish, or texture. ResVMamba asks how one model can keep track of an entire plate while retaining cues from small ingredients.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>Fine-grained food photos can look almost alike. The useful clues may be cuts, toppings, or texture. Res-VMamba combines a visual selective state-space backbone with a deep residual path for local and global features.</p>
-<p>The study benchmarks on CNFOOD-241. The public preprint reports 79.54% accuracy for Res-VMamba without pretrained weights. I’d follow that with the confusion cases and changes in viewpoint to see what the headline number says about the hardest plates.</p>
+<h2 id="research-question">The research question</h2>
+<p>Similar-looking dishes may differ in the cut, garnish, or texture. ResVMamba asks how one model can keep track of an entire plate while retaining cues from small ingredients.</p>
+
+<h2 id="method">How the study works</h2>
+<p>The visual backbone uses a selective state-space scan to move information across locations. Deep residual connections preserve discriminative local information. The study compares VMamba and other models on the 241 fine-grained categories in CNFOOD-241.</p>
+
+<h2 id="results">What the study found</h2>
+<p>The PLOS ONE version reports 81.70% top-1 and 96.83% top-5, with top-1 improving by 1.12 percentage points over VMamba-S in the same table. The earlier preprint reports 79.54% for a setup without pretrained weights.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>The paired comparison in one table is where you can estimate what the residual component added. Across versions, pretraining and split choices matter as well. It is also worth testing which categories get confused in a new setting, such as takeout photos.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1371/journal.pone.0322695">Improving fine-grained food classification using deep residual learning and selective state space models</a></cite> · <a href="https://arxiv.org/abs/2402.15761">Res-VMamba preprint</a><br>CS Chen, GY Chen, D Zhou, D Jiang, D Chen, SH Chang · PLoS ONE</p>
@@ -264,7 +274,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

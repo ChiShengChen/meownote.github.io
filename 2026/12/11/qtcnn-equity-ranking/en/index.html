@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="This QTCNN takes a classical temporal encoder that extracts technical-indicator patterns at several scales, then adds quantum convolution. The Tokyo-market benchmark turns cross-sectional scores into a long-short portfolio and evaluates out-of-sample Sharpe.">
+  <meta name="description" content="When you rank many stocks on the same day, the job is to decide which belong closer to the top. This study puts a quantum temporal convolutional network (QTCNN) into a Tokyo Stock Exchange benchmark to see how well it ranks out of sample.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="QTCNN posted a higher Sharpe. What would you compare next?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="This QTCNN takes a classical temporal encoder that extracts technical-indicator patterns at several scales, then adds quantum convolution. The Tokyo-market benchmark turns cross-sectional scores into a long-short portfolio and evaluates out-of-sample Sharpe.">
+<meta property="og:description" content="When you rank many stocks on the same day, the job is to decide which belong closer to the top. This study puts a quantum temporal convolutional network (QTCNN) into a Tokyo Stock Exchange benchmark to see how well it ranks out of sample.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>This QTCNN takes a classical temporal encoder that extracts technical-indicator patterns at several scales, then adds quantum convolution. The Tokyo-market benchmark turns cross-sectional scores into a long-short portfolio and evaluates out-of-sample Sharpe.</p>
-<p>The benchmark reports a Sharpe of 0.538 for QTCNN. That belongs to the whole pipeline under this dataset and backtest. To find the contribution of the circuit, I’d hold the encoder fixed and swap in a parameter-matched classical alternative with the same dates and costs.</p>
+<h2 id="research-question">The research question</h2>
+<p>When you rank many stocks on the same day, the job is to decide which belong closer to the top. This study puts a quantum temporal convolutional network (QTCNN) into a Tokyo Stock Exchange benchmark to see how well it ranks out of sample.</p>
+
+<h2 id="method">How the study works</h2>
+<p>A classical temporal encoder extracts features at several scales from technical-indicator sequences. A quantum convolution circuit processes the features. The study builds a long–short portfolio from the ranking and uses out-of-sample Sharpe to score returns relative to their variability.</p>
+
+<h2 id="results">What the study found</h2>
+<p>QTCNN reached a Sharpe of 0.538, about 72% above the strongest classical baseline in that backtest. The comparison scores the entire model and portfolio procedure, including both the classical encoder and the quantum circuit.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>To learn which layer contributed, a follow-up would keep the data, encoder, and backtest fixed and change whether the circuit is trained, frozen, or removed. This paper establishes the whole-model benchmark. The companion article explains that later ablation.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2512.06630">Quantum Temporal Convolutional Neural Networks for Cross-Sectional Equity Return Prediction: A Comparative Benchmark Study</a></cite><br>CS Chen, X Zhang, R Fu, Q Xie, F Zhang · arXiv preprint</p>
@@ -264,7 +274,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

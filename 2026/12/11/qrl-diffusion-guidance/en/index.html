@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="Early and late denoising steps face different conditions. This work treats classifier-free guidance as a control signal and uses a hybrid quantum-classical actor-critic to adjust it at each step.">
+  <meta name="description" content="Does a diffusion model need the same strength of prompt guidance early and late in denoising? This study has a controller adjust classifier-free guidance (CFG) at each step, turning the schedule into a sequence of learned decisions.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Should a diffusion model use the same guidance at every step?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrl-diffusion-guidance/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="Early and late denoising steps face different conditions. This work treats classifier-free guidance as a control signal and uses a hybrid quantum-classical actor-critic to adjust it at each step.">
+<meta property="og:description" content="Does a diffusion model need the same strength of prompt guidance early and late in denoising? This study has a controller adjust classifier-free guidance (CFG) at each step, turning the schedule into a sequence of learned decisions.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -197,9 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>Early and late denoising steps face different conditions. This work treats classifier-free guidance as a control signal and uses a hybrid quantum-classical actor-critic to adjust it at each step.</p>
+<h2 id="research-question">The research question</h2>
+<p>Does a diffusion model need the same strength of prompt guidance early and late in denoising? This study has a controller adjust classifier-free guidance (CFG) at each step, turning the schedule into a sequence of learned decisions.</p>
+
+<h2 id="method">How the study works</h2>
+<p>A shallow quantum circuit produces policy features, a small MLP chooses an adjustment to guidance, and a classical critic estimates value. PPO optimizes a reward that balances classification confidence, perceptual improvement, and regularization of the actions.</p>
 <figure id="method-flow" class="paper-flow"><ol><li>Current denoising state</li><li>Hybrid quantum–classical policy</li><li>Adjust CFG scale</li><li>Advance one denoising step</li></ol><figcaption>The policy adjusts CFG from the current denoising state and makes another decision at the next step.</figcaption></figure>
-<p>On CIFAR-10, the controller improved reported image metrics such as LPIPS relative to fixed schedules and used fewer parameters than the tested classical RL actors. I’d keep fixed guidance, adaptive guidance, and a matched adaptive controller on the same comparison sheet to separate the effects.</p>
+
+<h2 id="results">What the study found</h2>
+<p>On CIFAR-10, the paper reports better LPIPS, PSNR, and SSIM and fewer controller parameters than its fixed-schedule and classical comparisons. Ablations vary qubit count and circuit depth to explore the quality–efficiency trade-off.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>A fixed schedule knows the step number. A controller can also respond to the state of the image at that step. The headline numbers describe the full feedback design and circuit. Comparing with classical feedback under the same objective helps separate their roles.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/ICASSP55912.2026.11461991">Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures</a></cite> · <a href="https://arxiv.org/abs/2509.14163">arXiv preprint</a><br>CS Chen, EJ Kuo · 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)</p>
@@ -265,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

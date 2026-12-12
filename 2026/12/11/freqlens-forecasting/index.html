@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="你看到一條預測曲線跟上交通尖峰，會想知道它靠的是一天的節律，還是剛好抓到幾個局部轉折。FreqLens 讓頻率基底從資料學出來，再把預測拆成各個頻率的歸因。">
+  <meta name="description" content="交通模型說明天早上又會塞車。它靠的是一天一次的上班週期，還是一天兩次的尖峰？FreqLens 想把預測拆到頻率這一層。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="預測交通流量時，模型到底看中了哪個週期？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/freqlens-forecasting/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="你看到一條預測曲線跟上交通尖峰，會想知道它靠的是一天的節律，還是剛好抓到幾個局部轉折。FreqLens 讓頻率基底從資料學出來，再把預測拆成各個頻率的歸因。">
+<meta property="og:description" content="交通模型說明天早上又會塞車。它靠的是一天一次的上班週期，還是一天兩次的尖峰？FreqLens 想把預測拆到頻率這一層。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -84,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -144,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>你看到一條預測曲線跟上交通尖峰，會想知道它靠的是一天的節律，還是剛好抓到幾個局部轉折。FreqLens 讓頻率基底從資料學出來，再把預測拆成各個頻率的歸因。</p>
-<p>交通資料的五次獨立訓練都找到接近一天和半天的週期，平均是 24.6 與 11.8 小時。歸因有對應 Shapley value 的形式保證。我會把這個保證用來理解模型用了什麼，再拿資料和現場因素追問週期的來源。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>交通模型說明天早上又會塞車。它靠的是一天一次的上班週期，還是一天兩次的尖峰？FreqLens 想把預測拆到頻率這一層。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>模型把頻率當成可訓練參數，並用多樣性正則化避免大家擠在同一個頻率。學出週期之後，再用符合 Shapley 值的歸因衡量各頻率對當次預測的貢獻。頻率的位置和它的貢獻是兩個輸出。</p>
+<figure id="method-flow" class="paper-flow"><ol><li>一段歷史訊號</li><li>從資料學到的頻率</li><li>時間序列預測</li><li>各頻率的貢獻</li></ol><figcaption>頻率發現找出模型可用的週期，歸因再衡量每個週期對這次預測的作用。</figcaption></figure>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>交通資料的五次獨立實驗都找到接近一天和半天的成分，平均週期分別是 24.6 ± 0.1 小時與 11.8 ± 0.1 小時。天氣資料還發現週期比輸入窗長約十倍的成分。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>學到的頻率來自訓練資料，單次輸入不用完整跨過一週才有機會用到週期線索。Shapley 歸因則說明模型這次怎麼用它。這兩層資訊讓「資料裡有週期」和「預測有靠這個週期」可以分開檢驗。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2602.08768">FreqLens: Interpretable Frequency Attribution for Time Series Forecasting</a></cite><br>CS Chen, X Zhang, EJ Kuo, GY Chen, Q Xie, F Zhang · arXiv 預印本（投稿審查中）</p>
@@ -263,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="DP-SGD 會裁剪每筆資料的梯度，再加 Gaussian 雜訊。這篇想知道，在同樣的隱私預算下，混合 VQC 的 Q-DPTS 能不能把這種訓練帶來的預測誤差降一點。">
+  <meta name="description" content="訓練時加上差分隱私，梯度就會變得更吵。Q-DPTS 問的是，在相同隱私預算之下，時間序列的預測誤差還能降多少。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="預測模型加了隱私雜訊，還能把誤差壓住嗎？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="DP-SGD 會裁剪每筆資料的梯度，再加 Gaussian 雜訊。這篇想知道，在同樣的隱私預算下，混合 VQC 的 Q-DPTS 能不能把這種訓練帶來的預測誤差降一點。">
+<meta property="og:description" content="訓練時加上差分隱私，梯度就會變得更吵。Q-DPTS 問的是，在相同隱私預算之下，時間序列的預測誤差還能降多少。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -84,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -144,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>DP-SGD 會裁剪每筆資料的梯度，再加 Gaussian 雜訊。這篇想知道，在同樣的隱私預算下，混合 VQC 的 Q-DPTS 能不能把這種訓練帶來的預測誤差降一點。</p>
-<p>電力變壓器溫度資料（ETT）的實驗中，Q-DPTS 在相同預算下報告較低的誤差。我會把隱私保證歸到裁剪、加噪和預算會計這一側，再用預測結果衡量模型在同一個限制下做得如何。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>訓練時加上差分隱私，梯度就會變得更吵。Q-DPTS 問的是，在相同隱私預算之下，時間序列的預測誤差還能降多少。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究把變分量子電路接入預測模型。每個訓練樣本的梯度先做裁剪，聚合時加高斯雜訊，再記錄 ε 與 δ。用電力變壓器溫度資料（ETT）比較 LSTM、QASA、QRWKV 與 QLSTM 等基準。</p>
+<figure id="method-flow" class="paper-flow"><ol><li>訓練視窗</li><li>計算各樣本梯度</li><li>裁剪、聚合並加噪</li><li>更新模型並計算隱私預算</li></ol><figcaption>隱私機制作用在訓練更新。經典和混合模型要在相同預算下比較誤差。</figcaption></figure>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>論文報告在相同的隱私預算下，Q-DPTS 的預測誤差較小。隱私限制固定後，才能把這個結果讀成效用上的改善。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>電路提供的是模型架構，隱私來自裁剪、雜訊和預算計算。時間序列常有重疊的視窗，部署前還要確定隱私分析保護的單位是視窗、紀錄還是整個使用者。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/GCWkshps68340.2025.11591110">Q-DPTS: Quantum Differentially Private Time Series Forecasting via Variational Quantum Circuits</a></cite> · <a href="https://arxiv.org/abs/2508.05036">arXiv 預印本</a><br>CS Chen, SYC Chen · IEEE Global Communications Conference Workshop (GLOBECOM Workshop) 2025</p>
@@ -263,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

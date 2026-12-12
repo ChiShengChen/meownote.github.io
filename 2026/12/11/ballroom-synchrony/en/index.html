@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="The system uses YOLOv8 to locate joints for both dancers, builds limb vectors, normalizes them for length, and compares the pairs frame by frame. It then weights the segment scores to summarize synchronization.">
+  <meta name="description" content="Judges might agree one pair of dancers moved more in sync without saying which second or body segment made the difference. The paper breaks synchrony down into frame-level similarities in direction.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="How can a camera measure whether ballroom dancers move together?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/ballroom-synchrony/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="The system uses YOLOv8 to locate joints for both dancers, builds limb vectors, normalizes them for length, and compares the pairs frame by frame. It then weights the segment scores to summarize synchronization.">
+<meta property="og:description" content="Judges might agree one pair of dancers moved more in sync without saying which second or body segment made the difference. The paper breaks synchrony down into frame-level similarities in direction.">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -197,9 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>The system uses YOLOv8 to locate joints for both dancers, builds limb vectors, normalizes them for length, and compares the pairs frame by frame. It then weights the segment scores to summarize synchronization.</p>
+<h2 id="research-question">The research question</h2>
+<p>Judges might agree one pair of dancers moved more in sync without saying which second or body segment made the difference. The paper breaks synchrony down into frame-level similarities in direction.</p>
+
+<h2 id="method">How the study works</h2>
+<p>YOLOv8 estimates each dancer’s joint positions. The system turns joints into limb vectors, normalizes the lengths, compares directions, and weights the segment scores. Each score can then be traced to a time in the video.</p>
 <figure id="method-flow" class="paper-flow"><ol><li>Ballroom dance video</li><li>YOLOv8 joint positions</li><li>Normalized limb vectors</li><li>Framewise weighted comparison</li></ol><figcaption>Joint positions are converted into limb vectors before comparing the dancers limb by limb.</figcaption></figure>
-<p>The system agreed with three judges on first place, while the second and third places differed. I’d replay the moments behind the disagreement. A synchrony score can explain some differences, and judges can also value parts of performance outside that score.</p>
+
+<h2 id="results">What the study found</h2>
+<p>Compared with rankings from three judges, the system matches the first-place choice and orders second and third differently. This preprint shows overlap and disagreement between measured synchrony and judging of the performance as a whole.</p>
+
+<h2 id="meaning">What the results mean</h2>
+<p>Length normalization makes it possible to compare direction even when two arms differ in length. To explain a discrepancy with the judges, go back to the clip and see which movements the synchrony metric is picking up.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.2139/ssrn.5603878">AI-Based Performance Evaluation in Synchronized Ballroom Dance via Custom Vector Similarity and YOLOv8 Pose Estimation</a></cite><br>HW Hu, CM Huang, HJ Chiang, LJ Chen, CS Chen, PY Lin, KB Cheng · SSRN preprint</p>
@@ -265,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Read the paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related reading</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

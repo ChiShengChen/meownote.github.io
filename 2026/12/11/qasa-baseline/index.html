@@ -20,15 +20,16 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="從 QASA 的實驗看，並排比較原版、量子層和參數量接近的經典瓶頸，會怎麼改變結果的解讀。">
+  <meta name="description" content="Transformer 加上一層小量子電路後，某些時間序列預測得更準。論文想找到原因，所以把量子電路和同樣窄的經典映射放在一起比。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="加了量子層之後，我為什麼又做了一個 40 參數的經典對照？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-baseline/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="從 QASA 的實驗看，並排比較原版、量子層和參數量接近的經典瓶頸，會怎麼改變結果的解讀。">
+<meta property="og:description" content="Transformer 加上一層小量子電路後，某些時間序列預測得更準。論文想找到原因，所以把量子電路和同樣窄的經典映射放在一起比。">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-baseline/mae.png">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -145,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -197,9 +198,13 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>如果你坐在我旁邊，看到加了量子電路之後預測誤差變小，大概也會問「是量子電路幫了忙，還是你剛好把投影變窄了？」這就是我們後來多做一個經典對照的理由。原版和 QASA 那兩條線裡，這兩件事一起變了。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>Transformer 加上一層小量子電路後，某些時間序列預測得更準。論文想找到原因，所以把量子電路和同樣窄的經典映射放在一起比。</p>
 
-<h2 id="value-projection">最後一層的特徵瓶頸</h2>
+<h2 id="method">研究怎麼做</h2>
+<p>主實驗在最後一個編碼層的 value 路徑加入 36 參數的量子瓶頸，另外做一個同位置、40 參數的經典低秩瓶頸。固定其餘模型與訓練設定，在合成訊號與 ETTh1 上比較兩者和原版 Transformer。</p>
+
+<h3 id="value-projection">最後一層的特徵瓶頸</h3>
 <p>公開的 QASA benchmark 程式先在最後一層執行標準多頭自注意力，接著把每個 token 的向量降維，送入含 36 個可訓練量子參數的電路，再升回原維度並接前饋網路。論文稱比較中的這個模組為 value bottleneck。為了測試較窄的特徵路徑本身有多少影響，實驗再加入同位置的經典對照。</p>
 <p>經典對照用 rank-2 映射加上 <code>tanh</code>，在該模組使用 40 個可訓練參數。經典對照和 QASA 的總參數量分別為 201,409 和 201,405。比較時固定其餘架構、訓練流程和種子。這樣可以在同一位置比較兩種容量接近的特徵瓶頸。<a href="https://arxiv.org/html/2504.05336v4#S4.SS3">論文第 4.3 節</a></p>
 
@@ -208,7 +213,10 @@
   <figcaption id="architecture-caption">最後一層的兩條分支分別代表 QASA 和經典對照兩次實驗。箭頭順序依公開的 benchmark 實作。 <a href="https://github.com/ChiShengChen/QASA/blob/d46d421a7809bc9fb86a4ae7883c3c100b06c070/experiments/run_qasa_benchmark.py#L115">架構來源</a> · <a href="qasa-architecture.png">開啟大圖</a></figcaption>
 </figure>
 
-<h2 id="compare-results">三個模型一起看</h2>
+<h2 id="results">看到了什麼結果</h2>
+<p>混沌 logistic 任務的平均 MAE 從原版的 0.373 降到 QASA 的 0.341，經典瓶頸也達到 0.344。回到震盪規律不同的訊號，表現會換順序。例如乾淨的阻尼振盪任務，原版的 MAE 最低。</p>
+
+<h3 id="compare-results">三個模型一起看</h3>
 <figure>
   <img src="mae.png" width="1200" height="670" alt="混沌 logistic 任務的 MAE 依序為原版 0.373、經典瓶頸 0.344、QASA 0.341。阻尼振盪則依序為 0.038、0.064、0.117。">
   <figcaption>同一實驗協定下的兩個合成任務。數字是 5 個種子的平均 MAE。資料來自論文表 7。</figcaption>
@@ -218,9 +226,16 @@
 
 <p>表 7 有一列我很想拉你一起看，方波。QASA 的 MAE 從原版的 0.869 降到 0.795，MSE 卻從 0.987 升到 1.119。平方誤差會給大偏差更多權重，所以如果你在乎偶爾一次預測偏很遠，我會把兩個分數一起攤開，再畫殘差，看大偏差出現在哪些時刻。方波的跳變點就很值得先翻去看。 <cite><a href="https://arxiv.org/html/2504.05336v4#S4.SS3">Quantum Adaptive Self-Attention for Quantum Transformer Models, Table 7</a></cite></p>
 
-<h2 id="try-it">把對照加進自己的實驗</h2>
+<h2 id="meaning">結果怎麼理解</h2>
+<p>真正有辨識力的對照，是把路徑同樣變窄、換掉實作方式。它讓開頭的分數有了更具體的解釋：低維瓶頸可以解釋這批比較裡觀察到的改善。</p>
+
+<h3 id="try-it">把對照加進自己的實驗</h3>
 <p>下次換掉模型裡某個模組，可以把原版、新模組、同位置且容量接近的簡單替代方案一起跑。固定資料切分、訓練預算和種子，保留每個種子的分數，再挑一個理論上不太需要新模組的任務當對照。如果精簡替代方案也追上新模組，接下來就能研究是哪個架構改動在什麼資料上有效。<a href="https://github.com/ChiShengChen/QASA">QASA 程式碼</a></p>
-    <p><a href="/meownote.github.io/papers/#quantum">同主題的論文導讀</a></p>
+
+<h2 id="paper">論文原文</h2>
+<p class="paper-source"><cite><a href="https://doi.org/10.1088/2058-9565/ae8b21">Quantum Adaptive Self-Attention for Quantum Transformer Models</a></cite></p>
+<h2 id="related">相關論文解說</h2>
+<p><a href="/meownote.github.io/papers/#quantum">同主題的論文解說</a></p>
     </div>
     <footer class="post-footer">
       <nav class="post-nav" aria-label="相鄰文章">
@@ -284,7 +299,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#value-projection"><span class="nav-number">1.</span> <span class="nav-text">最後一層的特徵瓶頸</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#compare-results"><span class="nav-number">2.</span> <span class="nav-text">三個模型一起看</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#try-it"><span class="nav-number">3.</span> <span class="nav-text">把對照加進自己的實驗</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#value-projection"><span class="nav-text">最後一層的特徵瓶頸</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#compare-results"><span class="nav-text">三個模型一起看</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#try-it"><span class="nav-text">把對照加進自己的實驗</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">論文原文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">相關論文解說</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

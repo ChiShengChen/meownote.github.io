@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="生成影像時，去噪早期和後期面對的狀態不一樣。這篇拿 classifier-free guidance（CFG）當可調的控制量，用混合量子與經典 actor-critic 讓它在每一步選一個調整幅度。">
+  <meta name="description" content="擴散模型去噪的早期和後期，需要同樣大的提示引導嗎？這篇讓一個控制器每一步調整 classifier-free guidance（CFG），把調參變成一連串可以學的決策。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="擴散模型每一步，都該用同一個引導強度嗎？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrl-diffusion-guidance/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="生成影像時，去噪早期和後期面對的狀態不一樣。這篇拿 classifier-free guidance（CFG）當可調的控制量，用混合量子與經典 actor-critic 讓它在每一步選一個調整幅度。">
+<meta property="og:description" content="擴散模型去噪的早期和後期，需要同樣大的提示引導嗎？這篇讓一個控制器每一步調整 classifier-free guidance（CFG），把調參變成一連串可以學的決策。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -145,7 +146,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -197,9 +198,18 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>生成影像時，去噪早期和後期面對的狀態不一樣。這篇拿 classifier-free guidance（CFG）當可調的控制量，用混合量子與經典 actor-critic 讓它在每一步選一個調整幅度。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>擴散模型去噪的早期和後期，需要同樣大的提示引導嗎？這篇讓一個控制器每一步調整 classifier-free guidance（CFG），把調參變成一連串可以學的決策。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>控制器由淺層量子電路抽特徵、小型 MLP 決定引導強度的改變量，另有經典 critic 評估狀態。它用 PPO 訓練，獎勵一併考慮分類信心、感知品質的改善和動作正規化。</p>
 <figure id="method-flow" class="paper-flow"><ol><li>目前的去噪狀態</li><li>混合量子與經典策略</li><li>調整 CFG 強度</li><li>生成下一步去噪狀態</li></ol><figcaption>策略在每一步根據目前的去噪狀態調整 CFG，下一步再依新狀態決定。</figcaption></figure>
-<p>在 CIFAR-10 的實驗中，這個控制器在 LPIPS 等指標上比固定排程表現更好，且比研究比較的經典 RL actor 用更少參數。我會把固定 CFG、可調 CFG、同容量的可調控制器都保留，才看得出靈活調度和架構各帶來什麼。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>在 CIFAR-10，論文相對固定排程及經典控制器報告較好的 LPIPS、PSNR 與 SSIM，以及較少的控制器參數。也比較量子位數和深度的不同組合，觀察畫質與效率怎麼變。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>固定排程只知道走到了第幾步。控制器能依目前影像狀態改變下一步的引導。改善的數字描述的是這個動態控制設計加上電路的整體效果，比較有相同回饋的經典控制器才有辦法把兩者分開。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/ICASSP55912.2026.11461991">Quantum Reinforcement Learning-Guided Diffusion Model for Image Synthesis via Hybrid Quantum-Classical Generative Model Architectures</a></cite> · <a href="https://arxiv.org/abs/2509.14163">arXiv 預印本</a><br>CS Chen, EJ Kuo · 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)</p>
@@ -265,7 +275,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

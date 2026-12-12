@@ -20,15 +20,16 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="A capture-clock debugging story with two gaze engines and a TypeScript timing example.">
+  <meta name="description" content="When a browser gaze tracker reports 0 ms, ask where the clock starts. This paper measures the time between capturing a camera frame and producing a gaze coordinate. That interval matters when you line gaze data up with a stimulus on screen.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Why did my webcam gaze tracker report 0 ms?">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/webcam-gaze-latency/en/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="A capture-clock debugging story with two gaze engines and a TypeScript timing example.">
+<meta property="og:description" content="When a browser gaze tracker reports 0 ms, ask where the clock starts. This paper measures the time between capturing a camera frame and producing a gaze coordinate. That interval matters when you line gaze data up with a stimulus on screen.">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/webcam-gaze-latency/en/timeline.png">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary_large_image">
 
@@ -197,9 +198,13 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>If I told you that our webcam gaze tracker took 0.00 ms, you’d probably ask where I started the clock. Good question. In our first FaceMesh benchmark, the callback filled in both capture time and result time with <code>performance.now()</code>. Subtracting those values measured little more than two clock reads.</p>
+<h2 id="research-question">The research question</h2>
+<p>When a browser gaze tracker reports 0 ms, ask where the clock starts. This paper measures the time between capturing a camera frame and producing a gaze coordinate. That interval matters when you line gaze data up with a stimulus on screen.</p>
 
-<h2 id="three-times">Timestamp the three events</h2>
+<h2 id="method">How the study works</h2>
+<p>The method keeps a timestamp for each frame. It uses captureTime when available and presentationTime when the browser can report only when it submitted the frame for presentation. A queue pairs coordinates with the exact source frame in the instrumented FaceMesh plus KRR pipeline. For WebGazer, where the pairing is hidden, the method yields a verifiable lower bound.</p>
+
+<h3 id="three-times">Timestamp the three events</h3>
 <p>The first event is the capture of the source frame, <var>t</var><sub>c</sub>. The second is the gaze engine emitting its coordinates, <var>t</var><sub>e</sub>. Their difference measures frame-to-result latency. We also record <var>t</var><sub>r</sub>, the <code>requestAnimationFrame</code> callback following the cursor update, to estimate latency up to the rendering pass. Measuring when the display actually emits light takes a separate measurement.</p>
 <figure>
   <img src="timeline.png" width="1200" height="440" alt="A frame is captured and then presented. The gaze callback emits a result before the rAF callback. Timing from presentation gives a shorter interval than timing from capture.">
@@ -221,7 +226,7 @@ async function measureFrame&lt;T&gt;(
   }
 }</code></pre>
 
-<h2 id="pair-the-frame">Pair each result with its source frame</h2>
+<h3 id="pair-the-frame">Pair each result with its source frame</h3>
 <p>FaceMesh+KRR processes frames in order and produces one result for each submitted frame. We enqueue the timestamp when submitting the frame and dequeue it when the result arrives. A pipeline that drops frames or returns results out of order needs a frame ID attached to each result.</p>
 <p>WebGazer does not expose that pairing through its API. We use the most recent frame timestamp observed when its callback fires. The most recent frame may be newer than the frame used for inference, so the measured interval is a lower bound.</p>
 <figure id="architecture" aria-describedby="architecture-caption">
@@ -229,14 +234,24 @@ async function measureFrame&lt;T&gt;(
   <figcaption id="architecture-caption">Both engines feed a shared benchmark that records timestamps, cursor updates, and the selected clock. <a href="https://arxiv.org/html/2608.11566">Reference architecture</a> · <a href="webcam-architecture.png">Full-size diagram</a></figcaption>
 </figure>
 
-<h2 id="measurements">Measure again on the same laptop</h2>
+<h2 id="results">What the study found</h2>
+<p>Stamping a frame at gaze-output time makes the difference approach zero. With source-frame timing on one laptop, median lower bounds were 22.0–22.8 ms for FaceMesh plus KRR and 32.8–34.0 ms for WebGazer. All four runs used presentationTime.</p>
+
+<h3 id="measurements">Measure again on the same laptop</h3>
 <p>The paper reports four runs from one participant on one laptop, all using <code>presentationTime</code>. FaceMesh+KRR recorded medians of 22.0–22.8 ms and p95 values of 26.8–27.0 ms across the two tasks. The corresponding WebGazer lower bounds were 32.8–34.0 ms at the median and 50.6–52.0 ms at p95. WebGazer's p95 lower bound already exceeds a 50 ms budget in these runs. The numbers illustrate the effect of the measurement method. Comparisons across devices or participants would require repeat runs. <a href="https://arxiv.org/html/2608.11566#S4.SS2">Paper results and Table 1</a></p>
 
 <p>The part of the paper I like discussing is the 50 ms line. Say all you have is a lower bound. At 52 ms you already know the budget has been exceeded. At 48 ms I’d trace the result back to its actual source frame before calling it a pass. That’s why we write the clock source into the CSV. When you put two latency numbers side by side, check where each clock starts. <cite><a href="https://arxiv.org/abs/2608.11566">Measuring Browser Webcam Gaze Honestly</a></cite></p>
 
-<h2 id="try-it">Try adding a known delay</h2>
+<h2 id="meaning">What the results mean</h2>
+<p>Moving the start of the clock earlier exposes time spent in capture, queuing, and inference. A later presentation timestamp leaves some of that interval out. A reported lower bound still tells you how long the engine took at a minimum.</p>
+
+<h3 id="try-it">Try adding a known delay</h3>
 <p>In a test environment, add a fixed wait after a frame enters inference and log both timestamps. If adding a 40 ms wait leaves the result close to zero, follow the timestamp through the pipeline and check which frame it belongs to.</p>
-    <p><a href="/meownote.github.io/papers/en/#clinical">Paper notes on this topic</a></p>
+
+<h2 id="paper">Original paper</h2>
+<p class="paper-source"><cite><a href="https://arxiv.org/abs/2608.11566">Measuring Browser Webcam Gaze Honestly: A Capture-Clock Methodology and Open Reference Implementation</a></cite></p>
+<h2 id="related">Related paper explainers</h2>
+<p><a href="/meownote.github.io/papers/en/#clinical">Paper explainers on this topic</a></p>
     </div>
     <footer class="post-footer">
       <nav class="post-nav" aria-label="Adjacent articles">
@@ -300,7 +315,7 @@ async function measureFrame&lt;T&gt;(
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#three-times"><span class="nav-number">1.</span> <span class="nav-text">Timestamp the three events</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#pair-the-frame"><span class="nav-number">2.</span> <span class="nav-text">Pair each result with its source frame</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#measurements"><span class="nav-number">3.</span> <span class="nav-text">Measure again on the same laptop</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#try-it"><span class="nav-number">4.</span> <span class="nav-text">Try adding a known delay</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">The research question</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">How the study works</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#three-times"><span class="nav-text">Timestamp the three events</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#pair-the-frame"><span class="nav-text">Pair each result with its source frame</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">What the study found</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#measurements"><span class="nav-text">Measure again on the same laptop</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">What the results mean</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#try-it"><span class="nav-text">Try adding a known delay</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">Original paper</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">Related paper explainers</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

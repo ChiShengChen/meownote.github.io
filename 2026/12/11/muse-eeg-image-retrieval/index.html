@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="拿一段 EEG，讓模型從 200 張圖選出受試者看過的那張。MUSE 先把訊號和圖像放到同個表徵空間，用對比學習對齊兩者，同時把相似關係納進訓練。">
+  <meta name="description" content="想像有人看了一張圖，你只拿得到他當時的 EEG。給你 200 張候選圖，能不能找到他看過的那一張？MUSE 把這當成跨模態配對來做。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="用 EEG 從 200 張候選圖裡找答案">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="拿一段 EEG，讓模型從 200 張圖選出受試者看過的那張。MUSE 先把訊號和圖像放到同個表徵空間，用對比學習對齊兩者，同時把相似關係納進訓練。">
+<meta property="og:description" content="想像有人看了一張圖，你只拿得到他當時的 EEG。給你 200 張候選圖，能不能找到他看過的那一張？MUSE 把這當成跨模態配對來做。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>拿一段 EEG，讓模型從 200 張圖選出受試者看過的那張。MUSE 先把訊號和圖像放到同個表徵空間，用對比學習對齊兩者，同時把相似關係納進訓練。</p>
-<p>論文報告 200 選 1 的 top-1 是 19.3%、top-5 是 48.8%。我會把這兩個數字讀成候選圖排名的結果，再看常選錯的是不是本來就相像的圖。它接的是檢索問題，和下一步做新影像生成各有不同的測法。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>想像有人看了一張圖，你只拿得到他當時的 EEG。給你 200 張候選圖，能不能找到他看過的那一張？MUSE 把這當成跨模態配對來做。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究比較適合多通道時間序列的 EEG 編碼器，並用帶相似度限制的對比學習預訓練。目標是讓配對的腦波和影像表徵靠近，也讓兩個模態的相似度關係能對上。測試時再按相似度替候選圖排序。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>在 200 選一的未見類別設定下，top-1 是 19.3%，top-5 是 48.8%。均勻亂猜的 top-1 是 0.5%。因此分數證明 EEG 裡有可供檢索的訊號，也顯示很多試次的第一名仍然會錯。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>從 top-1 到 top-5 的落差說明候選名次帶來的資訊。腦波可能把目標推到少數選項裡，精細區分相似候選仍有困難。這也是配對實驗會同時報前幾名命中率的理由。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2406.16910">Mind&#x27;s eye: Image recognition by EEG via multimodal similarity-keeping contrastive learning</a></cite><br>CS Chen, CS Wei · arXiv 預印本</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 

@@ -20,14 +20,15 @@
     var CONFIG = {"hostname":"chishengchen.github.io","root":"/meownote.github.io/","scheme":"Gemini","version":"7.7.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12,"onmobile":false},"copycode":{"enable":false,"show_result":false,"style":null},"back2top":{"enable":true,"sidebar":false,"scrollpercent":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"fancybox":false,"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"algolia":{"hits":{"per_page":10},"labels":{"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}},"localsearch":{"enable":false,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false},"motion":{"enable":false,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}}};
   </script>
 
-  <meta name="description" content="學影像生成時，資料少到不到一百張，模型的設計選擇會特別看得見。這篇把變分電路加在輕量 U-Net 的 bottleneck，還比較量子產生的雜訊和不同的去噪安排。">
+  <meta name="description" content="只有不到一百張訓練圖時，擴散模型最難的是從很少的例子學出合理分布。這篇把量子層放在小型 U-Net 的瓶頸，測試它能不能幫到這個情境。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="訓練圖不到一百張，量子 bottleneck 幫的是什麼？">
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/data-scarce-quantum-image-generation/">
 <meta property="og:site_name" content="隨藝喵一下">
-<meta property="og:description" content="學影像生成時，資料少到不到一百張，模型的設計選擇會特別看得見。這篇把變分電路加在輕量 U-Net 的 bottleneck，還比較量子產生的雜訊和不同的去噪安排。">
+<meta property="og:description" content="只有不到一百張訓練圖時，擴散模型最難的是從很少的例子學出合理分布。這篇把量子層放在小型 U-Net 的瓶頸，測試它能不能幫到這個情境。">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
 <meta name="twitter:card" content="summary">
 
@@ -144,7 +145,7 @@
   </li>
         <li class="menu-item menu-item-papers">
 
-    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文導讀</a>
+    <a href="/meownote.github.io/papers/" rel="section"><i class="fa fa-fw fa-file-text-o" aria-hidden="true"></i>論文解說</a>
 
   </li>
         <li class="menu-item menu-item-archives">
@@ -196,8 +197,17 @@
       </nav>
     </header>
     <div class="post-body" itemprop="articleBody">
-<p>學影像生成時，資料少到不到一百張，模型的設計選擇會特別看得見。這篇把變分電路加在輕量 U-Net 的 bottleneck，還比較量子產生的雜訊和不同的去噪安排。</p>
-<p>論文在少量資料的 MNIST 設定看到較好的生成結果，在有色彩的 PathMNIST 則比較複雜。我的讀法是先分開資料多寡、影像的難度和雜訊策略。生成影像的分數，也值得和有沒有背下訓練樣本一起檢查。</p>
+<h2 id="research-question">想解決什麼</h2>
+<p>只有不到一百張訓練圖時，擴散模型最難的是從很少的例子學出合理分布。這篇把量子層放在小型 U-Net 的瓶頸，測試它能不能幫到這個情境。</p>
+
+<h2 id="method">研究怎麼做</h2>
+<p>研究以變分量子電路處理 U-Net 壓縮後的特徵，並研究量子產生的雜訊和特別設計的雜訊排程。把混合模型和同架構的經典版本在 MNIST 與 MedMNIST 上比較。</p>
+
+<h2 id="results">看到了什麼結果</h2>
+<p>少於 100 張訓練圖時，論文報告混合模型的感知品質與分布相似度較佳。優勢在 MNIST 的灰階圖較清楚，到了色彩和紋理更複雜的 PathMNIST，結果更多變。</p>
+
+<h2 id="meaning">結果怎麼理解</h2>
+<p>「小資料有幫助」還要帶著資料的種類一起讀。數字輪廓和病理紋理所需的細節不同。想知道優勢從何來，可以把瓶頸電路、雜訊來源和排程分別控制住。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2504.00034">Quantum Generative Models for Image Generation: Insights from MNIST and MedMNIST</a></cite><br>CS Chen, WA Hou, HW Hu, ZS Cai · arXiv 預印本</p>
@@ -263,7 +273,7 @@
 
       <!--noindex-->
       <div class="post-toc-wrap sidebar-panel">
-          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
+          <div class="post-toc motion-element"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#research-question"><span class="nav-text">想解決什麼</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#method"><span class="nav-text">研究怎麼做</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#results"><span class="nav-text">看到了什麼結果</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#meaning"><span class="nav-text">結果怎麼理解</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#paper"><span class="nav-text">讀論文</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#related"><span class="nav-text">延伸閱讀</span></a></li></ol></div>
       </div>
       <!--/noindex-->
 
