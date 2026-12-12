@@ -235,6 +235,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 I、II 數據 · 數字圖和病理影像的分布與結構分數</strong>
+    <span>表 I 的 MNIST 平均與表 II 的 PathMNIST 結果。FID 較低代表整組分布較接近，SSIM 較高代表結構較相似。 <a href="https://arxiv.org/pdf/2504.00034#page=5">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="數字圖和病理影像的分布與結構分數">
+    <table aria-label="數字圖和病理影像的分布與結構分數">
+      <thead><tr><th scope="col">資料與模型</th><th scope="col">SSIM ↑</th><th scope="col">FID ↓</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">MNIST · 經典</th><td>0.1085</td><td>271.05</td></tr>
+      <tr><th scope="row">MNIST · 混合</th><td>0.1263</td><td>259.25</td></tr>
+      <tr><th scope="row">PathMNIST · 經典</th><td>0.4107</td><td>95.72</td></tr>
+      <tr><th scope="row">PathMNIST · 混合</th><td>0.0931</td><td>84.40</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>「小資料有幫助」還要帶著資料的種類一起讀。數字輪廓和病理紋理所需的細節不同。想知道優勢從何來，可以把瓶頸電路、雜訊來源和排程分別控制住。</p>
 

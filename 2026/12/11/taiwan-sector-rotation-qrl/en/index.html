@@ -235,6 +235,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table I · The ranking reversal between training reward and backtest metrics</strong>
+    <span>Selected columns from Table I. The reward is measured in training and cumulative return during evaluation. Sharpe also reflects return variability. <a href="https://arxiv.org/pdf/2506.20930#page=6">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="The ranking reversal between training reward and backtest metrics">
+    <table aria-label="The ranking reversal between training reward and backtest metrics">
+      <thead><tr><th scope="col">Model</th><th scope="col">Final training reward</th><th scope="col">Cumulative return</th><th scope="col">Sharpe</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">LSTM</th><td>2737.00</td><td>125.33%</td><td>0.88</td></tr>
+      <tr><th scope="row">Transformer</th><td>2795.30</td><td>124.29%</td><td>0.88</td></tr>
+      <tr><th scope="row">QNN</th><td>2847.00</td><td>105.93%</td><td>0.78</td></tr>
+      <tr><th scope="row">QRWKV</th><td>2653.40</td><td>103.91%</td><td>0.77</td></tr>
+      <tr><th scope="row">QASA</th><td>2883.30</td><td>93.14%</td><td>0.71</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>Reward is a designed proxy. Comparing it directly with the backtest metrics exposes a case where success on the proxy fails to carry into the test market.</p>
 

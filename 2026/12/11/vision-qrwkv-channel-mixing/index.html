@@ -211,9 +211,17 @@
   <ol><li><span class="science-step">影像區塊變成 token</span></li><li><span class="science-step">跨位置傳訊息</span></li><li><span class="science-step">電路混合同一位置的特徵</span></li><li><span class="science-step">比較各影像資料集</span></li></ol>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>原論文圖 1 節錄 · 電路加在通道混合的哪裡？</strong>
+    <span>看右邊粉紅色區塊。VQC 和 RWKV 的既有前饋層並排處理同一個位置的特徵，結果在加法節點合併。左邊綠色區塊則處理不同位置之間的時間混合。</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/paper-figure-1-detail.png" aria-label="開啟原圖大圖"><img src="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/paper-figure-1-detail.png" width="1460" height="396" loading="lazy" alt="Vision-QRWKV 原論文圖 1 的下方細節。左側是綠色時間混合，右側是粉紅色通道混合，右區 VQC 與前饋層並排。"></a>
+  <p class="paper-credit">© Chi-Sheng Chen. <cite><a href="https://arxiv.org/pdf/2506.06633#page=3">Vision-QRWKV: Exploring Quantum-Enhanced RWKV Models for Image Classification</a></cite>. arXiv:2506.06633 (2025). 取自作者預印本圖 1 下半部。</p>
+</figure>
+
 <h2 id="results">看到了什麼結果</h2>
-<p>混合模型在多數資料集較好，論文特別提到 ChestMNIST、RetinaMNIST 與 BloodMNIST 等細微或嘈雜的分類問題。比較中的進步幅度會隨資料集改變。</p>
-<p>表 1 的 RetinaMNIST 從 49.25% 升到 53.75%，但 PathMNIST 從 74.00% 降到 71.11%。一共 14 個資料集，8 個提高、2 個持平、4 個降低。所以把「有幫助」說成哪些影像、在什麼條件下有幫助，會比只報一個平均更接近實驗。</p>
+<p>混合模型在 ChestMNIST、RetinaMNIST 與 BloodMNIST 等資料集表現提高。換成其他資料集，準確率的變化方向和幅度會跟著改變。</p>
+<p>表 1 的 RetinaMNIST 從 49.25% 升到 53.75%，但 PathMNIST 從 74.00% 降到 71.11%。一共 14 個資料集，7 個提高、2 個持平、5 個降低。所以把「有幫助」說成哪些影像、在什麼條件下有幫助，會比只報一個平均更接近實驗。</p>
 
 <figure class="science-chart" id="science-images">
   <figcaption><strong>兩個影像資料集，效果方向不同</strong><span>表 1，經典與混合 RWKV 在相同資料集比較。 <a href="https://arxiv.org/abs/2506.06633">原論文</a></span></figcaption>
@@ -223,6 +231,33 @@
       <tbody><tr><th scope="row">Retina · 經典</th><td>49.25</td></tr><tr><th scope="row">Retina · 混合</th><td>53.75</td></tr><tr><th scope="row">Path · 經典</th><td>74.00</td></tr><tr><th scope="row">Path · 混合</th><td>71.11</td></tr></tbody>
     </table>
   </details>
+</figure>
+
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 1 數據 · 14 個資料集上的完整準確率比較</strong>
+    <span>表 1 的測試準確率（%）。按兩欄數字逐列比較，混合版本在 7 組提高、2 組持平、5 組降低。 <a href="https://arxiv.org/pdf/2506.06633#page=5">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="14 個資料集上的完整準確率比較">
+    <table aria-label="14 個資料集上的完整準確率比較">
+      <thead><tr><th scope="col">資料集</th><th scope="col">經典 RWKV</th><th scope="col">Vision-QRWKV</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">MNIST</th><td>96.49</td><td>96.12</td></tr>
+      <tr><th scope="row">BloodMNIST</th><td>91.32</td><td>92.22</td></tr>
+      <tr><th scope="row">FashionMNIST</th><td>85.56</td><td>86.08</td></tr>
+      <tr><th scope="row">PneumoniaMNIST</th><td>83.81</td><td>84.78</td></tr>
+      <tr><th scope="row">BreastMNIST</th><td>77.56</td><td>77.56</td></tr>
+      <tr><th scope="row">ChestMNIST</th><td>74.44</td><td>77.26</td></tr>
+      <tr><th scope="row">OrganAMNIST</th><td>78.24</td><td>76.27</td></tr>
+      <tr><th scope="row">OrganCMNIST</th><td>75.60</td><td>74.66</td></tr>
+      <tr><th scope="row">DermaMNIST</th><td>71.97</td><td>71.97</td></tr>
+      <tr><th scope="row">PathMNIST</th><td>74.00</td><td>71.11</td></tr>
+      <tr><th scope="row">OrganSMNIST</th><td>60.45</td><td>59.18</td></tr>
+      <tr><th scope="row">OCTMNIST</th><td>55.80</td><td>57.00</td></tr>
+      <tr><th scope="row">TissueMNIST</th><td>55.43</td><td>55.48</td></tr>
+      <tr><th scope="row">RetinaMNIST</th><td>49.25</td><td>53.75</td></tr>
+      </tbody>
+    </table>
+  </div>
 </figure>
 
 <h2 id="meaning">結果怎麼理解</h2>

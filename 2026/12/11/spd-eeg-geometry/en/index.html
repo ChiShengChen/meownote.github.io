@@ -225,6 +225,22 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 1 · Three geometric embeddings in one Transformer</strong>
+    <span>Three embedding columns from Table 1, with test accuracy as mean ± standard deviation. Compare within a row to hold the dataset and task fixed. <a href="https://arxiv.org/pdf/2601.21521#page=7">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Three geometric embeddings in one Transformer">
+    <table aria-label="Three geometric embeddings in one Transformer">
+      <thead><tr><th scope="col">Dataset</th><th scope="col">Log-Euclidean</th><th scope="col">BWSPD</th><th scope="col">Euclidean</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">BCI2a</th><td>95.37 ± 10.69</td><td>63.97 ± 17.63</td><td>54.15 ± 15.94</td></tr>
+      <tr><th scope="row">BCIcha</th><td>95.21 ± 10.19</td><td>90.74 ± 11.48</td><td>85.98 ± 11.20</td></tr>
+      <tr><th scope="row">MAMEM</th><td>99.07 ± 1.48</td><td>81.70 ± 15.54</td><td>50.48 ± 14.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>Gradient conditioning tells us how the geometry of the input can affect optimization. Classification accuracy also depends on the data and task. Keeping one architecture across embeddings helps isolate which part of the system changed.</p>
 

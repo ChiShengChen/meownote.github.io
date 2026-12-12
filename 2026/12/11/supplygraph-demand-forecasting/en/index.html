@@ -214,6 +214,22 @@
 <p>The single-node experiments show how a model can learn nonlinear demand patterns from temporal data even with self-loops. The product-level results vary. In Table 1, for example, GNN test MSE on POP015K exceeds the MLP’s.</p>
 <p>For POP015K in Table 1, the MLP’s test MSE is 60.3381 and the GNN’s is 72.2665. Other products and tasks can rank differently. To ask whether the neighbors add value, compare actual supply links against self-loops with the same history window.</p>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 1 · Three demand forecasts for the same product</strong>
+    <span>The POP015K rows from Table 1. The paper shows MSE to four decimal places and MAE as integers. <a href="https://arxiv.org/pdf/2501.06221#page=10">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Three demand forecasts for the same product">
+    <table aria-label="Three demand forecasts for the same product">
+      <thead><tr><th scope="col">Model</th><th scope="col">Test MSE</th><th scope="col">Test MAE</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">MLP</th><td>60.3381</td><td>5</td></tr>
+      <tr><th scope="row">GNN</th><td>72.2665</td><td>6</td></tr>
+      <tr><th scope="row">GCN</th><td>0.0000</td><td>0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>An identity adjacency matrix gives the graph layer no messages from other nodes. This experiment tells us about forecasting individual nodes from time features. To isolate the value of actual supply-chain links, I would keep the window fixed and compare those links against self-loops.</p>
 

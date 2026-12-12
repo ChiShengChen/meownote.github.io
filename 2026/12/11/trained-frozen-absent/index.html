@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 4 數據 · 訓練、凍結與移除量子電路的回測</strong>
+    <span>表 4 節錄，500 個樣本外交易日，區間是 95% 自助法區間。原表的 DSR 對同時比較多種設定做了調整。 <a href="https://arxiv.org/pdf/2611.10801#page=11">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="訓練、凍結與移除量子電路的回測">
+    <table aria-label="訓練、凍結與移除量子電路的回測">
+      <thead><tr><th scope="col">條件</th><th scope="col">Sharpe</th><th scope="col">95% 區間</th><th scope="col">DSR</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">訓練電路</th><td>−0.088</td><td>[−1.27, +1.04]</td><td>0.11</td></tr>
+      <tr><th scope="row">凍結電路</th><td>−0.096</td><td>[−1.29, +1.03]</td><td>0.11</td></tr>
+      <tr><th scope="row">無電路</th><td>−0.006</td><td>[−1.21, +1.13]</td><td>0.14</td></tr>
+      <tr><th scope="row">經典替代層</th><td>−0.224</td><td>[−1.49, +0.97]</td><td>0.07</td></tr>
+      <tr><th scope="row">Transformer 基準</th><td>+0.107</td><td>[−1.09, +1.27]</td><td>0.17</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>「差異檢定不顯著」有可能只是資料太少。等效性檢定先設定範圍，再問資料能不能把差異框在裡面。因此這篇對「訓練電路有沒有貢獻」下的結論，比「這一層能否全部移除」更精確。</p>
 

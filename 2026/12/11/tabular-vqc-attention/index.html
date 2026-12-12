@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 II 數據 · 同一種電路在三份表格資料上表現如何？</strong>
+    <span>表 II 選錄對照。分數是三個種子的測試 R² 平均 ± 標準差。換資料集時，模型排名也會變。 <a href="https://arxiv.org/pdf/2604.23931#page=5">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="同一種電路在三份表格資料上表現如何？">
+    <table aria-label="同一種電路在三份表格資料上表現如何？">
+      <thead><tr><th scope="col">模型</th><th scope="col">Boston Housing</th><th scope="col">California Housing</th><th scope="col">Concrete</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">CatBoost</th><td>0.862 ± 0.008</td><td>0.854 ± 0.005</td><td>0.931 ± 0.018</td></tr>
+      <tr><th scope="row">MLP720</th><td>0.753 ± 0.039</td><td>0.800 ± 0.009</td><td>0.867 ± 0.018</td></tr>
+      <tr><th scope="row">FC-VQC</th><td>0.829 ± 0.042</td><td>0.750 ± 0.001</td><td>0.774 ± 0.021</td></tr>
+      <tr><th scope="row">混合 Transformer（QT）</th><td>0.742 ± 0.071</td><td>0.807 ± 0.001</td><td>0.853 ± 0.011</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>注意力的價值取決於簡單模型裡原本有多少特徵混合。有跨區塊接線的基準才比得到這個差異。結果是在五個表格基準的準確度與參數量取捨，還可以另外比較執行成本。</p>
 

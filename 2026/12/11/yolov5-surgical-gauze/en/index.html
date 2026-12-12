@@ -225,6 +225,25 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 1 · Which detection score drops when gauze is obscured?</strong>
+    <span>Groups from Table 1. Precision asks how many flags are correct; recall asks how many visible gauze frames are found. <a href="https://doi.org/10.1007/s10439-022-03033-9">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Which detection score drops when gauze is obscured?">
+    <table aria-label="Which detection score drops when gauze is obscured?">
+      <thead><tr><th scope="col">Visibility condition</th><th scope="col">Frames</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">mAP@0.5</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Clean</th><td>248</td><td>0.996</td><td>0.996</td><td>0.999</td></tr>
+      <tr><th scope="row">Partially bloody</th><td>461</td><td>0.965</td><td>0.970</td><td>0.987</td></tr>
+      <tr><th scope="row">Bloody</th><td>431</td><td>0.890</td><td>0.849</td><td>0.880</td></tr>
+      <tr><th scope="row">At the corner</th><td>199</td><td>0.893</td><td>0.849</td><td>0.878</td></tr>
+      <tr><th scope="row">Minimally visible</th><td>175</td><td>0.683</td><td>0.457</td><td>0.468</td></tr>
+      <tr><th scope="row">Blurry</th><td>236</td><td>0.883</td><td>0.733</td><td>0.785</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>Inference time covers one stage of a live pipeline. Reading video, marking, and displaying also take time. Sensitivity of 0.828 also tells us some visible gauze was missed. For reviewing footage, it helps to see whether those misses span an entire interval.</p>
 

@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table II · Text-generation scores for five models</strong>
+    <span>Average scores from Table II. BLEU-1 measures token overlap and Distinct-1 measures the share of distinct tokens. Read both alongside the generated text. <a href="https://arxiv.org/pdf/2508.21332#page=7">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Text-generation scores for five models">
+    <table aria-label="Text-generation scores for five models">
+      <thead><tr><th scope="col">Model</th><th scope="col">Perplexity</th><th scope="col">BLEU-1</th><th scope="col">Distinct-1</th><th scope="col">Repetition rate</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Transformer</th><td>1.21</td><td>0.2895</td><td>1.000</td><td>0.109</td></tr>
+      <tr><th scope="row">MLP</th><td>1.65</td><td>0.2400</td><td>0.943</td><td>0.000</td></tr>
+      <tr><th scope="row">QKSAN</th><td>2.44</td><td>0.2800</td><td>0.838</td><td>0.000</td></tr>
+      <tr><th scope="row">QASA</th><td>1.85</td><td>0.2000</td><td>0.742</td><td>0.000</td></tr>
+      <tr><th scope="row">QRWKV</th><td>1.74</td><td>0.0948</td><td>1.000</td><td>0.012</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>A Distinct-1 of 1.000 means the measured output had no repeated individual tokens. A short or scrambled sentence can do that too. Reading examples beside the scores helps tell whether a model improved vocabulary coverage or the sentence as a whole.</p>
 

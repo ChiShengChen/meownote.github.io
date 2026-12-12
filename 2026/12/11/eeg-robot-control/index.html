@@ -214,6 +214,24 @@
 <p>結果章節報告在這個自建資料集上，整體分類準確率為 57.41%。研究實作了從 EEG 分類到裝置動作的原型，也觀察到不同人與不同次量測的腦波變異會讓控制不穩。</p>
 <p>原文結果章節的 57.41% 是自建資料集整體分類準確率。報告指出原始訊號處理、跨人與跨次量測的變異都是挑戰。想評估一段即時體驗，可以把每一小段分類畫在時間軸，再問同類預測會維持多久，以及錯誤是否成串出現。</p>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 2 數據 · 腦波分類的樣本分布</strong>
+    <span>表 2 以模型讀取的影像為計數單位。樣本來自單一位受試者，所以類別分布接近也仍需跨人驗證。 <a href="https://arxiv.org/pdf/2411.06414#page=7">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="腦波分類的樣本分布">
+    <table aria-label="腦波分類的樣本分布">
+      <thead><tr><th scope="col">原表類別編號</th><th scope="col">影像數</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">0</th><td>18,052</td></tr>
+      <tr><th scope="row">1</th><td>18,020</td></tr>
+      <tr><th scope="row">2</th><td>18,024</td></tr>
+      <tr><th scope="row">3</th><td>18,022</td></tr>
+      <tr><th scope="row">4</th><td>18,050</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>57.41% 量的是資料集的分類。看即時控制還要問一串預測會不會連續跳類，以及從輸入到動作要等多久。把這兩種評估分開，就知道原型還卡在哪一段。</p>
 

@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 2 · Which traffic cycles recur across five training runs?</strong>
+    <span>Periods in hours from Table 2. A dash marks a cycle not recovered in that run. Daily and half-day periods are the most consistent. <a href="https://arxiv.org/pdf/2602.08768#page=6">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Which traffic cycles recur across five training runs?">
+    <table aria-label="Which traffic cycles recur across five training runs?">
+      <thead><tr><th scope="col">Random seed</th><th scope="col">Daily</th><th scope="col">Half-day</th><th scope="col">Weekly</th><th scope="col">Monthly</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">42</th><td>24.5</td><td>11.9</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">123</th><td>24.7</td><td>11.8</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">456</th><td>24.6</td><td>11.8</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">789</th><td>24.6</td><td>11.7</td><td>—</td><td>582.6</td></tr>
+      <tr><th scope="row">2024</th><td>24.6</td><td>11.8</td><td>135.6</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>The model can learn a frequency across training cases even if one input window is shorter than a full week. Attribution asks how much a particular forecast used that component. That separates the existence of a cycle in the data from reliance on it in a prediction.</p>
 

@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 6 數據 · 同一段樣本外回測，拿掉模型元件後的分數</strong>
+    <span>表 6 節錄。各列用 22 個樣本外交易日，報五次執行的 Sharpe 平均 ± 標準差。 <a href="https://arxiv.org/pdf/2512.06630#page=14">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="同一段樣本外回測，拿掉模型元件後的分數">
+    <table aria-label="同一段樣本外回測，拿掉模型元件後的分數">
+      <thead><tr><th scope="col">模型</th><th scope="col">樣本外 Sharpe</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">QTCNN</th><td>0.538 ± 0.042</td></tr>
+      <tr><th scope="row">QTCNN 去掉糾纏</th><td>0.451 ± 0.044</td></tr>
+      <tr><th scope="row">時間卷積＋MLP</th><td>0.412 ± 0.039</td></tr>
+      <tr><th scope="row">經典 Transformer</th><td>0.313 ± 0.036</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>如果要知道是哪一層有用，下一個實驗就要保留資料、編碼器和回測規則，單獨訓練、凍結或移除電路。這篇先建立整體模型的基準，後續文章解說了那組拆解實驗。</p>
 

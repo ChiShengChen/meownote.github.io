@@ -214,6 +214,22 @@
 <p>The study tests physical phantoms and human measurements. The abstract reports RMSE 3.93, PSNR 31.98, and SSIM 0.98 with 100 sampling steps. The experiments cover fixed shapes and changing conductivity, with GAN, DDPM, and Schrödinger Bridge comparisons.</p>
 <p>The three reported numbers describe different things. RMSE 3.93 measures errors in values, PSNR 31.98 puts error relative to the signal peak on a logarithmic scale, and SSIM 0.98 emphasizes structure. The 100 sampling steps are a reconstruction budget. Image fidelity and consistency with the electrodes both matter. Neither metric is a measurement of diagnostic accuracy.</p>
 
+<figure class="science-chart paper-original paper-table paper-abstract" id="paper-original-table">
+  <figcaption><strong>Data from the public abstract · Reconstruction metrics reported in the abstract</strong>
+    <span>Lower RMSE and higher PSNR and SSIM are better. The abstract reports these results with 100 sampling steps. <a href="https://doi.org/10.1109/TMM.2026.3724748">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Reconstruction metrics reported in the abstract">
+    <table aria-label="Reconstruction metrics reported in the abstract">
+      <thead><tr><th scope="col">Metric</th><th scope="col">Reported value</th><th scope="col">Reported change</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">RMSE</th><td>3.93</td><td>50.13% lower</td></tr>
+      <tr><th scope="row">PSNR</th><td>31.98</td><td>13.35% higher</td></tr>
+      <tr><th scope="row">SSIM</th><td>0.98</td><td>2.1% higher</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>These checks answer different questions. SSIM mostly tells us about structural similarity, while measurement consistency asks whether the result explains what was observed. The initial reconstruction gives one branch a more informative starting point, and the correction step constrains what the two branches can produce.</p>
 

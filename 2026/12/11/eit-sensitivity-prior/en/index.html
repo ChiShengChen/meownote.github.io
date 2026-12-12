@@ -214,6 +214,22 @@
 <p>On simulated data, physical measurements, and a public benchmark, the paper reports more accurate and stable reconstructions than the supervised, unsupervised, and diffusion baselines it compares. The evaluation still concerns the conductivity image, even though the learned component outputs a sensitivity matrix.</p>
 <p>If the picture looks sharper, ask whether the sensors measured more or the algorithm used what they measured more effectively. The paper compares reconstruction accuracy and stability on simulations, physical measurements, and a public benchmark. Its claim concerns how the learned sensitivity helps place changes using those observations.</p>
 
+<figure class="science-chart paper-original paper-table paper-abstract" id="paper-original-table">
+  <figcaption><strong>Data from the public abstract · Where was SPfusion evaluated?</strong>
+    <span>The public abstract lists three evaluation settings and reports improved reconstruction accuracy and stability. The IEEE paper gives the detailed comparisons. <a href="https://doi.org/10.1109/TII.2025.3642293">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Where was SPfusion evaluated?">
+    <table aria-label="Where was SPfusion evaluated?">
+      <thead><tr><th scope="col">Evaluation data listed in the abstract</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Simulated data</th></tr>
+      <tr><th scope="row">Real-world measurements</th></tr>
+      <tr><th scope="row">Public benchmark</th></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>The design changes how the inverse solver interprets each measurement. If the system matrix understates the signal from a change in the center, for example, the solver has a harder time locating it. Here a learned prior supplies the matrix, and the image still comes from a physics-based inverse problem.</p>
 

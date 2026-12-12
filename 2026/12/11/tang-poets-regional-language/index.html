@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 1 數據 · 從詩作猜南北的五折驗證結果</strong>
+    <span>表 1。以多數基準為起點，再看準確率和等權衡量兩類的 macro-F1。 <a href="https://arxiv.org/pdf/2606.24093#page=3">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="從詩作猜南北的五折驗證結果">
+    <table aria-label="從詩作猜南北的五折驗證結果">
+      <thead><tr><th scope="col">模型</th><th scope="col">準確率</th><th scope="col">Macro-F1</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">多數基準</th><td>0.53</td><td>0.35</td></tr>
+      <tr><th scope="row">邏輯斯迴歸</th><td>0.60</td><td>0.60</td></tr>
+      <tr><th scope="row">線性 SVM</th><td>0.64</td><td>0.64</td></tr>
+      <tr><th scope="row">隨機森林</th><td>0.67</td><td>0.67</td></tr>
+      <tr><th scope="row">MLP</th><td>0.69</td><td>0.69</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>猜錯的詩人有時比猜對的更有意思。初唐有些南方詩人讀起來像北方，論文提出宮廷語體影響作為歷史解釋。模型幫忙指向該回去讀哪位詩人。風格來源還要用活動地點、年代和作品細讀一起查。</p>
 

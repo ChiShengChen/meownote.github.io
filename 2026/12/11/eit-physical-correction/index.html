@@ -214,6 +214,22 @@
 <p>研究在實體仿體和人體量測上評估，摘要報告用 100 個取樣步達到 RMSE 3.93、PSNR 31.98 與 SSIM 0.98。比較涵蓋固定形狀和隨時間改變的導電率，也對照了 GAN、DDPM 和 Schrödinger Bridge 方法。</p>
 <p>拿摘要報告的三個數字來想。RMSE 3.93 看數值差多少，PSNR 31.98 把誤差換成與峰值相比的對數尺度，SSIM 0.98 著重結構像不像。100 個取樣步是重建程序的預算。畫面結構和讀數一致性各自有用，這些指標也不能直接換成診斷的正確率。</p>
 
+<figure class="science-chart paper-original paper-table paper-abstract" id="paper-original-table">
+  <figcaption><strong>公開摘要整理 · 摘要報告的重建指標</strong>
+    <span>RMSE 越低越好，PSNR 與 SSIM 越高越好。這組結果用 100 個取樣步，改善幅度依摘要所列。 <a href="https://doi.org/10.1109/TMM.2026.3724748">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="摘要報告的重建指標">
+    <table aria-label="摘要報告的重建指標">
+      <thead><tr><th scope="col">指標</th><th scope="col">報告值</th><th scope="col">摘要所列變化</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">RMSE</th><td>3.93</td><td>下降 50.13%</td></tr>
+      <tr><th scope="row">PSNR</th><td>31.98</td><td>提高 13.35%</td></tr>
+      <tr><th scope="row">SSIM</th><td>0.98</td><td>提高 2.1%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這幾個分數回答不同的問題。SSIM 偏向圖像的結構相似，電極一致性則問圖像能否解釋觀測。初步重建提供了較有資訊的起點，量測校正則限制兩條路能把圖改成什麼樣。</p>
 

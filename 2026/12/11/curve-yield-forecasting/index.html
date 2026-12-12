@@ -225,6 +225,25 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 I 數據 · 差多少與方向是否猜對，兩種分數一起看</strong>
+    <span>表 I 的測試欄，涵蓋 28 個 Curve 池。MAE 看差多少，RMSE 讓大偏差有更重的份量。 <a href="https://arxiv.org/pdf/2508.02685#page=5">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="差多少與方向是否猜對，兩種分數一起看">
+    <table aria-label="差多少與方向是否猜對，兩種分數一起看">
+      <thead><tr><th scope="col">模型</th><th scope="col">測試 MAE</th><th scope="col">測試 RMSE</th><th scope="col">方向準確率</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Random Forest</th><td>1.77</td><td>2.22</td><td>71.36%</td></tr>
+      <tr><th scope="row">XGBoost</th><td>1.80</td><td>2.27</td><td>71.57%</td></tr>
+      <tr><th scope="row">QSVM-QNN</th><td>2.26</td><td>2.84</td><td>49.39%</td></tr>
+      <tr><th scope="row">QNN</th><td>2.33</td><td>2.93</td><td>49.77%</td></tr>
+      <tr><th scope="row">Transformer</th><td>2.31</td><td>2.90</td><td>49.79%</td></tr>
+      <tr><th scope="row">LSTM</th><td>2.57</td><td>3.24</td><td>51.22%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>MAE 和方向的冠軍剛好是不同模型，顯示事先定義任務很重要。這裡的證據是這批池與這段資料上的預測比較。若接到後續分配決策，還需另外衡量成本和實際收益。</p>
 

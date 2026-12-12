@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 4 · Backtests with the quantum circuit trained, frozen, or removed</strong>
+    <span>Selected rows from Table 4, spanning 500 out-of-sample days. Intervals are 95% bootstrap intervals. DSR accounts for evaluating many configurations. <a href="https://arxiv.org/pdf/2611.10801#page=11">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Backtests with the quantum circuit trained, frozen, or removed">
+    <table aria-label="Backtests with the quantum circuit trained, frozen, or removed">
+      <thead><tr><th scope="col">Condition</th><th scope="col">Sharpe</th><th scope="col">95% interval</th><th scope="col">DSR</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Trained circuit</th><td>−0.088</td><td>[−1.27, +1.04]</td><td>0.11</td></tr>
+      <tr><th scope="row">Frozen circuit</th><td>−0.096</td><td>[−1.29, +1.03]</td><td>0.11</td></tr>
+      <tr><th scope="row">No circuit</th><td>−0.006</td><td>[−1.21, +1.13]</td><td>0.14</td></tr>
+      <tr><th scope="row">Classical surrogate</th><td>−0.224</td><td>[−1.49, +0.97]</td><td>0.07</td></tr>
+      <tr><th scope="row">Transformer baseline</th><td>+0.107</td><td>[−1.09, +1.27]</td><td>0.17</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>A nonsignificant difference can come from limited data. An equivalence test asks whether the evidence rules out differences outside a specified range. The experiment therefore makes a more precise statement about training the circuit than about removing it.</p>
 

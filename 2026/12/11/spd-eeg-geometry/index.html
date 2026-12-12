@@ -225,6 +225,22 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 1 數據 · 同一個 Transformer 換三種幾何表徵</strong>
+    <span>表 1 的三種嵌入，原表列測試準確率平均 ± 標準差。比較同一列，才固定了資料集與任務。 <a href="https://arxiv.org/pdf/2601.21521#page=7">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="同一個 Transformer 換三種幾何表徵">
+    <table aria-label="同一個 Transformer 換三種幾何表徵">
+      <thead><tr><th scope="col">資料集</th><th scope="col">Log-Euclidean</th><th scope="col">BWSPD</th><th scope="col">歐氏嵌入</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">BCI2a</th><td>95.37 ± 10.69</td><td>63.97 ± 17.63</td><td>54.15 ± 15.94</td></tr>
+      <tr><th scope="row">BCIcha</th><td>95.21 ± 10.19</td><td>90.74 ± 11.48</td><td>85.98 ± 11.20</td></tr>
+      <tr><th scope="row">MAMEM</th><td>99.07 ± 1.48</td><td>81.70 ± 15.54</td><td>50.48 ± 14.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>矩陣映射的梯度性質和最後的準確率各有用途。前者說明輸入矩陣的條件可能怎麼影響訓練，後者還跟資料和任務有關。讓各種嵌入共用一套架構，才比較能看出差別來自哪裡。</p>
 

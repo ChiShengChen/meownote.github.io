@@ -225,6 +225,25 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 1 數據 · 有無雜訊與方波，兩種誤差怎麼變？</strong>
+    <span>表 1 選錄平均值。方波上，混合模型的 MAE 較小，MSE 較高。兩欄分別呈現典型誤差與較大誤差的權重。 <a href="https://arxiv.org/pdf/2505.13524#page=7">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="有無雜訊與方波，兩種誤差怎麼變？">
+    <table aria-label="有無雜訊與方波，兩種誤差怎麼變？">
+      <thead><tr><th scope="col">波形與模型</th><th scope="col">MAE</th><th scope="col">MSE</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">乾淨阻尼振盪 · 經典</th><td>0.3891</td><td>0.1966</td></tr>
+      <tr><th scope="row">乾淨阻尼振盪 · 混合</th><td>0.5221</td><td>0.3548</td></tr>
+      <tr><th scope="row">有雜訊的振盪 · 經典</th><td>0.0720</td><td>0.0268</td></tr>
+      <tr><th scope="row">有雜訊的振盪 · 混合</th><td>0.0490</td><td>0.0038</td></tr>
+      <tr><th scope="row">方波 · 經典</th><td>0.8786</td><td>0.9293</td></tr>
+      <tr><th scope="row">方波 · 混合</th><td>0.8456</td><td>0.9956</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>人工資料的好處是知道各條序列有哪些結構。六勝四負提醒我們回去看信號是連續、突然跳變，還是有噪聲，再分析通道混合改動幫的是哪種預測。</p>
 

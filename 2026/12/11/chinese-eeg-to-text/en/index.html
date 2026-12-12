@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 1 and 3 · What changes when the decoder is removed?</strong>
+    <span>Test scores from Tables 1 and 3. The encoder-only comparison has slightly higher single-token overlap, while the full model scores higher on longer sequences. <a href="https://arxiv.org/pdf/2506.00854#page=7">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="What changes when the decoder is removed?">
+    <table aria-label="What changes when the decoder is removed?">
+      <thead><tr><th scope="col">Match length</th><th scope="col">Full model</th><th scope="col">Encoder only</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">BLEU-1</th><td>0.0638</td><td>0.0674</td></tr>
+      <tr><th scope="row">BLEU-2</th><td>0.0212</td><td>0.0199</td></tr>
+      <tr><th scope="row">BLEU-3</th><td>0.0152</td><td>0.0139</td></tr>
+      <tr><th scope="row">BLEU-4</th><td>0.0132</td><td>0.0120</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>The experiment gives us a starting measurement for cross-modal alignment. To see how much of that gain comes from the signal, compare against the same decoder with shuffled EEG or no EEG and see how many common tokens it can recover from language priors alone.</p>
 

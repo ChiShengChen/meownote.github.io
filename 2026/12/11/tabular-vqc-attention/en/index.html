@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table II · How does the same circuit perform on three tabular datasets?</strong>
+    <span>Selected rows from Table II. Test R² is mean ± standard deviation over three seeds. The ordering can change with the dataset. <a href="https://arxiv.org/pdf/2604.23931#page=5">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="How does the same circuit perform on three tabular datasets?">
+    <table aria-label="How does the same circuit perform on three tabular datasets?">
+      <thead><tr><th scope="col">Model</th><th scope="col">Boston Housing</th><th scope="col">California Housing</th><th scope="col">Concrete</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">CatBoost</th><td>0.862 ± 0.008</td><td>0.854 ± 0.005</td><td>0.931 ± 0.018</td></tr>
+      <tr><th scope="row">MLP720</th><td>0.753 ± 0.039</td><td>0.800 ± 0.009</td><td>0.867 ± 0.018</td></tr>
+      <tr><th scope="row">FC-VQC</th><td>0.829 ± 0.042</td><td>0.750 ± 0.001</td><td>0.774 ± 0.021</td></tr>
+      <tr><th scope="row">Hybrid Transformer (QT)</th><td>0.742 ± 0.071</td><td>0.807 ± 0.001</td><td>0.853 ± 0.011</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>The value of attention depends on how much feature mixing the simpler circuit already does. That makes its connectivity an important part of the baseline. The study measures an accuracy–parameter trade-off on five tabular benchmarks. Runtime is a separate comparison.</p>
 

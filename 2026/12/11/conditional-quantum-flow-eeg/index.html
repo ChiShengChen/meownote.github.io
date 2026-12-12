@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 1 數據 · 每類都只有 25 筆時，資料擴增幫多少？</strong>
+    <span>表 1 的 N=25 欄節錄，準確率為九位受試者、五個種子的平均。先驗本身已提供一部分分類資訊。 <a href="https://arxiv.org/pdf/2609.14019#page=3">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="每類都只有 25 筆時，資料擴增幫多少？">
+    <table aria-label="每類都只有 25 筆時，資料擴增幫多少？">
+      <thead><tr><th scope="col">擴增方式</th><th scope="col">下游分類準確率</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">無擴增</th><td>0.385</td></tr>
+      <tr><th scope="row">只用先驗</th><td>0.404</td></tr>
+      <tr><th scope="row">CQFM 資訊先驗</th><td>0.411</td></tr>
+      <tr><th scope="row">CQFM Haar 先驗</th><td>0.355</td></tr>
+      <tr><th scope="row">QuDDPM</th><td>0.362</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>同一個生成器的貢獻會隨先驗品質改變。現成先驗已經貼近資料時，直接取樣就能拿到大部分好處。跨人先驗有偏差時，學習怎麼把分布推回來才顯出用途。</p>
 

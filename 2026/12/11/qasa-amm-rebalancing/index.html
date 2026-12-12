@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 I 數據 · 報酬、Sharpe 與回撤放在一起比較</strong>
+    <span>表 I，BTCUSDC 測試段。最大回撤保留原表的負號，代表高點往下跌的幅度。 <a href="https://arxiv.org/pdf/2509.16955#page=4">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="報酬、Sharpe 與回撤放在一起比較">
+    <table aria-label="報酬、Sharpe 與回撤放在一起比較">
+      <thead><tr><th scope="col">模型</th><th scope="col">報酬</th><th scope="col">Sharpe</th><th scope="col">最大回撤</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">QASA Sequence</th><td>13.99%</td><td>1.76</td><td>−10.10%</td></tr>
+      <tr><th scope="row">Random Forest</th><td>13.16%</td><td>1.68</td><td>−8.21%</td></tr>
+      <tr><th scope="row">Gradient Boosting</th><td>12.31%</td><td>1.68</td><td>−8.10%</td></tr>
+      <tr><th scope="row">Transformer</th><td>11.73%</td><td>1.23</td><td>−8.21%</td></tr>
+      <tr><th scope="row">QASA Hybrid</th><td>11.91%</td><td>1.32</td><td>−1.70%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>預測的是訊號，回測衡量的則是訊號接到配置規則後的結果。Sharpe、報酬和回撤是在這個市場區間算出來的，讓讀者能比較，同時也界定了結果可以用在哪裡。</p>
 

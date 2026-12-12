@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table I · Return, Sharpe, and drawdown together</strong>
+    <span>Table I, BTCUSDC test split. Negative drawdown values retain the paper’s sign convention. <a href="https://arxiv.org/pdf/2509.16955#page=4">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Return, Sharpe, and drawdown together">
+    <table aria-label="Return, Sharpe, and drawdown together">
+      <thead><tr><th scope="col">Model</th><th scope="col">Return</th><th scope="col">Sharpe</th><th scope="col">Maximum drawdown</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">QASA Sequence</th><td>13.99%</td><td>1.76</td><td>−10.10%</td></tr>
+      <tr><th scope="row">Random Forest</th><td>13.16%</td><td>1.68</td><td>−8.21%</td></tr>
+      <tr><th scope="row">Gradient Boosting</th><td>12.31%</td><td>1.68</td><td>−8.10%</td></tr>
+      <tr><th scope="row">Transformer</th><td>11.73%</td><td>1.23</td><td>−8.21%</td></tr>
+      <tr><th scope="row">QASA Hybrid</th><td>11.91%</td><td>1.32</td><td>−1.70%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>The target is a signal, and the backtest scores what happens when an allocation rule uses that signal. Return, Sharpe, and drawdown make the outcomes comparable within this particular market period.</p>
 

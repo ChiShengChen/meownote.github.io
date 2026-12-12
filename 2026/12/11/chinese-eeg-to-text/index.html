@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 1、3 數據 · 完整模型和拿掉解碼器後的差別</strong>
+    <span>表 1 與表 3 測試分數。只用編碼器時單字分數略高，加入解碼器後較長的連續片段分數較高。 <a href="https://arxiv.org/pdf/2506.00854#page=7">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="完整模型和拿掉解碼器後的差別">
+    <table aria-label="完整模型和拿掉解碼器後的差別">
+      <thead><tr><th scope="col">匹配長度</th><th scope="col">完整模型</th><th scope="col">只用編碼器</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">BLEU-1</th><td>0.0638</td><td>0.0674</td></tr>
+      <tr><th scope="row">BLEU-2</th><td>0.0212</td><td>0.0199</td></tr>
+      <tr><th scope="row">BLEU-3</th><td>0.0152</td><td>0.0139</td></tr>
+      <tr><th scope="row">BLEU-4</th><td>0.0132</td><td>0.0120</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這個結果的價值在於量出了跨模態對齊的起點。把 EEG 打亂或拿掉，讓同一個解碼器只靠語言先驗作答，就可以追問對上的常見字有多少真的來自訊號。</p>
 

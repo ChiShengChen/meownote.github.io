@@ -235,6 +235,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 I 數據 · 訓練獎勵與回測分數的排序翻轉</strong>
+    <span>表 I 選錄。前兩欄分別是訓練獎勵與評估期累積報酬，Sharpe 另反映報酬波動。 <a href="https://arxiv.org/pdf/2506.20930#page=6">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="訓練獎勵與回測分數的排序翻轉">
+    <table aria-label="訓練獎勵與回測分數的排序翻轉">
+      <thead><tr><th scope="col">模型</th><th scope="col">最終訓練獎勵</th><th scope="col">累積報酬</th><th scope="col">Sharpe</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">LSTM</th><td>2737.00</td><td>125.33%</td><td>0.88</td></tr>
+      <tr><th scope="row">Transformer</th><td>2795.30</td><td>124.29%</td><td>0.88</td></tr>
+      <tr><th scope="row">QNN</th><td>2847.00</td><td>105.93%</td><td>0.78</td></tr>
+      <tr><th scope="row">QRWKV</th><td>2653.40</td><td>103.91%</td><td>0.77</td></tr>
+      <tr><th scope="row">QASA</th><td>2883.30</td><td>93.14%</td><td>0.71</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>獎勵是一個設計出來的代理目標。這個實驗把它和真正想比較的回測指標放到一起，指出代理目標可能過得了訓練，到了測試市場就失去作用。</p>
 

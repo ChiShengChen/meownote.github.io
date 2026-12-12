@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 6 · One out-of-sample window with components removed</strong>
+    <span>Selected rows from Table 6. Each uses 22 out-of-sample trading days, with Sharpe reported as mean ± standard deviation over five runs. <a href="https://arxiv.org/pdf/2512.06630#page=14">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="One out-of-sample window with components removed">
+    <table aria-label="One out-of-sample window with components removed">
+      <thead><tr><th scope="col">Model</th><th scope="col">Out-of-sample Sharpe</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">QTCNN</th><td>0.538 ± 0.042</td></tr>
+      <tr><th scope="row">QTCNN without entanglement</th><td>0.451 ± 0.044</td></tr>
+      <tr><th scope="row">Temporal conv. + MLP</th><td>0.412 ± 0.039</td></tr>
+      <tr><th scope="row">Classical Transformer</th><td>0.313 ± 0.036</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>To learn which layer contributed, a follow-up would keep the data, encoder, and backtest fixed and change whether the circuit is trained, frozen, or removed. This paper establishes the whole-model benchmark. The companion article explains that later ablation.</p>
 

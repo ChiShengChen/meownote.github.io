@@ -214,6 +214,22 @@
 <p>實驗用模擬、實機量測和公開基準，比較了監督式、非監督式和其他擴散方法。論文報告重建的準確度和穩定性都有改善。要比較的輸出仍是導電率重建，即使學習模組直接生成的是敏感度矩陣。</p>
 <p>如果圖看起來清楚，先回頭問是資料變多，還是模型更善用原本的量測。論文在模擬資料、實體量測和外部基準對照重建精度與穩定度。模型的價值是換掉固定的敏感度描述之後，在這些測試裡能比較可靠地把變化放回對的位置。</p>
 
+<figure class="science-chart paper-original paper-table paper-abstract" id="paper-original-table">
+  <figcaption><strong>公開摘要整理 · SPfusion 在哪些場景驗證？</strong>
+    <span>公開摘要列出三種驗證來源，並報告重建精度與穩定性改善。逐項指標及比較條件請看 IEEE 論文。 <a href="https://doi.org/10.1109/TII.2025.3642293">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="SPfusion 在哪些場景驗證？">
+    <table aria-label="SPfusion 在哪些場景驗證？">
+      <thead><tr><th scope="col">摘要所列評估資料</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">模擬資料</th></tr>
+      <tr><th scope="row">實體量測</th></tr>
+      <tr><th scope="row">公開基準</th></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這個設計的看點是它改變了反推過程看待每筆量測的方式。舉例來說，如果系統矩陣把中央的變化映射得太弱，求解器就很難把那點辨認出來。由生成模型提供先驗後，影像依然經過同一類物理反問題求解。</p>
 

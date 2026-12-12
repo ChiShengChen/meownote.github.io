@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 2 數據 · 同一架構有無預訓練的對照</strong>
+    <span>表 2 的 LCM 四列。讀同一資料集的兩列，能把預訓練與模型大小分開。數值照原表保留比例。 <a href="https://arxiv.org/pdf/2502.17464#page=5">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="同一架構有無預訓練的對照">
+    <table aria-label="同一架構有無預訓練的對照">
+      <thead><tr><th scope="col">資料集與設定</th><th scope="col">平衡準確率</th><th scope="col">Cohen’s κ</th><th scope="col">加權 F1／AUROC</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">BCIC-2A 無預訓練</th><td>0.5263 ± 0.0027</td><td>0.3682 ± 0.0361</td><td>0.5256 ± 0.0267</td></tr>
+      <tr><th scope="row">BCIC-2A 有預訓練</th><td>0.6166 ± 0.0083</td><td>0.4619 ± 0.0241</td><td>0.5932 ± 0.0121</td></tr>
+      <tr><th scope="row">BCIC-2B 無預訓練</th><td>0.6825 ± 0.1024</td><td>0.3651 ± 0.2047</td><td>0.6766 ± 0.1079</td></tr>
+      <tr><th scope="row">BCIC-2B 有預訓練</th><td>0.7523 ± 0.0097</td><td>0.4731 ± 0.0082</td><td>0.8244 ± 0.0026</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>預訓練和架構是兩個不同的改動。要問預訓練貢獻多少，適合在固定 LCM 架構和受試者切分下比較有、無預訓練的結果。這樣才能把跨人表現的提升和資料或模型本身的差別分開。</p>
 

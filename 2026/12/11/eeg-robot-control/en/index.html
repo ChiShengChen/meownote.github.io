@@ -214,6 +214,24 @@
 <p>The results section reports 57.41% overall classification accuracy on the custom dataset. The team connects EEG classification to device motion and identifies variability across people and sessions as a challenge for stable control.</p>
 <p>The results section reports 57.41% overall classification accuracy on the custom dataset. The paper identifies raw-signal processing and variability across people and sessions as challenges. For a real-time evaluation, plot decisions on a timeline and ask how long a prediction stays stable and whether errors arrive together.</p>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 2 · Sample distribution for the EEG classifier</strong>
+    <span>Table 2 counts the images used by the classifier. They come from one participant, so similar class sizes still leave cross-participant performance to test. <a href="https://arxiv.org/pdf/2411.06414#page=7">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Sample distribution for the EEG classifier">
+    <table aria-label="Sample distribution for the EEG classifier">
+      <thead><tr><th scope="col">Class ID from the paper</th><th scope="col">Images used as samples</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">0</th><td>18,052</td></tr>
+      <tr><th scope="row">1</th><td>18,020</td></tr>
+      <tr><th scope="row">2</th><td>18,024</td></tr>
+      <tr><th scope="row">3</th><td>18,022</td></tr>
+      <tr><th scope="row">4</th><td>18,050</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">What the results mean</h2>
 <p>That percentage measures classification on the dataset. Live control also depends on how often predictions flicker across classes and how long a movement takes to follow the input. Separating these evaluations shows where the prototype still struggles.</p>
 

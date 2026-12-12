@@ -225,6 +225,23 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 I 數據 · 同一資料及雜訊倍率下的預測誤差</strong>
+    <span>表 I 的 LSTM 與 QASA。以 MAE 比較同一列的設定；隱私預算還和抽樣及訓練設定有關。 <a href="https://arxiv.org/pdf/2508.05036#page=5">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="同一資料及雜訊倍率下的預測誤差">
+    <table aria-label="同一資料及雜訊倍率下的預測誤差">
+      <thead><tr><th scope="col">訓練設定</th><th scope="col">LSTM MAE</th><th scope="col">QASA MAE</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">未加 DP</th><td>0.2539</td><td>0.2415</td></tr>
+      <tr><th scope="row">σ = 0.5</th><td>0.2905</td><td>0.2603</td></tr>
+      <tr><th scope="row">σ = 1.0</th><td>0.3081</td><td>0.2809</td></tr>
+      <tr><th scope="row">σ = 2.0</th><td>0.3370</td><td>0.3037</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>電路提供的是模型架構，隱私來自裁剪、雜訊和預算計算。時間序列常有重疊的視窗，部署前還要確定隱私分析保護的單位是視窗、紀錄還是整個使用者。</p>
 

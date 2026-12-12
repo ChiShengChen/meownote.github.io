@@ -211,9 +211,17 @@
   <ol><li><span class="science-step">Image patches become tokens</span></li><li><span class="science-step">Exchange information across positions</span></li><li><span class="science-step">Circuit mixes features within a patch</span></li><li><span class="science-step">Compare across datasets</span></li></ol>
 </figure>
 
+<figure class="science-chart paper-original" id="paper-figure-1">
+  <figcaption><strong>Detail from Paper Figure 1 · Where does the circuit enter channel mixing?</strong>
+    <span>Look at the pink area on the right. The variational circuit and the RWKV feed-forward network process the same position in parallel, and their outputs meet at an addition node. The green block on the left handles mixing across positions.</span>
+  </figcaption>
+  <a class="science-image" href="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/paper-figure-1-detail.png" aria-label="Open full-size original figure"><img src="/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/paper-figure-1-detail.png" width="1460" height="396" loading="lazy" alt="Detail from the original Vision-QRWKV Figure 1. Green on the left shows time mixing, and pink on the right shows parallel circuit and feed-forward paths in channel mixing."></a>
+  <p class="paper-credit">© Chi-Sheng Chen. <cite><a href="https://arxiv.org/pdf/2506.06633#page=3">Vision-QRWKV: Exploring Quantum-Enhanced RWKV Models for Image Classification</a></cite>. arXiv:2506.06633 (2025). Extracted from the lower panel of the author’s preprint Figure 1.</p>
+</figure>
+
 <h2 id="results">What the study found</h2>
-<p>The hybrid wins on a majority of datasets. The paper calls out subtle or noisy tasks such as ChestMNIST, RetinaMNIST, and BloodMNIST. The size of the gain varies with the dataset.</p>
-<p>In Table 1, RetinaMNIST goes from 49.25% to 53.75%, while PathMNIST moves from 74.00% to 71.11%. Of 14 datasets, eight improve, two tie, and four fall. A description of which images benefit captures more of the experiment than an overall average.</p>
+<p>The hybrid improves on datasets including ChestMNIST, RetinaMNIST, and BloodMNIST. Both the direction and size of the change vary across datasets.</p>
+<p>In Table 1, RetinaMNIST goes from 49.25% to 53.75%, while PathMNIST moves from 74.00% to 71.11%. Of 14 datasets, seven improve, two tie, and five fall. A description of which images benefit captures more of the experiment than an overall average.</p>
 
 <figure class="science-chart" id="science-images">
   <figcaption><strong>Two image datasets, different directions of change</strong><span>Table 1, paired comparison of classical and hybrid RWKV. <a href="https://arxiv.org/abs/2506.06633">Original paper</a></span></figcaption>
@@ -223,6 +231,33 @@
       <tbody><tr><th scope="row">Retina · classical</th><td>49.25</td></tr><tr><th scope="row">Retina · hybrid</th><td>53.75</td></tr><tr><th scope="row">Path · classical</th><td>74.00</td></tr><tr><th scope="row">Path · hybrid</th><td>71.11</td></tr></tbody>
     </table>
   </details>
+</figure>
+
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>Data from Table 1 · Accuracy on all 14 datasets</strong>
+    <span>Test accuracy (%) from Table 1. Comparing the two score columns row by row gives seven gains, two ties, and five drops for the hybrid. <a href="https://arxiv.org/pdf/2506.06633#page=5">Original paper</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="Accuracy on all 14 datasets">
+    <table aria-label="Accuracy on all 14 datasets">
+      <thead><tr><th scope="col">Dataset</th><th scope="col">Classical RWKV</th><th scope="col">Vision-QRWKV</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">MNIST</th><td>96.49</td><td>96.12</td></tr>
+      <tr><th scope="row">BloodMNIST</th><td>91.32</td><td>92.22</td></tr>
+      <tr><th scope="row">FashionMNIST</th><td>85.56</td><td>86.08</td></tr>
+      <tr><th scope="row">PneumoniaMNIST</th><td>83.81</td><td>84.78</td></tr>
+      <tr><th scope="row">BreastMNIST</th><td>77.56</td><td>77.56</td></tr>
+      <tr><th scope="row">ChestMNIST</th><td>74.44</td><td>77.26</td></tr>
+      <tr><th scope="row">OrganAMNIST</th><td>78.24</td><td>76.27</td></tr>
+      <tr><th scope="row">OrganCMNIST</th><td>75.60</td><td>74.66</td></tr>
+      <tr><th scope="row">DermaMNIST</th><td>71.97</td><td>71.97</td></tr>
+      <tr><th scope="row">PathMNIST</th><td>74.00</td><td>71.11</td></tr>
+      <tr><th scope="row">OrganSMNIST</th><td>60.45</td><td>59.18</td></tr>
+      <tr><th scope="row">OCTMNIST</th><td>55.80</td><td>57.00</td></tr>
+      <tr><th scope="row">TissueMNIST</th><td>55.43</td><td>55.48</td></tr>
+      <tr><th scope="row">RetinaMNIST</th><td>49.25</td><td>53.75</td></tr>
+      </tbody>
+    </table>
+  </div>
 </figure>
 
 <h2 id="meaning">What the results mean</h2>

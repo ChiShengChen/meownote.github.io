@@ -225,6 +225,25 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 1 數據 · 紗布被遮住時，哪個分數跌得更多？</strong>
+    <span>原表 1 按可見狀況分組。精確率看警報有多少是真的，召回率看真的紗布有多少被抓到。 <a href="https://doi.org/10.1007/s10439-022-03033-9">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="紗布被遮住時，哪個分數跌得更多？">
+    <table aria-label="紗布被遮住時，哪個分數跌得更多？">
+      <thead><tr><th scope="col">畫面狀況</th><th scope="col">影格數</th><th scope="col">精確率</th><th scope="col">召回率</th><th scope="col">mAP@0.5</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">清楚</th><td>248</td><td>0.996</td><td>0.996</td><td>0.999</td></tr>
+      <tr><th scope="row">部分沾血</th><td>461</td><td>0.965</td><td>0.970</td><td>0.987</td></tr>
+      <tr><th scope="row">沾血</th><td>431</td><td>0.890</td><td>0.849</td><td>0.880</td></tr>
+      <tr><th scope="row">位於角落</th><td>199</td><td>0.893</td><td>0.849</td><td>0.878</td></tr>
+      <tr><th scope="row">僅部分可見</th><td>175</td><td>0.683</td><td>0.457</td><td>0.468</td></tr>
+      <tr><th scope="row">模糊</th><td>236</td><td>0.883</td><td>0.733</td><td>0.785</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>推論快只是即時流程的一部分，影片讀取、標記和顯示也要時間。0.828 的敏感度還告訴我們，畫面中的可見紗布有一部分會漏掉。用時間軸回看漏報是否聚成整段，比單看每幀耗時更接近原來的用途。</p>
 

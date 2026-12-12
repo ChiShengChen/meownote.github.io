@@ -225,6 +225,24 @@
   </details>
 </figure>
 
+<figure class="science-chart paper-original paper-table" id="paper-original-table">
+  <figcaption><strong>原表 II 數據 · 五種模型的文字生成分數</strong>
+    <span>表 II 的平均分數。BLEU-1 衡量單詞重疊，Distinct-1 衡量不重複詞的比例。先看兩者，再回到生成句子。 <a href="https://arxiv.org/pdf/2508.21332#page=7">論文出處</a></span>
+  </figcaption>
+  <div class="paper-table-scroll" tabindex="0" role="region" aria-label="五種模型的文字生成分數">
+    <table aria-label="五種模型的文字生成分數">
+      <thead><tr><th scope="col">模型</th><th scope="col">困惑度</th><th scope="col">BLEU-1</th><th scope="col">Distinct-1</th><th scope="col">重複率</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Transformer</th><td>1.21</td><td>0.2895</td><td>1.000</td><td>0.109</td></tr>
+      <tr><th scope="row">MLP</th><td>1.65</td><td>0.2400</td><td>0.943</td><td>0.000</td></tr>
+      <tr><th scope="row">QKSAN</th><td>2.44</td><td>0.2800</td><td>0.838</td><td>0.000</td></tr>
+      <tr><th scope="row">QASA</th><td>1.85</td><td>0.2000</td><td>0.742</td><td>0.000</td></tr>
+      <tr><th scope="row">QRWKV</th><td>1.74</td><td>0.0948</td><td>1.000</td><td>0.012</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+
 <h2 id="meaning">結果怎麼理解</h2>
 <p>Distinct-1 達 1.000 代表這個輸出裡的單詞都不重複。它也可能發生在短句或詞序不通的句子。把同一批生成例子和幾個分數一起看，才好判斷模型改善的是詞彙覆蓋還是整體句子。</p>
 
