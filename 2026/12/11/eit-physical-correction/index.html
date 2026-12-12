@@ -200,19 +200,27 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>電阻抗斷層成像（EIT）是從外圈電極讀到的訊號，倒推裡面的導電率分布。重建圖看起來有清楚的輪廓時，我們還需要知道電極讀值能不能支持那個輪廓。</p>
+<p class="science-example">隔著一個不透明的容器，想知道裡面哪個地方比較導電，可以在邊緣送電流、量電壓的變化。有點像只站在操場外聽回聲猜場地裡放了什麼。電極數有限又有雜訊，因此好幾種內部分布都可能產生相似量測。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>D²PC-EIT 同時走兩條擴散路徑。一條把初步重建運送到精細重建，另一條用受控制的取樣從高斯雜訊出發。物理校正用可逆網路連接導電率和量測空間，讓重建還能回頭對照電極資料。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>電極量測</li><li>初步重建與雜訊的雙擴散路徑</li><li>物理校正對照量測</li><li>導電率重建</li></ol><figcaption>流程示意。物理校正用量測空間約束影像空間。</figcaption></figure>
+<p>這篇的一條生成路從初步重建出發，像先畫草圖再補細節。另一條從雜訊採樣，候選圖可以有不同的細節。物理校正透過可逆網路把候選結果對回量測，再往一致的方向修正。示意圖畫出資料流，論文的兩條路徑還各有自己的取樣器。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">電極量測</span></li><li><span class="science-step">從粗略重建出發</span><span class="science-step">從高斯雜訊出發</span></li><li><span class="science-step">對照量測做校正</span></li><li><span class="science-step">重建導電率</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>研究在實體仿體和人體量測上評估，摘要報告用 100 個取樣步達到 RMSE 3.93、PSNR 31.98 與 SSIM 0.98。比較涵蓋固定形狀和隨時間改變的導電率，也對照了 GAN、DDPM 和 Schrödinger Bridge 方法。</p>
+<p>拿摘要報告的三個數字來想。RMSE 3.93 看數值差多少，PSNR 31.98 把誤差換成與峰值相比的對數尺度，SSIM 0.98 著重結構像不像。100 個取樣步是重建程序的預算。畫面結構和讀數一致性各自有用，這些指標也不能直接換成診斷的正確率。</p>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這幾個分數回答不同的問題。SSIM 偏向圖像的結構相似，電極一致性則問圖像能否解釋觀測。初步重建提供了較有資訊的起點，量測校正則限制兩條路能把圖改成什麼樣。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/TMM.2026.3724748">Dual-diffusion with Physical Correction for EIT Image Reconstruction</a></cite><br>Z Wang, T Zhang, L Xie, X Zhang, CS Chen, X Chen, Q Wang · IEEE Transactions on Multimedia</p>
+
+<p class="source-detail">方法圖及文中數據依公開摘要整理。</p>
 
 <h2 id="related">延伸閱讀</h2>
 <ul>

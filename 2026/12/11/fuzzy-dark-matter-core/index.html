@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/fuzzy-dark-matter-core/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="模糊暗物質的模型裡，星系中心可以形成一個孤子核心。要是中央的黑洞持續吸積、引力變強，這團核心是原地維持，還是會跟著重新分布？">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/fuzzy-dark-matter-core/science-concept.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/fuzzy-dark-matter-core/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/fuzzy-dark-matter-core/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,24 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>模糊暗物質的模型裡，星系中心可以形成一個孤子核心。要是中央的黑洞持續吸積、引力變強，這團核心是原地維持，還是會跟著重新分布？</p>
+<p class="science-example">把模糊暗物質想成星系中心的一團波。把中心的引力井加深，波在中央能變得更集中，外層也會重新分配。這和把幾顆球往中間推不一樣，因為波還會干涉。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究把超大質量黑洞建模成質量隨時間增加的點源。數值解 Schrödinger–Newton 方程，追蹤暗物質場和自身重力在這個外加擾動下的變化，再從場的分布得到密度剖面。</p>
+<p>模型用薛丁格方程式演化波函數，用它自己的密度算重力，再把中央黑洞的引力加進來。模擬把初始黑洞質量固定，在同一組裡比較不同的吸積速率。引力讓分布收窄，波的空間變化同時限制它可以收得多緊。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">球對稱暗物質波</span></li><li><span class="science-step">黑洞的質量逐漸增加</span></li><li><span class="science-step">解重力下的波動</span></li><li><span class="science-step">比較核心和外圍密度</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>模擬中的密度峰往中心集中，核心尺寸縮小，中心密度升高。這兩個量一起描述壓縮：同一團核心的高密度區變窄，中央峰更高。</p>
+<p>原文圖 4 把同一重力耦合下，隨黑洞增重速度改變後的徑向剖面疊在一起。沒有吸積的一列接近初始平衡，吸積較強時內部峰收窄，部分外側出現波紋。下面用概念曲線把「核心更窄」畫出來；實際外側的干涉與參數依賴要回原文看。</p>
+
+<figure class="science-chart science-concept" id="science-concept">
+  <figcaption><strong>核心被往中心擠壓</strong><span>概念示意，依圖 4 的趨勢描繪。 <a href="https://doi.org/10.1088/1475-7516/2026/07/098">原論文</a></span></figcaption>
+  <img src="science-concept.png" width="1270" height="565" loading="lazy" alt="變窄的密度曲線在中心更高。">
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>只報中心密度可能看不出是哪種演化造成。半徑和中心密度都跟著變，才有一組可同時對照的預測。要和星系資料相比，黑洞的成長歷史與暗物質模型本身都要放進比較。</p>

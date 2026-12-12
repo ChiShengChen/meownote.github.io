@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="先教模型圈出腫瘤，再給它一批只有腦齡標籤的 MRI。如果舊影像已經不能拿來重播，下一次更新還能把原本的分割功能留下來嗎？">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/science-retention.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>先教模型圈出腫瘤，再給它一批只有腦齡標籤的 MRI。如果舊影像已經不能拿來重播，下一次更新還能把原本的分割功能留下來嗎？</p>
+<p class="science-example">想像共用一本影像讀圖手冊。找腫瘤需要在每一層切面標範圍，估腦齡只需回傳一個數字。一直重寫共用手冊可以讓新任務學得很快，舊讀法也可能跟著變。LoRA 讓兩項工作各留一份自己的補充頁，另加一張適合那個任務的答案表。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究讓 BraTS 腫瘤分割和 IXI 腦齡估計依序到來。預訓練的 3D MRI 骨幹保持固定，每個任務只訓練自己的 LoRA 低秩調整和輸出頭，每個任務的可訓練參數不到 0.1%。分割看 Dice 重疊分數，腦齡看平均絕對誤差（MAE）。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>3D 腦部 MRI</li><li>凍結的共用骨幹</li><li>各任務的 LoRA 與輸出頭</li><li>腫瘤分割或腦齡估計</li></ol><figcaption>共用的骨幹保持固定，各任務透過自己的 LoRA 與輸出頭產生預測。</figcaption></figure>
+<p>腫瘤分割要理解「哪裡是邊界」，因此特徵一路從編碼器經解碼器回到三維位置。原文表 3 裡，在那組放置位置的比較，只調編碼器的 Dice 為 0.19，同時調編碼器和解碼器是 0.50。Dice 是兩片腫瘤遮罩的重疊比例尺度，1 表示完全重疊。兩種架構的腦齡誤差相同，因為它用的是回傳一個數字的另一條路。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">腦部 MRI</span></li><li><span class="science-step">固定骨幹</span></li><li><span class="science-step">腫瘤分割 LoRA 與輸出頭</span><span class="science-step">腦齡估計 LoRA 與輸出頭</span></li><li><span class="science-step">腫瘤遮罩或年齡</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
-<p>全量微調的分割 Dice 在學第二個任務後從 0.80 掉到 0.16。只訓練線性輸出頭能維持 0.79 的 Dice，腦齡 MAE 卻是 1.45。LoRA 有 0.62 ± 0.07 的 Dice、0.16 ± 0.05 的腦齡 MAE，前一個任務的表現也維持不變。</p>
+<p>主實驗表 1 中，全量微調的分割 Dice 在學完腦齡後從 0.80 降到 0.16。線性探測的分割 Dice 由 0.79 到 0.78，LoRA 則維持 0.60。當比較改用少樣本數量的消融設定時，數字另列於表 4。</p>
+<p>在表 1 的同一比較裡，看每列學腦齡前後的分割成績。全量微調從 0.80 掉到 0.16，LoRA 維持 0.60。LoRA 的改動保持隔離，所以舊工作可以用原設定重跑；它起點也較低。表 1 和表 4 採用不同的比較設定。圖只取表 1；少樣本驗證也讓論文提醒，有些極低的腦齡誤差很可能反映過擬合。</p>
+
+<figure class="science-chart" id="science-retention">
+  <figcaption><strong>學腦齡前後的腫瘤分割 Dice</strong><span>表 1，32-shot，三個種子平均。每列比較學第二個任務前後。 <a href="https://arxiv.org/abs/2602.23533">原論文</a></span></figcaption>
+  <a class="science-image" href="science-retention.png" aria-label="開啟大圖"><img src="science-retention.png" width="957" height="706" loading="lazy" alt="全量微調 · 之前 0.80; 全量微調 · 之後 0.16; LoRA · 之前 0.60; LoRA · 之後 0.60"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">Dice（越高重疊越多）</th></tr></thead>
+      <tbody><tr><th scope="row">全量微調 · 之前</th><td>0.80</td></tr><tr><th scope="row">全量微調 · 之後</th><td>0.16</td></tr><tr><th scope="row">LoRA · 之前</th><td>0.60</td></tr><tr><th scope="row">LoRA · 之後</th><td>0.60</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>舊任務不退步，是因為它的骨幹、調整模組和輸出頭都沒被改到。這換來較有保障的任務保留，分割的最高分仍然是只學第一個任務時的全量微調。論文也發現 LoRA 會系統性低估腦齡，所以平均誤差之外還要看偏差方向。</p>

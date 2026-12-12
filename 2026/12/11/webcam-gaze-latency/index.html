@@ -86,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -200,9 +201,11 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>如果瀏覽器的眼動追蹤顯示 0 ms，先問這個計時到底從哪裡開始。論文要量的是相機畫面被擷取到注視座標被輸出的時間。這段時間會影響眼動資料能否和畫面上的刺激對齊。</p>
+<p class="science-example">想像你在網頁上玩追光點。光點已經往右，瀏覽器才收到你半拍前看向左邊的座標。紀錄上如果把這個座標當成「現在」的注視，就會把左邊的凝視配到右邊的刺激。延遲在這裡是資料標籤的問題，也會影響游標跟手的感覺。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>做法是替每一幀保留時間戳。能取得擷取時間就用 captureTime，否則用瀏覽器把影格交給呈現流程時的 presentationTime。對可改推論管線的 FaceMesh＋KRR，佇列能讓座標對回實際輸入的那一幀。對無法直接查看配對的 WebGazer，方法提供可驗證的下限。</p>
+<p>三支時鐘各有分工。相機提供來源幀的時間，眼動引擎完成時記錄輸出時間，畫面更新再標出游標什麼時候顯示。從同一張幀起算，才能分開「算出座標」和「把座標畫上螢幕」兩段延遲。瀏覽器不提供擷取時間時，呈現時間較晚，圖上標的就是下限。</p>
 
 <h3 id="three-times">把時間戳放到對的位置</h3>
 <p>眼動估計可以記下相機擷取來源影格 <var>t</var><sub>c</sub>、引擎送出凝視座標 <var>t</var><sub>e</sub>，以及前端更新游標後進入的下一個 <code>requestAnimationFrame</code> <var>t</var><sub>r</sub>。論文用前兩者的差量影格到結果的延遲。第三個時間戳讓我們估計到瀏覽器繪製前的延遲。若要量到螢幕真正發光的時間，還需要別的量測方法。</p>
@@ -237,6 +240,17 @@ async function measureFrame&lt;T&gt;(
 
 <h2 id="results">看到了什麼結果</h2>
 <p>把結果座標的輸出時間當影格來源時間，延遲自然接近零。改用來源影格後，同一台筆電的測試裡，FaceMesh＋KRR 的中位數下限為 22.0–22.8 ms，WebGazer 的中位數下限為 32.8–34.0 ms。四次測試都用 presentationTime。</p>
+<p>原論文表 1 的掃動光點任務裡，FaceMesh＋KRR 的推論 p95 是 27.0 ms，WebGazer 的下限是 52.0 ms。p95 是每 100 筆大約 95 筆能落在它以下的界線。比較這個數字還要翻同一張表的角度誤差和抖動欄，因為滑順的游標和低延遲是兩項不同的品質。</p>
+
+<figure class="science-chart" id="science-sweep">
+  <figcaption><strong>掃動光點任務的推論 p95</strong><span>表 1，同一位測試者。WebGazer 的數值是下限。 <a href="https://arxiv.org/abs/2608.11566">原論文</a></span></figcaption>
+  <a class="science-image" href="science-sweep.png" aria-label="開啟大圖"><img src="science-sweep.png" width="957" height="490" loading="lazy" alt="FaceMesh＋KRR 27.0; WebGazer（下限） 52.0"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">毫秒</th></tr></thead>
+      <tbody><tr><th scope="row">FaceMesh＋KRR</th><td>27.0</td></tr><tr><th scope="row">WebGazer（下限）</th><td>52.0</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h3 id="measurements">在同一台筆電上重新量</h3>
 <p>論文的四次測試來自同一位使用者、同一台筆電。全部都使用 <code>presentationTime</code>。FaceMesh+KRR 在兩個任務中的中位數是 22.0–22.8 ms，p95 是 26.8–27.0 ms。WebGazer 的中位數下限是 32.8–34.0 ms，p95 下限是 50.6–52.0 ms。若預算是 50 ms，後者光看下限就已超過。這組數字適合拿來重現量測方法的差異，跨裝置或跨使用者的比較還要做重複測試。<a href="https://arxiv.org/html/2608.11566#S4.SS2">論文結果與表 1</a></p>

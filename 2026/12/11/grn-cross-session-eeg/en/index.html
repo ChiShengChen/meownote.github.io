@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="The same person can return for a second motor-imagery session with EEG amplitudes that look different. Global response normalization (GRN) adjusts feature gains trial by trial. The study tests whether that helps cross-session classification.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/en/science-effect.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>The same person can return for a second motor-imagery session with EEG amplitudes that look different. Global response normalization (GRN) adjusts feature gains trial by trial. The study tests whether that helps cross-session classification.</p>
+<p class="science-example">Say the same sentence twice, once closer to a microphone. The second recording may be louder without anything about your words changing. EEG amplitudes also shift with session, contact, and state. GRN acts like an input-sensitive volume adjustment. Does it also help classification?</p>
 
 <h2 id="method">How the study works</h2>
 <p>The authors add GRN to CTNet and run paired experiments over five seeds on IV-2a and IV-2b. An affine control matches the 32 added parameters. They also replace the trial-dependent response with its training-set average to see how often decisions change.</p>
+<p>The paper replays decisions with one change. It first runs adaptive GRN, then replaces each trial-dependent response with a training-set average and reuses the same inputs. When the original classifier has a wide gap between its first and second choices, a small feature change may never cross the decision boundary.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">EEG across sessions</span></li><li><span class="science-step">CTNet features</span></li><li><span class="science-step">Adaptive or fixed gain</span></li><li><span class="science-step">Compare the same trials</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>On IV-2a, accuracy changed by +0.25 percentage points, with a 95% interval from −0.06 to +0.56. IV-2b changed by −0.02 points, also with an interval spanning zero. Using the average response changed just 28 of 12,960 and 13 of 14,200 decisions, respectively.</p>
+<p>Table I shows uncertainty for each training protocol. Strict IV-2a has an estimated gain of 0.25 percentage points, with an interval spanning zero. Switching to rotating validation moves the original baseline from 76.47% to 81.71%; the GRN estimate there is −0.31 points. Protocol changes can dominate the component being tested.</p>
+
+<figure class="science-chart" id="science-effect">
+  <figcaption><strong>GRN effects with 95% intervals</strong><span>Table I, paired estimates. The vertical line marks zero change. <a href="https://arxiv.org/abs/2611.39636">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-effect.png" aria-label="Open full-size figure"><img src="science-effect.png" width="957" height="706" loading="lazy" alt="IV-2a · strict 0.25; IV-2a · rotating -0.31; IV-2a · refit 0.06; IV-2b · strict -0.02"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Accuracy change (percentage points)</th><th scope="col">95% interval</th></tr></thead>
+      <tbody><tr><th scope="row">IV-2a · strict</th><td>0.25</td><td>-0.06 – 0.56</td></tr><tr><th scope="row">IV-2a · rotating</th><td>-0.31</td><td>-0.81 – 0.15</td></tr><tr><th scope="row">IV-2a · refit</th><td>0.06</td><td>-0.31 – 0.33</td></tr><tr><th scope="row">IV-2b · strict</th><td>-0.02</td><td>-0.21 – 0.15</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Here is a direct check on an adaptive component: fix the part that changes trial by trial, then count how often the final decisions move. They rarely did in this experiment. Changing the training and validation protocol moved scores more than the estimated GRN effect.</p>

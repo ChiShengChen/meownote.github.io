@@ -52,3 +52,128 @@
     transform: rotate(135deg);
   }
 }
+
+.post-body .science-example {
+  border-inline-start: 3px solid #008577;
+  margin-block: 1.4rem 1.8rem;
+  padding: .2rem 0 .2rem .9rem;
+}
+
+.post-body .science-flow,
+.post-body .science-chart {
+  background: var(--content-bg-color, #fff);
+  border: 1px solid #9cb0bf;
+  border-radius: .65rem;
+  box-sizing: border-box;
+  margin: 1.35rem 0 1.8rem;
+  padding: .85rem 1rem 1rem;
+}
+
+.science-flow figcaption,
+.science-chart figcaption {
+  color: inherit;
+  font-weight: 650;
+  line-height: 1.4;
+  margin: 0 0 .75rem;
+  text-align: start;
+}
+
+.science-chart figcaption span {
+  display: block;
+  font-size: .87rem;
+  font-weight: 400;
+  margin-top: .35rem;
+}
+
+.post-body .science-flow ol {
+  display: flex;
+  gap: 1.45rem;
+  list-style: none;
+  margin: .3rem 0 0;
+  padding: 0;
+}
+
+.post-body .science-flow li {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: .35rem;
+  justify-content: center;
+  min-width: 0;
+  position: relative;
+}
+
+.science-step {
+  align-content: center;
+  background: var(--card-bg-color, #ecf4f8);
+  border: 1px solid #9cb0bf;
+  border-radius: .35rem;
+  color: var(--text-color, #172b3b);
+  font-size: .86rem;
+  font-weight: 540;
+  line-height: 1.38;
+  min-height: 2.25rem;
+  overflow-wrap: anywhere;
+  padding: .38rem .5rem;
+  text-align: center;
+}
+
+.science-flow li + li::before {
+  border-right: 2px solid currentColor;
+  border-top: 2px solid currentColor;
+  content: '';
+  height: .45rem;
+  left: -.95rem;
+  position: absolute;
+  top: calc(50% - .225rem);
+  transform: rotate(45deg);
+  width: .45rem;
+}
+
+.post-body .science-chart img {
+  border-radius: .35rem;
+  display: block;
+  height: auto;
+  margin: 0;
+  width: 100%;
+}
+
+.science-image {
+  display: block;
+}
+
+.science-table summary {
+  cursor: pointer;
+  font-size: .88rem;
+  margin-top: .65rem;
+}
+
+.science-table table {
+  font-size: .83rem;
+  margin-block: .5rem 0;
+  width: 100%;
+}
+
+.science-table th,
+.science-table td {
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+@media (max-width: 640px) {
+  .post-body .science-flow ol {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .science-flow li + li::before {
+    left: calc(50% - .225rem);
+    top: -.85rem;
+    transform: rotate(135deg);
+  }
+
+  .post-body .science-flow,
+  .post-body .science-chart {
+    padding: .75rem;
+  }
+}

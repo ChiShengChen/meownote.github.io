@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="兩位憂鬱症患者接受相似刺激，改善程度可能很不同。這篇碩論想了解，治療前的腦波裡能不能先看出一些差異，而且兩種刺激方式都能測。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/science-validation.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>兩位憂鬱症患者接受相似刺激，改善程度可能很不同。這篇碩論想了解，治療前的腦波裡能不能先看出一些差異，而且兩種刺激方式都能測。</p>
+<p class="science-example">如果手上各有幾段典型的腦波，預測模型就像給新錄到的一段做配對：它的變化更接近先前哪一類人。原型學習的想法是把這個「典型」變成模型可算的代表點，也讓研究能比較不同特徵抽取方法。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>論文使用 129 位患者的 EEG，研究 rTMS 與 iTBS 療效分類。比較傳統、量子機器學習和深度模型。提出的 ACTSNet 把額前 EEG 做時間卷積和注意力，再用各類的代表性向量（prototype）做分類。</p>
+<p>碩論比較所用的 ACTSNet 與 TapNet。ACTSNet 用時間卷積抽取額前電極的局部型態，搭配注意力組成表徵，再用和類別原型的距離做預測。兩種刺激各做各的反應分類，因為每種介入的病例與標籤不同。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">前額 EEG 時間窗</span></li><li><span class="science-step">卷積與注意力表徵</span></li><li><span class="science-step">比較各類原型距離</span></li><li><span class="science-step">預測兩種刺激的反應</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>碩論表 4.3 在門診資料的驗證結果中，ACTSNet 的 rTMS 與 iTBS 準確率是 83.5% 與 93.6%，TapNet 為 76.3% 與 68.4%。同表也記錄了 ACTSNet 較短的訓練時間。</p>
+<p>表 4.3 的 30 人 rTMS 與 37 人 iTBS 門診資料中，ACTSNet 分別比 TapNet 高 7.2 和 25.2 個準確率百分點。這是驗證結果。把兩個任務擺一起，能看出在這批人改善大小不同；換成外部患者的問題留給後續期刊的跨資料集實驗。</p>
+
+<figure class="science-chart" id="science-validation">
+  <figcaption><strong>兩種刺激的門診驗證比較</strong><span>碩論表 4.3，rTMS 30 人，iTBS 37 人。 <a href="https://chishengchen.github.io/Thesis_library2.pdf">原論文</a></span></figcaption>
+  <a class="science-image" href="science-validation.png" aria-label="開啟大圖"><img src="science-validation.png" width="957" height="706" loading="lazy" alt="rTMS · TapNet 76.3; rTMS · ACTSNet 83.5; iTBS · TapNet 68.4; iTBS · ACTSNet 93.6"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">驗證準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">rTMS · TapNet</th><td>76.3</td></tr><tr><th scope="row">rTMS · ACTSNet</th><td>83.5</td></tr><tr><th scope="row">iTBS · TapNet</th><td>68.4</td></tr><tr><th scope="row">iTBS · ACTSNet</th><td>93.6</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>原型分類把問題變成這段腦波的表徵比較靠近哪類典型樣本。表 4.3 是門診資料上的驗證分數，下一個問題是把模型放到來自另一批患者的資料時，這種距離關係是否依舊。後續期刊文解說了跨資料集比較。</p>

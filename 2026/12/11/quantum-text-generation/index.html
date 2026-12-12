@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="語言模型可以少重複、用詞多樣，寫出的句子卻離目標很遠。這篇拿幾種量子與經典文字生成模型比較，想看每個分數究竟反映哪個表現。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/science-word-order.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>語言模型可以少重複、用詞多樣，寫出的句子卻離目標很遠。這篇拿幾種量子與經典文字生成模型比較，想看每個分數究竟反映哪個表現。</p>
+<p class="science-example">試著對照「雨滴落進池塘」和「池塘落進雨滴」。詞幾乎一樣，意思差很多。BLEU-1 看有多少單獨的詞對得上，無法檢查句子中間的語法與順序，所以還要看兩個詞一起出現和整句是否通順。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究用簡單句、短篇故事、量子片語、俳句和諺語來評估 Transformer、QKSAN、QRWKV 和 QASA 等模型。用困惑度、BLEU、詞彙多樣性和重複率，分別追蹤對語料的預測、與參考文字的重疊和輸出用字。</p>
+<p>實驗讓經典 Transformer、MLP 與幾種量子或量子啟發的序列模型在短句、故事、俳句等不同型態的資料上生成文字。困惑度是在已知前文時模型平均多意外，重複率量的是重複，Distinct-1 則數不同詞。用這群尺一起量，比只看一個總冠軍能解釋更多。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">輸入語料</span></li><li><span class="science-step">比較生成架構</span></li><li><span class="science-step">產生候選文字</span></li><li><span class="science-step">分開量選字與順序</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>經典 Transformer 的平均困惑度最低（1.21）、BLEU-1 最高（0.2895）。QKSAN 的 BLEU-1 為 0.2800，且報告的重複率為零。QRWKV 在部分任務的 Distinct-1 達 1.000。</p>
+<p>表 III 的短句最標準：QRWKV 的 BLEU-1 是 1.000，BLEU-2 是 0.000；Transformer 分別是 0.336、0.136。兩個分數的差異說明，命中詞和保留詞的鄰接順序能完全分開。這個小資料例子也不能代替一般開放寫作的比較。</p>
+
+<figure class="science-chart" id="science-word-order">
+  <figcaption><strong>短句：字詞命中與相鄰詞組命中</strong><span>表 III，短句資料。兩種 BLEU 各有自己的匹配單位。 <a href="https://arxiv.org/abs/2508.21332">原論文</a></span></figcaption>
+  <a class="science-image" href="science-word-order.png" aria-label="開啟大圖"><img src="science-word-order.png" width="957" height="706" loading="lazy" alt="QRWKV · BLEU-1 1.000; QRWKV · BLEU-2 0.000; Transformer · BLEU-1 0.336; Transformer · BLEU-2 0.136"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">BLEU 分數</th></tr></thead>
+      <tbody><tr><th scope="row">QRWKV · BLEU-1</th><td>1.000</td></tr><tr><th scope="row">QRWKV · BLEU-2</th><td>0.000</td></tr><tr><th scope="row">Transformer · BLEU-1</th><td>0.336</td></tr><tr><th scope="row">Transformer · BLEU-2</th><td>0.136</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>Distinct-1 達 1.000 代表這個輸出裡的單詞都不重複。它也可能發生在短句或詞序不通的句子。把同一批生成例子和幾個分數一起看，才好判斷模型改善的是詞彙覆蓋還是整體句子。</p>
+
+<p>如果生成一個字也不重複的四詞短句，Distinct-1 就是 1。模型哪怕把同一句話的四個詞打亂，也會得到一樣的分數。這就是為什麼表裡同時測詞彙多樣性和跟參考句重疊的片段。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2508.21332">Quantum-enhanced natural language generation: A multi-model framework with hybrid quantum-classical architectures</a></cite><br>CS Chen, EJ Kuo · arXiv 預印本</p>

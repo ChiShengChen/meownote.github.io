@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +200,19 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Supply-chain data comes with per-node histories and may also come with connections between nodes. This SupplyGraph study forecasts demand. The source of an improvement is worth untangling: the time window or the links in the graph?</p>
+<p class="science-example">A bakery can plan tomorrow’s stock from its own sales, or it can also ask if nearby stores ran out yesterday and what the supplier shipped. A graph model normally sends information along those connections. One experiment in this paper gives each node only a link to itself.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study compares MLP, GNN, and GCN models with a 7:2:1 train, validation, and test split and uses MAE and MSE. The single-node experiment builds windows from histories for 164 nodes. It uses an identity adjacency matrix, giving each node only a self-loop.</p>
+<p>The pipeline stacks histories from 164 nodes into windows. An identity adjacency matrix keeps each node’s input unchanged at the aggregation step. Subsequent fully connected layers can still learn complex transformations. The self-loop setup gives a comparison that uses the temporal inputs without passing messages across graph edges.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Node demand histories</span></li><li><span class="science-step">Stack into windows</span></li><li><span class="science-step">Aggregate self-loops</span></li><li><span class="science-step">Forecast demand by product</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The single-node experiments show how a model can learn nonlinear demand patterns from temporal data even with self-loops. The product-level results vary. In Table 1, for example, GNN test MSE on POP015K exceeds the MLP’s.</p>
+<p>For POP015K in Table 1, the MLP’s test MSE is 60.3381 and the GNN’s is 72.2665. Other products and tasks can rank differently. To ask whether the neighbors add value, compare actual supply links against self-loops with the same history window.</p>
 
 <h2 id="meaning">What the results mean</h2>
 <p>An identity adjacency matrix gives the graph layer no messages from other nodes. This experiment tells us about forecasting individual nodes from time features. To isolate the value of actual supply-chain links, I would keep the window fixed and compare those links against self-loops.</p>

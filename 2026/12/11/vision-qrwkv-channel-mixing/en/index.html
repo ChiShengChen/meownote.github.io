@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="RWKV separates information exchange across positions from mixing features within a position. Vision-QRWKV asks whether changing just the latter can help an image classifier see subtler distinctions.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/en/science-images.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>RWKV separates information exchange across positions from mixing features within a position. Vision-QRWKV asks whether changing just the latter can help an image classifier see subtler distinctions.</p>
+<p class="science-example">Imagine reading an image as a map. You can follow adjacent patches to trace a shadow, or stay on one patch and ask how brightness, edges, and texture go together. Vision-QRWKV changes that second step.</p>
 
 <h2 id="method">How the study works</h2>
 <p>A variational quantum circuit goes into RWKV’s channel mixing block. The study compares the resulting hybrid with the classical version on 14 datasets, including MedMNIST tasks, MNIST, and FashionMNIST.</p>
+<p>RWKV’s time mixing moves information between tokens. Channel mixing recombines the feature channels of a token. The study puts a quantum circuit into the channel mixer, keeping a similar backbone for the comparison. In image inputs the tokens come from different locations.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Image patches become tokens</span></li><li><span class="science-step">Exchange information across positions</span></li><li><span class="science-step">Circuit mixes features within a patch</span></li><li><span class="science-step">Compare across datasets</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The hybrid wins on a majority of datasets. The paper calls out subtle or noisy tasks such as ChestMNIST, RetinaMNIST, and BloodMNIST. The size of the gain varies with the dataset.</p>
+<p>In Table 1, RetinaMNIST goes from 49.25% to 53.75%, while PathMNIST moves from 74.00% to 71.11%. Of 14 datasets, eight improve, two tie, and four fall. A description of which images benefit captures more of the experiment than an overall average.</p>
+
+<figure class="science-chart" id="science-images">
+  <figcaption><strong>Two image datasets, different directions of change</strong><span>Table 1, paired comparison of classical and hybrid RWKV. <a href="https://arxiv.org/abs/2506.06633">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-images.png" aria-label="Open full-size figure"><img src="science-images.png" width="957" height="706" loading="lazy" alt="Retina · classical 49.25; Retina · hybrid 53.75; Path · classical 74.00; Path · hybrid 71.11"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Test accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">Retina · classical</th><td>49.25</td></tr><tr><th scope="row">Retina · hybrid</th><td>53.75</td></tr><tr><th scope="row">Path · classical</th><td>74.00</td></tr><tr><th scope="row">Path · hybrid</th><td>71.11</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Putting the circuit in channel mixing narrows the question to how existing features are combined. The dataset-by-dataset results show where that change helped within this vision architecture.</p>
+
+<p>One trap in the chart: classical RWKV scores higher on PathMNIST than RetinaMNIST, which may simply reflect different data and difficulty. Compare the two bars within a dataset first. Knowing that the changed block mixes features at one position gives you a more specific question about which textures benefited.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2506.06633">Vision-QRWKV: Exploring Quantum-Enhanced RWKV Models for Image Classification</a></cite><br>CS Chen · arXiv preprint</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/spd-eeg-geometry/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="把 EEG 各通道之間的共變異整理成一張矩陣，就看得到哪些通道一起變。問題是，這些對稱正定矩陣有自己的幾何，怎麼變成 Transformer 能吃的 token 會影響訓練。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/spd-eeg-geometry/science-embeddings.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/spd-eeg-geometry/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/spd-eeg-geometry/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>把 EEG 各通道之間的共變異整理成一張矩陣，就看得到哪些通道一起變。問題是，這些對稱正定矩陣有自己的幾何，怎麼變成 Transformer 能吃的 token 會影響訓練。</p>
+<p class="science-example">把 EEG 通道想成一群一起演奏的人。你可以記每個人的音量，也可以記哪兩個人常一起變大聲。共變異矩陣就是第二張表。這張表天然對稱，還要符合由真實訊號得到的數學限制，直接把每格當普通數字會忽略這層關係。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究把歐氏、Log-Euclidean 和 Bures–Wasserstein（BWSPD）嵌入放在同一套 Transformer 中比較。理論分析從矩陣的條件比出發，推導嵌入的梯度特性，再在動作想像、ERP 和 SSVEP 共 36 名受試者的資料上跑超過 1,500 次實驗。</p>
+<p>SPD 是對稱正定矩陣。對它用矩陣對數，像先換到一張適合做線性運算的地圖，再把值當 token。BWSPD 則用另一種方式表達矩陣距離。論文把嵌入函數換掉、Transformer 維持同一套設計，試著把分類頭和幾何表徵的影響分開。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">各通道 EEG</span></li><li><span class="science-step">視窗共變異矩陣</span></li><li><span class="science-step">Log-Euclidean</span><span class="science-step">BWSPD</span><span class="science-step">歐氏映射</span></li><li><span class="science-step">同一 Transformer 比較</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>理論推導給 BWSPD 較溫和的梯度條件上界。實驗中 Log-Euclidean 的分類表現最佳，BWSPD 維持競爭力。嵌入空間的批次正規化在 56 通道 ERP 資料上有明顯提升，移到 8 通道 SSVEP 效果很小。</p>
+<p>表 1 中，Log-Euclidean 在 BCI2a 的平均準確率是 95.37%，BWSPD 是 63.97%、直接歐氏表示是 54.15%。圖只畫這個同資料集、逐人測試平均的結果。另看 BCIcha，同樣三種的差距就較小。梯度條件的理論推導說的是訓練數值怎麼變，還要再和資料上的錯誤率配對。</p>
+
+<figure class="science-chart" id="science-embeddings">
+  <figcaption><strong>同一架構換幾何嵌入，BCI2a 的表現</strong><span>表 1，9 位受試者，逐人測試的平均。 <a href="https://arxiv.org/abs/2601.21521">原論文</a></span></figcaption>
+  <a class="science-image" href="science-embeddings.png" aria-label="開啟大圖"><img src="science-embeddings.png" width="957" height="598" loading="lazy" alt="Log-Euclidean 95.37; BWSPD 63.97; 歐氏嵌入 54.15"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">平均準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">Log-Euclidean</th><td>95.37</td></tr><tr><th scope="row">BWSPD</th><td>63.97</td></tr><tr><th scope="row">歐氏嵌入</th><td>54.15</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>矩陣映射的梯度性質和最後的準確率各有用途。前者說明輸入矩陣的條件可能怎麼影響訓練，後者還跟資料和任務有關。讓各種嵌入共用一套架構，才比較能看出差別來自哪裡。</p>

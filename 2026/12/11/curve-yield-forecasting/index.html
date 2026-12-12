@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/curve-yield-forecasting/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="預測 Curve 流動池收益率，要先選一個問題：數值有多接近，還是升降有沒有猜對？這篇把兩者一起放進基準，檢查哪種模型擅長哪一項。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/curve-yield-forecasting/science-direction.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/curve-yield-forecasting/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/curve-yield-forecasting/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>預測 Curve 流動池收益率，要先選一個問題：數值有多接近，還是升降有沒有猜對？這篇把兩者一起放進基準，檢查哪種模型擅長哪一項。</p>
+<p class="science-example">兩個人預測氣溫，一個常常差半度，另一個差一度，但是第二個更容易知道明天會不會降溫。數值準和方向準是兩種技能，流動池收益也可以照這兩種方式出題。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究用 28 個 Curve 池的一年歷史，比較 XGBoost、隨機森林、LSTM、Transformer 和兩個量子模型。用 MAE、RMSE 和方向準確率衡量測試結果，分別看典型誤差、大誤差以及變動方向。</p>
+<p>論文把同一批池的歷史特徵按時間做 80% 與 20% 切分。隨機森林讓多棵樹平均結果，XGBoost 讓新樹逐步補前面留下的錯誤。線上策略另外有配置、摩擦成本和流動性；這個實驗只比較預測本身。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">流動池歷史特徵</span></li><li><span class="science-step">沿時間切分</span></li><li><span class="science-step">六個預測器</span></li><li><span class="science-step">比較數值和方向</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>隨機森林的 MAE 最低（1.77），方向準確率 71.36%。XGBoost 的方向準確率最高（71.57%），MAE 是 1.80。兩個量子模型方向準確率都低於 50%，誤差也較大。</p>
+<p>表 I 的 XGBoost 訓練方向準確率是 99.85%，測試降到 71.57%。隨機森林測試為 71.36%，訓練的 90.19% 則沒有那麼接近滿分。讀圖時先看同一模型自己的落差，可以理解為何不能用訓練結果選出對未來最有用的預測器。</p>
+
+<figure class="science-chart" id="science-direction">
+  <figcaption><strong>訓練合拍，測試還跟得上嗎？</strong><span>表 I，Curve 流動池的平均。測試資料按時間留在後方。 <a href="https://arxiv.org/abs/2508.02685">原論文</a></span></figcaption>
+  <a class="science-image" href="science-direction.png" aria-label="開啟大圖"><img src="science-direction.png" width="957" height="706" loading="lazy" alt="隨機森林 · 訓練 90.19; 隨機森林 · 測試 71.36; XGBoost · 訓練 99.85; XGBoost · 測試 71.57"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">方向判對率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">隨機森林 · 訓練</th><td>90.19</td></tr><tr><th scope="row">隨機森林 · 測試</th><td>71.36</td></tr><tr><th scope="row">XGBoost · 訓練</th><td>99.85</td></tr><tr><th scope="row">XGBoost · 測試</th><td>71.57</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>MAE 和方向的冠軍剛好是不同模型，顯示事先定義任務很重要。這裡的證據是這批池與這段資料上的預測比較。若接到後續分配決策，還需另外衡量成本和實際收益。</p>
+
+<p>拿 4 到 5 的假想例子來試。預測值 3 和 7 跟實際的 5 都差 2，前者卻猜成下降，後者猜成上升。同一筆資料就能看出兩種評分在問不同的問題。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2508.02685">Benchmarking classical and quantum models for DeFi yield prediction on Curve Finance</a></cite><br>CS Chen, AHW Tsai · arXiv 預印本</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="同一張圖和看它時錄到的腦波，原始格式差非常多。這篇想讓兩者在共同表徵裡能配對，並試驗量子編碼器是否能參與這個過程。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/science-shortlist.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>同一張圖和看它時錄到的腦波，原始格式差非常多。這篇想讓兩者在共同表徵裡能配對，並試驗量子編碼器是否能參與這個過程。</p>
+<p class="science-example">想像把 200 張圖攤在桌上，朋友只能從你當時的腦波給一張線索卡。他不需要畫出那張圖，只要把那些線索和候選圖逐一比。這裡的量子編碼器是一個轉換線索的步驟，兩側之後仍然要能用同一把尺比距離。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>一側接收 EEG 時間訊號，一側處理影像。對比目標拉近同一試次的腦波和影像表徵，也讓不配對的表示分開。研究把量子編碼器放進這個既有訓練流程，再用跨模態表徵的表現檢查。</p>
+<p>原文圖 2 用影像和 EEG 兩路編碼。在 200 類零樣本分類的比較裡，EEG 側有量子時空卷積 QSTConv、QNervFormer，以及兩者各加圖注意力的版本。圖注意力能讓 EEG 通道的資訊依學到的關聯聚合，然後再把 EEG 與圖像向量打分。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">同次 EEG 與圖片</span></li><li><span class="science-step">EEG → 量子編碼器</span><span class="science-step">圖像 → 影像編碼器</span></li><li><span class="science-step">向量相似度</span></li><li><span class="science-step">從 200 張候選選前幾名</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
-<p>會議論文報告量子編碼器可在這個流程中學到可用的對齊表徵，並改善其對照的對比學習表現。結果回答的是能否把 EEG 和圖像放進同一個匹配空間。</p>
+<p>原文在 ThingsEEG 的 200 類辨識比較四個量子編碼器。QNervFormer-GA 的平均 top-1 與 top-5 分數最高。這組表格比較的是量子版之間的編碼器及圖注意力設計。</p>
+<p>原文表 I 和 II 的十位受試者平均，QSTConv 的 top-1、top-5 分別是 3.5% 和 13.7%。QNervFormer-GA 為 5.2% 和 20.3%。QNervFormer 不加 GA 也有 5.1% 與 20.2%。在同一族量子模型的這組結果裡，編碼器系列的差別比加 GA 的差別大。</p>
+
+<figure class="science-chart" id="science-shortlist">
+  <figcaption><strong>量子 EEG 編碼器的圖像配對</strong><span>原文表 II，200 選一，10 位受試者平均。 <a href="https://doi.org/10.1109/ICASSP49660.2025.10889504">原論文</a></span></figcaption>
+  <a class="science-image" href="science-shortlist.png" aria-label="開啟大圖"><img src="science-shortlist.png" width="957" height="706" loading="lazy" alt="QSTConv 13.7; QSTConv-GA 16.8; QNervFormer 20.2; QNervFormer-GA 20.3"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">前五名準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">QSTConv</th><td>13.7</td></tr><tr><th scope="row">QSTConv-GA</th><td>16.8</td></tr><tr><th scope="row">QNervFormer</th><td>20.2</td></tr><tr><th scope="row">QNervFormer-GA</th><td>20.3</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>把編碼器換掉時，配對資料、候選數和訓練目標都會影響分數。若要把改善精確歸到量子元件，可以用相同資料與訓練設定，試一個容量接近的經典編碼器。</p>

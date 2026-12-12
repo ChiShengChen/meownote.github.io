@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="The tabletop can occupy more of a food photo than the dish does, yet give few clues about what it is. HERBS aims to keep visual cues at several scales and suppress irrelevant background.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/en/science-top.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>The tabletop can occupy more of a food photo than the dish does, yet give few clues about what it is. HERBS aims to keep visual cues at several scales and suppress irrelevant background.</p>
+<p class="science-example">A steamed bun might sit on a red plastic plate. A classifier that learns to guess from the plate may change its answer on white dishes. HERBS tries to keep clues from the meal at several scales and reduce how much the table and plate dominate the features.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study uses its detail-preserving, background-suppressing network for fine-grained classification on CNFOOD-241. Grad-CAM and feature maps are compared with VGG16 and RepViT. Accuracy scores classification, while the visualizations explore which locations the model uses.</p>
+<p>Selecting regions of a feature map is like finding parts of a large image worth zooming into and joining evidence across scales. The heatmaps in Figure 4 compare where VGG16, RepViT, and HERBS attend. Read the highlighted regions alongside classification results, since a broad bright area is not a score on its own.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Food image</span></li><li><span class="science-step">Extract features at several scales</span></li><li><span class="science-step">Keep relevant regions</span></li><li><span class="science-step">Score the first guess and shortlist</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>Table 2 of the preprint gives 82.72% test top-1 and 97.19% top-5. In the examples, HERBS covers more of the food region. The high top-5 means the right answer often makes the shortlist even when the first guess is wrong.</p>
+<p>Table 2 reports top-1 and top-5 on the same test split. HERBS gives 82.72% and 97.19%; the ResVMamba row gives 81.70% and 96.83%. The 1.02-point top-1 difference comes from one split of the dataset, making it easier to separate the model comparison from changes to the test images.</p>
+
+<figure class="science-chart" id="science-top">
+  <figcaption><strong>First guess and shortlist for the same dishes</strong><span>Preprint Table 2, same CNFOOD-241 test split. <a href="https://www.preprints.org/manuscript/202410.2080/v1">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-top.png" aria-label="Open full-size figure"><img src="science-top.png" width="957" height="706" loading="lazy" alt="ResVMamba · top-1 81.70; HERBS · top-1 82.72; ResVMamba · top-5 96.83; HERBS · top-5 97.19"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Test accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">ResVMamba · top-1</th><td>81.70</td></tr><tr><th scope="row">HERBS · top-1</th><td>82.72</td></tr><tr><th scope="row">ResVMamba · top-5</th><td>96.83</td></tr><tr><th scope="row">HERBS · top-5</th><td>97.19</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>A label shortlist can help with a food log. Portion size and ingredients hidden from view are separate prediction targets. Keeping the tasks apart tells us what the food-name score can help with.</p>
+
+<p>To check reliance on plate color, photograph the same bun against two backgrounds from the same angle and compare predictions. A heatmap suggests where to look. The paired images let you probe the background change directly.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://www.preprints.org/manuscript/202410.2080/v1">Food classification for dietary support using fine-grained visual recognition with the HERBS Network</a></cite><br>CS Chen, YH Yang, GY Chen, SH Chang · Preprints preprint</p>

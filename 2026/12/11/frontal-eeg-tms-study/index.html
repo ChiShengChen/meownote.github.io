@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/frontal-eeg-tms-study/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="治療前的一段前額 EEG，能不能分辨哪些重度憂鬱症患者會對 rTMS 或 iTBS 有反應？這篇把「能預測」與「換一批患者還能預測」分開來做。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/frontal-eeg-tms-study/science-cohorts.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/frontal-eeg-tms-study/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/frontal-eeg-tms-study/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>治療前的一段前額 EEG，能不能分辨哪些重度憂鬱症患者會對 rTMS 或 iTBS 有反應？這篇把「能預測」與「換一批患者還能預測」分開來做。</p>
+<p class="science-example">假設雨傘店每天都猜「今天會下雨」。如果你只在雨季測它，準確率可能高，各種晴雨預報能力卻還不知道。治療反應也有類似問題：反應者和非反應者比例不同，單一準確率容易被較大的一群主導。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究在兩個資料集共 163 人，萃取前額 theta 與描述趨勢、穩定度、複雜度的非線性特徵。療效定義為憂鬱症狀改善至少 50%。比較 theta 的邏輯斯迴歸、混合特徵的 SVM，以及隨機森林等模型。</p>
+<p>前額 EEG 先抽取不同頻帶的線性特徵，也從時間變化算穩定性和複雜度。隨機森林讓多棵依不同樣本訓練的樹投票。圖把同一個演算法在臨床試驗資料和門診各自評估的結果放一起，兩邊人群與資料流程都可能不同。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">治療前前額 EEG</span></li><li><span class="science-step">頻帶和非線性特徵</span></li><li><span class="science-step">預測是否反應</span></li><li><span class="science-step">跨資料來源檢查</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>結合特徵的 SVM 準確率優於只用 theta 的模型。把 RCT 訓練出的 SVM 直接拿到門診資料，準確率顯著下降。論文報告隨機森林在比較中的 rTMS 和 iTBS 準確率為 83.3% 與 88.9%。</p>
+<p>表 4A 的隨機森林在 rTMS 準確率 83.3%，對反應者的敏感度 60.0%，對非反應者的特異度 100%。同一個總分下面有兩種錯誤的分布。這也是跨資料集和看敏感度、特異度很重要的原因：要知道錯誤落到哪一群，以及換到不同來源時那個分布還在不在。</p>
+
+<figure class="science-chart" id="science-cohorts">
+  <figcaption><strong>隨機森林在兩個資料來源的準確率</strong><span>表 4A 和 5A，各資料來源內的選定特徵比較。 <a href="https://doi.org/10.1016/j.jad.2023.08.059">原論文</a></span></figcaption>
+  <a class="science-image" href="science-cohorts.png" aria-label="開啟大圖"><img src="science-cohorts.png" width="957" height="706" loading="lazy" alt="rTMS · 臨床試驗 83.3; rTMS · 門診 76.9; iTBS · 臨床試驗 88.9; iTBS · 門診 81.8"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">rTMS · 臨床試驗</th><td>83.3</td></tr><tr><th scope="row">rTMS · 門診</th><td>76.9</td></tr><tr><th scope="row">iTBS · 臨床試驗</th><td>88.9</td></tr><tr><th scope="row">iTBS · 門診</th><td>81.8</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>前額 EEG 有預測訊號，資料來源也會改變分數。單一資料集上的準確率看不到轉移落差，所以這篇的跨資料集比較，和哪個模型分數最高一樣重要。</p>

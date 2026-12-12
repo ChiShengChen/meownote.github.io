@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="預測下一個十分鐘的簡訊流入量，歷史窗拉長就會比較準嗎？這篇把窗長本身當成實驗變數，讓同一批模型從不同長度的歷史開始猜。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/science-windows.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>預測下一個十分鐘的簡訊流入量，歷史窗拉長就會比較準嗎？這篇把窗長本身當成實驗變數，讓同一批模型從不同長度的歷史開始猜。</p>
+<p class="science-example">預測下一班車會不會塞滿，只看上一班車可能太短，看十小時前的班次也不一定有用。簡訊流量的輸入窗是相似的問題：更久的歷史帶來更多線索，也把不相干時段一起帶進來。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究只用米蘭通訊資料內各網格的 SMS-in，設定 4、8、12、16、32、64 格窗口，下一格目標始終相同。比較傳統 LSTM、QLSTM、QASA、QRWKV、QFWP，共五種序列架構。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>網格的簡訊流入量</li><li>4 至 64 格歷史窗</li><li>各序列模型</li><li>預測下一個十分鐘</li></ol><figcaption>逐一改變模型看到的歷史長度。每個模型都預測同一個十分鐘的流入量。</figcaption></figure>
+<p>研究讓所有模型預測同一格的下一個十分鐘，唯一改動之一是往回看幾格。LSTM 用門控制記憶，注意力挑選時間位置，快速權重模型會把歷史寫進短期參數。方法圖的四步相同，圖上的分岔來自每種模型記住歷史的方式。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">同一網格流量</span></li><li><span class="science-step">選擇歷史窗長</span></li><li><span class="science-step">五類序列架構</span></li><li><span class="science-step">預測下一個十分鐘</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>不同架構對歷史長度的反應不一樣。論文發現量子模組的效果取決於窗長和架構設計，沒有一個窗長可以替所有架構保證同樣的比較結果。</p>
+<p>表 II 讓人看到短窗和長窗的比較。LSTM 的 MAE 從 4 格的 1.0316 變到 64 格的 1.0939。QASA 從 1.1613 到 1.4035。QLSTM 的長窗 MAE 略低於 LSTM，但表 III 的 MSE 則是 LSTM 較低。先選定自己要比較哪種誤差，再讀窗長的圖。</p>
+
+<figure class="science-chart" id="science-windows">
+  <figcaption><strong>同一目標，模型可看的歷史越長會怎樣？</strong><span>表 II，平均 MAE。每一格歷史為十分鐘。 <a href="https://doi.org/10.1109/GCWkshps68340.2025.11590888">原論文</a></span></figcaption>
+  <a class="science-image" href="science-windows.png" aria-label="開啟大圖"><img src="science-windows.png" width="957" height="706" loading="lazy" alt="LSTM · 4 格 1.0316; LSTM · 64 格 1.0939; QASA · 4 格 1.1613; QASA · 64 格 1.4035"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">平均絕對誤差（MAE）</th></tr></thead>
+      <tbody><tr><th scope="row">LSTM · 4 格</th><td>1.0316</td></tr><tr><th scope="row">LSTM · 64 格</th><td>1.0939</td></tr><tr><th scope="row">QASA · 4 格</th><td>1.1613</td></tr><tr><th scope="row">QASA · 64 格</th><td>1.4035</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>四格代表看到 40 分鐘，64 格代表看到超過十小時。較長的輸入能帶進更早的模式，也要求模型能挑出對下一格有用的資訊。把不同窗長的分數畫成曲線，會比只挑出各家最好一格更容易看出差別。</p>

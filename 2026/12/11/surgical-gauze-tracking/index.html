@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/surgical-gauze-tracking/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="微創手術影片一長，想回頭找紗布在哪一段出現，逐格找就很費工。這篇研究把問題拆成辨認畫面中的紗布，以及把辨認結果整理成能回看的時間軸。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/surgical-gauze-tracking/science-filter.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/surgical-gauze-tracking/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/surgical-gauze-tracking/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>微創手術影片一長，想回頭找紗布在哪一段出現，逐格找就很費工。這篇研究把問題拆成辨認畫面中的紗布，以及把辨認結果整理成能回看的時間軸。</p>
+<p class="science-example">如果你用影片剪輯器找一個短鏡頭，最有幫助的是剪輯器在時間軸上圈出十幾秒給你回看。手術紗布的研究做的是類似的事。相似顏色的組織和手術器械可能騙過單幀的偵測器，所以研究也去看一連串偵測是否合理。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究比較 YOLO 系列與不同骨幹的 Faster R-CNN，在人類手術影片逐格做物件偵測。辨識後再經過調節模組降低誤報。研究把紗布出現的區間排在時間軸上，和人工標註逐格對照。</p>
+<p>Faster R-CNN 先找畫面裡可能有物件的區塊，再判斷它是不是紗布，也要估出範圍。FPN 結合多個解析度的特徵，讓遠處的小塊紗布還有機會被看見。在時間軸上，調節模組可以移除短暫、孤立的警報，也有可能漏掉真的只出現一瞬間的紗布。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">手術影片</span></li><li><span class="science-step">逐格畫候選框</span></li><li><span class="science-step">檢查前後偵測</span></li><li><span class="science-step">回看時間軸</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>以 ResNet101-FPN 當骨幹的 Faster R-CNN 在比較中最佳。加上調節模組後，準確率是 0.94，F1 是 0.862。F1 把誤報與漏報一起考慮，補足多數畫面可能沒有紗布時，單看準確率的不足。</p>
+<p>外部影片測試表 4 很適合畫成取捨圖。未加調節時，每 100 個真的看得到紗布的影格約抓到 89 個；k = 30 時約抓到 85 個。同一設定下，發警報的影格裡確有紗布的比例從 81.2% 升到 87.6%。圖上的兩條線分別在問漏多少和報得有多準。</p>
+
+<figure class="science-chart" id="science-filter">
+  <figcaption><strong>時間軸過濾如何改變漏報與誤報</strong><span>表 4，外部影片測試。比較未調節 k=0 與 k=30。 <a href="https://doi.org/10.1007/s11517-025-03471-2">原論文</a></span></figcaption>
+  <a class="science-image" href="science-filter.png" aria-label="開啟大圖"><img src="science-filter.png" width="957" height="706" loading="lazy" alt="召回率 · k=0 89.3; 召回率 · k=30 84.8; 精確率 · k=0 81.2; 精確率 · k=30 87.6"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">百分比</th></tr></thead>
+      <tbody><tr><th scope="row">召回率 · k=0</th><td>89.3</td></tr><tr><th scope="row">召回率 · k=30</th><td>84.8</td></tr><tr><th scope="row">精確率 · k=0</th><td>81.2</td></tr><tr><th scope="row">精確率 · k=30</th><td>87.6</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>時間軸是「在哪幾秒值得回看」的線索。相同的逐格分數可能對應截然不同的體驗，例如零星插錯幀，或整段漏掉一次出現。能不能有用，還要看紗布進出畫面時的區間有沒有保留下來。</p>

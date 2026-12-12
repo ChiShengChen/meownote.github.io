@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="How much does attention help when tabular features go into a quantum circuit? This study compares simple fully connected circuits through fully quantum Transformers while counting parameters as well as scoring predictions.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/en/science-boston.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>How much does attention help when tabular features go into a quantum circuit? This study compares simple fully connected circuits through fully quantum Transformers while counting parameters as well as scoring predictions.</p>
+<p class="science-example">Choosing an architecture is like choosing a toolbox. A bigger box can hold more tools. The comparison is about which extra tools you actually use. This paper tests circuit layouts on tabular data and compares how much model they buy with a given budget.</p>
 
 <h2 id="method">How the study works</h2>
 <p>Across five classification and regression benchmarks, the team compares fully connected, residual, hybrid Transformer, and fully quantum Transformer circuits. Some fully connected layouts already mix features across blocks. That gives the study a way to ask how much explicit attention adds.</p>
+<p>Each row of a table is encoded into circuit inputs. Fully connected circuits mix features through cross-block connections, and explicit attention adds a data-dependent way to decide which positions influence each other. R² measures error relative to predicting the mean. Values nearer one indicate more variance explained.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Table columns</span></li><li><span class="science-step">Encode circuit inputs</span></li><li><span class="science-step">Fully connected / residual</span><span class="science-step">Hybrid / fully quantum attention</span></li><li><span class="science-step">Compare scores and parameters</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The fully connected circuits retain about 90–96% of attention-based R² with 40–50% fewer parameters. On Boston Housing, three seeds give mean R² of 0.829 versus 0.753 for an equal-capacity MLP. LayerNorm also helps classification in the fully quantum Transformer.</p>
+<p>In Table II, Boston Housing gives R² of 0.829 to FC-VQC and 0.753 to the compact MLP, while a larger CatBoost reaches 0.862. Winning a parameter-matched comparison and leading all models are different outcomes. On Concrete, the same FC-VQC is at 0.774 versus 0.867 for the compact MLP.</p>
+
+<figure class="science-chart" id="science-boston">
+  <figcaption><strong>Models on the same Boston Housing data</strong><span>Table II, three-seed averages. CatBoost uses a larger parameter budget. <a href="https://arxiv.org/abs/2604.23931">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-boston.png" aria-label="Open full-size figure"><img src="science-boston.png" width="957" height="598" loading="lazy" alt="Compact MLP 0.753; FC-VQC 0.829; CatBoost 0.862"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">R² (higher is better)</th></tr></thead>
+      <tbody><tr><th scope="row">Compact MLP</th><td>0.753</td></tr><tr><th scope="row">FC-VQC</th><td>0.829</td></tr><tr><th scope="row">CatBoost</th><td>0.862</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The value of attention depends on how much feature mixing the simpler circuit already does. That makes its connectivity an important part of the baseline. The study measures an accuracy–parameter trade-off on five tabular benchmarks. Runtime is a separate comparison.</p>

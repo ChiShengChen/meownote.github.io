@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/yolov5-surgical-gauze/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Gauze may appear for only a few seconds in a surgical video. A model has to spot it in the frame and be fast enough to feed a tracking pipeline. This paper measures both with YOLOv5x6 on laparoscopic video.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/yolov5-surgical-gauze/en/science-visibility.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/yolov5-surgical-gauze/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/yolov5-surgical-gauze/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Gauze may appear for only a few seconds in a surgical video. A model has to spot it in the frame and be fast enough to feed a tracking pipeline. This paper measures both with YOLOv5x6 on laparoscopic video.</p>
+<p class="science-example">If a white corner barely appears at the edge of a frame, a human may need a few seconds of video to recognize it. A single-image detector can miss it entirely. This paper is best read by putting the aggregate score next to the scenes where the model struggles.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The team trains on laparoscopic frames and evaluates positive predictive value, sensitivity, and mean average precision (mAP) on the test set. A marking and filtering stage turns detections into an appearance timeline that can be checked against human annotation.</p>
+<p>YOLO predicts both what an object is and where its box lies in a frame. The system records whether each frame contains a credible gauze box and makes a timeline. The reported 11.3 ms per image is model inference on the tested hardware. A video pipeline also has to decode, transfer, and display frames.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Laparoscopic frame</span></li><li><span class="science-step">YOLO predicts labels and boxes</span></li><li><span class="science-step">Mark gauze on the timeline</span></li><li><span class="science-step">Evaluate by visibility</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The test positive predictive value was 0.920, sensitivity 0.828, and mAP 0.881. Inference took 11.3 ms per image, and the mean accuracy after marking and filtering was 0.899. The first set describes image detection, and the last score describes the filtered process.</p>
+<p>Table 1 breaks down the conditions. Recall is 99.6% for clean gauze, 73.3% for blurred gauze, and 45.7% for minimally visible gauze. In the last group the detector misses around half of the visible frames. That can change how much footage a person needs to review around a timeline marker.</p>
+
+<figure class="science-chart" id="science-visibility">
+  <figcaption><strong>How often is hard-to-see gauze detected?</strong><span>Table 1, held-out frames grouped by visibility. <a href="https://doi.org/10.1007/s10439-022-03033-9">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-visibility.png" aria-label="Open full-size figure"><img src="science-visibility.png" width="957" height="706" loading="lazy" alt="Clear 99.6; Partially bloody 97.0; Blurred 73.3; Minimally visible 45.7"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Recall (%)</th></tr></thead>
+      <tbody><tr><th scope="row">Clear</th><td>99.6</td></tr><tr><th scope="row">Partially bloody</th><td>97.0</td></tr><tr><th scope="row">Blurred</th><td>73.3</td></tr><tr><th scope="row">Minimally visible</th><td>45.7</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Inference time covers one stage of a live pipeline. Reading video, marking, and displaying also take time. Sensitivity of 0.828 also tells us some visible gauze was missed. For reviewing footage, it helps to see whether those misses span an entire interval.</p>

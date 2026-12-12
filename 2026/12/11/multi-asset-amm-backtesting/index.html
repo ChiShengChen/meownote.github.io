@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/multi-asset-amm-backtesting/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="如果把同一組自動做市策略放進多種資產和模型，哪個冠軍會比較穩？這篇把單一模型的排名，和某類模型平均的表現分開。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/multi-asset-amm-backtesting/science-risk.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/multi-asset-amm-backtesting/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/multi-asset-amm-backtesting/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>如果把同一組自動做市策略放進多種資產和模型，哪個冠軍會比較穩？這篇把單一模型的排名，和某類模型平均的表現分開。</p>
+<p class="science-example">看滑雪成績，可以問哪位選手最快，也可以問哪支隊伍整隊平均最好。把單個模型的回測和整種架構的平均放在一起，也會遇到這兩層。一次跑得最好的策略可能帶動組平均，但兩種排名可以不同。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>回測比較十個模型，包含隨機森林、梯度提升、邏輯斯迴歸、Transformer、純量子和混合量子模型。把模型輸出接到同類 AMM 策略後，分別統計平均報酬與 Sharpe，也看單個模型的分數。</p>
+<p>研究把歷史價格與配置決策放進回測，比較傳統、純量子、混合等不同模型族。報酬反映期末增加多少，Sharpe 也會把中途的報酬波動納入。同樣期末報酬，如果走得更顛簸，風險調整後的分數可能較低。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">資產歷史資料</span></li><li><span class="science-step">不同模型做預測</span></li><li><span class="science-step">同類配置規則回測</span></li><li><span class="science-step">比較個別與組別平均</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>混合組平均報酬 11.2%、平均 Sharpe 1.42，經典組是 9.8%、1.47。QASA Sequence 個別達到 13.99% 和 1.76。換句話說，報酬領先的組別與 Sharpe 領先的組別不同。</p>
+<p>表 II 的混合組平均波動為 11.0%，經典組是 13.3%，純量子組 17.1%。這些是各模型結果的摘要，平均 Sharpe 不是拿平均報酬和平均波動再算一次。正確讀法是先看每個模型對應的報酬與波動，再看表裡如何摘要它們。</p>
+
+<figure class="science-chart" id="science-risk">
+  <figcaption><strong>比較模型族的平均波動</strong><span>表 II，各模型族的回測摘要。 <a href="https://arxiv.org/abs/2510.15903">原論文</a></span></figcaption>
+  <a class="science-image" href="science-risk.png" aria-label="開啟大圖"><img src="science-risk.png" width="957" height="598" loading="lazy" alt="混合量子 11.0; 經典機器學習 13.3; 純量子 17.1"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">平均波動（%）</th></tr></thead>
+      <tbody><tr><th scope="row">混合量子</th><td>11.0</td></tr><tr><th scope="row">經典機器學習</th><td>13.3</td></tr><tr><th scope="row">純量子</th><td>17.1</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>一個混合模型可以拿到最佳 Sharpe，整個混合組的平均仍然略低。把這兩層結果分開，才知道論文確認的是一個有趣的單模型個案，還是整類方法在這組回測都佔優勢。</p>

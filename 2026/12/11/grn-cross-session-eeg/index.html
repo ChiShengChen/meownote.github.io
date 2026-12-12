@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="同一人今天做運動想像和下次回來做，腦波振幅可能不同。GRN 讓模型按每個試次的特徵強度調整增益，研究想知道這個機制能不能改善跨次量測分類。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/science-effect.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/grn-cross-session-eeg/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>同一人今天做運動想像和下次回來做，腦波振幅可能不同。GRN 讓模型按每個試次的特徵強度調整增益，研究想知道這個機制能不能改善跨次量測分類。</p>
+<p class="science-example">你說同一句話，今天離麥克風近一點，音量可能就不一樣。每次錄腦波也會變，因為戴法、接觸與狀態都會影響振幅。GRN 像依每次錄音自動調整音量。比較的重點是調完有沒有讓分類結果一起變好。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究把 GRN 加進 CTNet，用五組配對種子跑 IV-2a 和 IV-2b。另設同樣多 32 個參數的仿射對照，並用訓練集的平均反應取代逐試次調整，看預測實際有多少變動。</p>
+<p>這篇做了一個很具體的重播實驗。先用會依輸入變化的 GRN 做預測，再把調整量換成訓練集的平均值，用同一批資料再跑一次。若分類器原本很肯定，特徵做小幅改動也可能沒有跨過兩類的界線。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">不同次 EEG</span></li><li><span class="science-step">CTNet 抽特徵</span></li><li><span class="science-step">動態或固定增益</span></li><li><span class="science-step">用相同試次比較</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>IV-2a 準確率改變 +0.25 個百分點，95% 區間為 −0.06 到 +0.56。IV-2b 改變 −0.02 個百分點，區間也涵蓋零。換成平均反應後，兩組資料分別只有 28/12,960 和 13/14,200 次判斷改變。</p>
+<p>表 I 用信賴區間顯示每種訓練流程加 GRN 後的效果。嚴格 IV-2a 估計 +0.25 個百分點，但區間跨零。把驗證方式換成 rotating，原版分數從 76.47% 變 81.71%，GRN 的估計差則只有 −0.31 個百分點。要能比較小模組，比較規則得先固定。</p>
+
+<figure class="science-chart" id="science-effect">
+  <figcaption><strong>加入 GRN 的效果與 95% 區間</strong><span>表 I，配對估計。垂直線是零差異。 <a href="https://arxiv.org/abs/2611.39636">原論文</a></span></figcaption>
+  <a class="science-image" href="science-effect.png" aria-label="開啟大圖"><img src="science-effect.png" width="957" height="706" loading="lazy" alt="IV-2a · strict 0.25; IV-2a · rotating -0.31; IV-2a · refit 0.06; IV-2b · strict -0.02"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">準確率差（百分點）</th><th scope="col">95% 區間</th></tr></thead>
+      <tbody><tr><th scope="row">IV-2a · strict</th><td>0.25</td><td>-0.06 – 0.56</td></tr><tr><th scope="row">IV-2a · rotating</th><td>-0.31</td><td>-0.81 – 0.15</td></tr><tr><th scope="row">IV-2a · refit</th><td>0.06</td><td>-0.31 – 0.33</td></tr><tr><th scope="row">IV-2b · strict</th><td>-0.02</td><td>-0.21 – 0.15</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>實驗給了一個很直接的檢查：固定機制裡真正會隨試次變動的部分，再看看分類決策變了多少。這裡改變的判斷很少，訓練與驗證流程造成的分數變動也大於 GRN 的估計效果。</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Labeled EEG can be scarce, so a generator can supply extra examples. But if we already know something about the spectrum of each class, why make the generator start from pure noise?">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/en/science-separation.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Labeled EEG can be scarce, so a generator can supply extra examples. But if we already know something about the spectrum of each class, why make the generator start from pure noise?</p>
+<p class="science-example">If you are learning to draw a cat, it helps to start from a rough cat outline rather than scribbles. Generating EEG features has a similar choice. A few known examples can give each class a starting population, and then you can test whether learning to move that population adds anything.</p>
 
 <h2 id="method">How the study works</h2>
 <p>CQFM uses a 306-parameter circuit conditioned on flow time and class. It starts with samples from a class prior and moves them toward the target distribution. A nonnegative spectral representation avoids state tomography at readout. The study trains a classifier on synthetic samples and tests on real data.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Class-conditional spectral prior</li><li>Circuit conditioned on time and class</li><li>Synthetic EEG representations</li><li>Classification on real EEG</li></ol><figcaption>Train a classifier on synthetic data and check whether it improves on real signals.</figcaption></figure>
+<p>The method first projects multichannel signals into components useful for motor-imagery distinctions and builds a nonnegative spectral representation. The conditional flow starts with samples from the class prior and reshapes them over time. Train on the synthetic examples and test on real ones to see whether the useful distinctions carried through.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Multichannel EEG</span></li><li><span class="science-step">Class spectral prior</span></li><li><span class="science-step">Conditional flow reshapes it</span></li><li><span class="science-step">Score classification on real EEG</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>On BCI IV-2a, starting from a class prior beat noise-starting QuDDPM by 5.1 accuracy points. A simple class Gaussian matched CQFM in that setting. When the prior came from other subjects, the learned flow regained 7.2 points and helped all nine subjects.</p>
+<p>Classes are more crowded in a transferred prior from other people. Scaling separation by within-class variation gives 2.95 for real data, 1.37 for that prior, and 2.22 after CQFM. This helps explain why augmentation contributes there: it restores some of the distance a classifier can use.</p>
+
+<figure class="science-chart" id="science-separation">
+  <figcaption><strong>How much class separation survives a transferred prior?</strong><span>Paper’s class-geometry comparison for a transferred prior, N=25. <a href="https://arxiv.org/abs/2609.14019">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-separation.png" aria-label="Open full-size figure"><img src="science-separation.png" width="957" height="706" loading="lazy" alt="Real data 2.95; Transferred prior 1.37; Classical flow matching 1.62; CQFM 2.22"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Separation / within-class spread</th></tr></thead>
+      <tbody><tr><th scope="row">Real data</th><td>2.95</td></tr><tr><th scope="row">Transferred prior</th><td>1.37</td></tr><tr><th scope="row">Classical flow matching</th><td>1.62</td></tr><tr><th scope="row">CQFM</th><td>2.22</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The value of the generator depends on the quality of the prior. If the prior is already close, direct sampling supplies much of the benefit. When the prior shifts across people, learning how to move the distribution makes a measurable difference.</p>

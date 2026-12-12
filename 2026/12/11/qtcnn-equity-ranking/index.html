@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="一天需要替許多檔股票排序時，模型的工作是判斷誰相對靠前。這篇先把量子時間卷積模型（QTCNN）放進東京證交所的比較，問它能否提供較好的樣本外排名。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/science-ranking.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>一天需要替許多檔股票排序時，模型的工作是判斷誰相對靠前。這篇先把量子時間卷積模型（QTCNN）放進東京證交所的比較，問它能否提供較好的樣本外排名。</p>
+<p class="science-example">假設你幫一整組選手排名。即使今天大家跑得都慢，只要第一名確實比最後一名快，排序還是有用。橫斷面收益預測也是先問同一天誰相對高。後面的多空回測，才把這個順序翻譯成一條報酬線。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>經典時間編碼器從技術指標的序列抽取多尺度特徵，再交給量子卷積電路。研究依預測排名組成多空組合，以樣本外 Sharpe 衡量每單位報酬波動對應的平均報酬表現。</p>
+<p>時間卷積會拿同一檔股票的若干天資訊抽出變化的形狀，量子卷積再轉換壓縮後的向量。論文的對照包括拿掉糾纏的電路和以 MLP 替換的版本，所以不只能比較常見模型，還能探查一部分混合架構裡的改動。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">各股的歷史序列</span></li><li><span class="science-step">時間卷積抽特徵</span></li><li><span class="science-step">混合電路評分</span></li><li><span class="science-step">同日排序後回測</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>這次回測的 QTCNN Sharpe 為 0.538，比論文中最好的經典基準高約 72%。分數比較的是整套模型和組合規則跑出的結果，裡面同時包含經典編碼器和量子電路。</p>
+<p>表 6 的樣本外切分只有 22 個交易日。QTCNN 的 Sharpe 為 0.538，無糾纏版本 0.451，使用相同時間卷積的 MLP 版本 0.412，經典 Transformer 0.313。這組數字能比較這個短窗的排名和配置流程。後來的 500 日拆解是另一種樣本外測試，適合一起看。</p>
+
+<figure class="science-chart" id="science-ranking">
+  <figcaption><strong>短窗回測中的模型比較</strong><span>表 6，22 個樣本外交易日、五次實驗的平均。 <a href="https://arxiv.org/abs/2512.06630">原論文</a></span></figcaption>
+  <a class="science-image" href="science-ranking.png" aria-label="開啟大圖"><img src="science-ranking.png" width="957" height="706" loading="lazy" alt="QTCNN 0.538; 去掉糾纏 0.451; 時間卷積＋MLP 0.412; Transformer 0.313"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">樣本外 Sharpe</th></tr></thead>
+      <tbody><tr><th scope="row">QTCNN</th><td>0.538</td></tr><tr><th scope="row">去掉糾纏</th><td>0.451</td></tr><tr><th scope="row">時間卷積＋MLP</th><td>0.412</td></tr><tr><th scope="row">Transformer</th><td>0.313</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>如果要知道是哪一層有用，下一個實驗就要保留資料、編碼器和回測規則，單獨訓練、凍結或移除電路。這篇先建立整體模型的基準，後續文章解說了那組拆解實驗。</p>

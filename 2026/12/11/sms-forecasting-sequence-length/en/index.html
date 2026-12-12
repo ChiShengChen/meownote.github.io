@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Does a longer history improve your prediction of incoming SMS traffic over the next ten minutes? This study varies the history window so the same set of models can make forecasts with different amounts of context.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/en/science-windows.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/sms-forecasting-sequence-length/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Does a longer history improve your prediction of incoming SMS traffic over the next ten minutes? This study varies the history window so the same set of models can make forecasts with different amounts of context.</p>
+<p class="science-example">Predicting whether a bus will be full from the last bus alone may be shortsighted. Including buses from ten hours ago can also add irrelevant information. A history window for incoming SMS has the same problem: context and distraction grow together.</p>
 
 <h2 id="method">How the study works</h2>
 <p>Using only incoming SMS per grid cell in Milan, the study gives models 4, 8, 12, 16, 32, or 64 past intervals to predict the same next interval. It compares classical LSTM, QLSTM, QASA, QRWKV, and QFWP.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Incoming SMS by grid cell</li><li>4–64 history steps</li><li>Sequence model</li><li>Next 10-minute prediction</li></ol><figcaption>Each model sees a different length of history in each run and predicts the same next 10-minute interval.</figcaption></figure>
+<p>Every model predicts the same next ten-minute interval for a grid cell. One change is the number of intervals it can see. LSTMs gate memory, attention weighs positions, and fast-weight models store context in changing weights. The inputs and targets can stay fixed while the architectures manage history differently.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Grid-cell activity</span></li><li><span class="science-step">Choose the history window</span></li><li><span class="science-step">Compare five architecture families</span></li><li><span class="science-step">Predict the next ten minutes</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>Architectures reacted differently to changes in window length. The effect of a quantum component depended on the window as well as the architecture. A single window gives only one slice of that comparison.</p>
+<p>Table II compares the short and long windows. LSTM MAE moves from 1.0316 at four steps to 1.0939 at 64. QASA moves from 1.1613 to 1.4035. QLSTM has slightly lower MAE than LSTM at 64 steps, while LSTM has lower MSE in Table III. Decide which kind of error matters before reading the window comparison.</p>
+
+<figure class="science-chart" id="science-windows">
+  <figcaption><strong>Forecast error as models see farther back</strong><span>Table II, mean MAE. Each step is ten minutes. <a href="https://doi.org/10.1109/GCWkshps68340.2025.11590888">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-windows.png" aria-label="Open full-size figure"><img src="science-windows.png" width="957" height="706" loading="lazy" alt="LSTM · 4 steps 1.0316; LSTM · 64 steps 1.0939; QASA · 4 steps 1.1613; QASA · 64 steps 1.4035"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Mean absolute error</th></tr></thead>
+      <tbody><tr><th scope="row">LSTM · 4 steps</th><td>1.0316</td></tr><tr><th scope="row">LSTM · 64 steps</th><td>1.0939</td></tr><tr><th scope="row">QASA · 4 steps</th><td>1.1613</td></tr><tr><th scope="row">QASA · 64 steps</th><td>1.4035</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Four steps cover 40 minutes, while 64 cover more than ten hours. A longer window brings in earlier patterns and asks the model to pick the relevant part. Plotting the scores against window length reveals that trade-off more clearly than selecting only the best score per model.</p>

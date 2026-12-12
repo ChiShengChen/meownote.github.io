@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Do rising reinforcement-learning rewards translate into better returns and risk in a backtest? This sector-rotation study on the Taiwanese market tests both questions separately.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/en/science-reward.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/taiwan-sector-rotation-qrl/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,44 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Do rising reinforcement-learning rewards translate into better returns and risk in a backtest? This sector-rotation study on the Taiwanese market tests both questions separately.</p>
+<p class="science-example">Give students points for memorizing exercises and they may score highly on practice without learning how to handle a new exam. An RL agent can also collect rewards for what the training environment values and perform differently on new data.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study holds the input indicators fixed, uses PPO, and swaps the policy and value networks. It compares classical LSTM and Transformer models with QNN, QRWKV, and QASA variants on training reward, cumulative backtest return, and Sharpe.</p>
+<p>PPO updates a policy by observing the state, trying an action, and using rewards to estimate whether to repeat it. The study fixes its features and swaps classical and quantum-enhanced policy and value networks. Evaluation applies separate backtest measures for cumulative return, volatility, and drawdown.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Taiwan equity features</span></li><li><span class="science-step">Policy chooses an allocation</span></li><li><span class="science-step">Learn from reward</span></li><li><span class="science-step">Out-of-sample backtest</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
-<p>The quantum-enhanced models collect higher training rewards but trail classical models on backtest return and Sharpe. The authors discuss a potential explanation: the chosen reward may emphasize short-term fluctuations too much.</p>
+<p>QASA and QNN collect greater training rewards in this comparison, yet trail the classical models in cumulative return and Sharpe. QRWKV also has a lower reward. The reward-to-evaluation gap is the central result.</p>
+<p>In Table I, the final QASA reward is 2883.30 compared with 2737.00 for LSTM; their Sharpe ratios are 0.71 and 0.88. QRWKV also has a lower training reward than LSTM, so the point concerns reversals for some models. The two scores use separate panels so their scales stay distinct.</p>
+
+<figure class="science-chart" id="science-reward">
+  <figcaption><strong>The model with higher training reward</strong><span>Table I, scores from the training environment. Compare separately with Sharpe. <a href="https://arxiv.org/abs/2506.20930">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-reward.png" aria-label="Open full-size figure"><img src="science-reward.png" width="957" height="490" loading="lazy" alt="LSTM 2737.00; QASA 2883.30"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Final training reward</th></tr></thead>
+      <tbody><tr><th scope="row">LSTM</th><td>2737.00</td></tr><tr><th scope="row">QASA</th><td>2883.30</td></tr></tbody>
+    </table>
+  </details>
+</figure>
+
+<figure class="science-chart" id="science-sharpe">
+  <figcaption><strong>The same two models in the backtest</strong><span>Table I, backtest evaluation of the same pair. <a href="https://arxiv.org/abs/2506.20930">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-sharpe.png" aria-label="Open full-size figure"><img src="science-sharpe.png" width="957" height="490" loading="lazy" alt="LSTM 0.88; QASA 0.71"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Sharpe</th></tr></thead>
+      <tbody><tr><th scope="row">LSTM</th><td>0.88</td></tr><tr><th scope="row">QASA</th><td>0.71</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Reward is a designed proxy. Comparing it directly with the backtest metrics exposes a case where success on the proxy fails to carry into the test market.</p>
+
+<p>Selecting by training reward in Table I puts QASA ahead of LSTM. Selecting by the backtest Sharpe reverses the order. Seeing both rankings in one experiment makes the objective mismatch concrete and motivates deciding on an evaluation measure before training.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2506.20930">Quantum Reinforcement Learning Trading Agent for Sector Rotation in the Taiwan Stock Market</a></cite><br>CS Chen, X Zhang, YC Chen · 2025 IEEE International Conference on Quantum Computing and Engineering (QCE)</p>

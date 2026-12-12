@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-motor-imagery/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="The first QEEGNet study starts with a manageable question: can an EEGNet with a quantum layer distinguish imagined movements from EEG? It uses a public benchmark to make that comparison.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-motor-imagery/en/science-individual.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-motor-imagery/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-motor-imagery/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>The first QEEGNet study starts with a manageable question: can an EEGNet with a quantum layer distinguish imagined movements from EEG? It uses a public benchmark to make that comparison.</p>
+<p class="science-example">In motor imagery, a participant need not actually lift a hand. The model looks for signals associated with imagining the movement. Picking them out is a little like identifying one musician in an ensemble: the contribution may be faint, and the background varies across people.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study evaluates classical EEGNet and its hybrid version on motor-imagery EEG from BCI Competition IV-2a. It compares decoding subject by subject and also examines sensitivity to noise.</p>
+<p>EEGNet uses convolutions to summarize short temporal changes and combine signals across channels. QEEGNet sends compressed features into a small variational circuit, giving the model another nonlinear transformation. UMAP projections in Figures 3 and 4 help visualize the embeddings; held-out classification is still a separate score.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Motor-imagery EEG</span></li><li><span class="science-step">Temporal and spatial convolution</span></li><li><span class="science-step">Quantum feature transformation</span></li><li><span class="science-step">Compare the same participants</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The conference paper reports higher scores than EEGNet for most subjects and investigates noise robustness. Gains vary across people, which makes the subject-level scores informative alongside the average.</p>
+<p>In Table III, mean test accuracy is 37.7% for EEGNet and 38.1% for QEEGNet. Subject 2 goes from 22.9% to 30.2%, while Subject 8 goes from 32.3% to 28.1%. A small mean difference summarizes individual changes in both directions, which is why the paired results are worth plotting.</p>
+
+<figure class="science-chart" id="science-individual">
+  <figcaption><strong>Individual accuracy changes can go in either direction</strong><span>Table III, two example participants and the average of all nine. <a href="https://doi.org/10.1109/SiPS62058.2024.00035">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-individual.png" aria-label="Open full-size figure"><img src="science-individual.png" width="957" height="922" loading="lazy" alt="Subject 2 · EEGNet 22.9; Subject 2 · QEEGNet 30.2; Subject 8 · EEGNet 32.3; Subject 8 · QEEGNet 28.1; Average · EEGNet 37.7; Average · QEEGNet 38.1"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Test accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">Subject 2 · EEGNet</th><td>22.9</td></tr><tr><th scope="row">Subject 2 · QEEGNet</th><td>30.2</td></tr><tr><th scope="row">Subject 8 · EEGNet</th><td>32.3</td></tr><tr><th scope="row">Subject 8 · QEEGNet</th><td>28.1</td></tr><tr><th scope="row">Average · EEGNet</th><td>37.7</td></tr><tr><th scope="row">Average · QEEGNet</th><td>38.1</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>This experiment establishes the hybrid pipeline on one motor-imagery benchmark. To see whether the gains depend on IV-2a’s signals and tasks, the later journal paper takes the same idea to other datasets.</p>
+
+<p>Uniform guessing over four classes gives 25% expected accuracy. Some people in Table III are near that line and others are above 60%. The same average can conceal that spread, which is why the plot includes individual participants.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/SiPS62058.2024.00035">QEEGNet: Quantum machine learning for enhanced electroencephalography encoding</a></cite><br>CS Chen, SYC Chen, AHW Tsai, CS Wei · 2024 IEEE International Workshop on Signal Processing Systems (SiPS)</p>

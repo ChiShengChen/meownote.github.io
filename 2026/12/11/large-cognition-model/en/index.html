@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/large-cognition-model/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="An EEG segment can have a brief event at one point in time or stronger activity in a frequency band across the whole window. The Large Cognition Model (LCM) aims to keep both kinds of evidence in a representation that can travel across tasks.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/large-cognition-model/en/science-pretraining.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/large-cognition-model/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/large-cognition-model/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>An EEG segment can have a brief event at one point in time or stronger activity in a frequency band across the whole window. The Large Cognition Model (LCM) aims to keep both kinds of evidence in a representation that can travel across tasks.</p>
+<p class="science-example">A drummer can be described by when each hit happened and by how many beats fit in a second. EEG has both kinds of evidence. Each electrode gives a mixture of voltage fluctuations, and looking in time and frequency preserves different things about them.</p>
 
 <h2 id="method">How the study works</h2>
 <p>LCM combines temporal and spectral attention in a Transformer. One models relationships across moments, while the other models relationships among frequency components. The study pretrains with self-supervision, adapts the network to downstream tasks, and also evaluates the architecture without pretraining.</p>
+<p>During pretraining, LCM masks part of its input and tries to reconstruct the hidden material from what remains. It also uses contrastive learning to align representations. The two kinds of attention organize relationships between times and between frequency features, leaving a representation that can be adapted to a classifier.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Multichannel voltage</span></li><li><span class="science-step">Relationships over time</span><span class="science-step">Relationships across frequencies</span></li><li><span class="science-step">Masked and contrastive training</span></li><li><span class="science-step">Downstream EEG classification</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The paper reports cross-subject and cross-task performance across several EEG benchmarks. On some downstream tasks, even the unpretrained LCM beats certain general-purpose EEG models. That comparison makes the architecture itself a factor you can investigate.</p>
+<p>In Table 2, pretraining moves the same LCM from 52.63% to 61.66% balanced accuracy on BCIC-2A and from 68.25% to 75.23% on BCIC-2B. Balanced accuracy weights each class equally by averaging class recalls. Compare bars within a dataset. The two datasets need not be equally difficult.</p>
+
+<figure class="science-chart" id="science-pretraining">
+  <figcaption><strong>The same LCM with and without pretraining</strong><span>Table 2. Compare training conditions within each dataset. <a href="https://arxiv.org/abs/2502.17464">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-pretraining.png" aria-label="Open full-size figure"><img src="science-pretraining.png" width="957" height="706" loading="lazy" alt="2A · no pretraining 52.63; 2A · pretrained 61.66; 2B · no pretraining 68.25; 2B · pretrained 75.23"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Balanced accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">2A · no pretraining</th><td>52.63</td></tr><tr><th scope="row">2A · pretrained</th><td>61.66</td></tr><tr><th scope="row">2B · no pretraining</th><td>68.25</td></tr><tr><th scope="row">2B · pretrained</th><td>75.23</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Architecture and pretraining are two separate changes. To measure the gain from pretraining, hold the LCM architecture and subject split fixed and compare both ways. Then a change in cross-subject performance is easier to attribute to pretraining.</p>

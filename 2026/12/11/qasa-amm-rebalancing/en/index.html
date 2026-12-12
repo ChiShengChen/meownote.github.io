@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="An automated market maker’s rebalancing decision can be framed as a binary prediction: does today show a signal to adjust? The paper compares models for predicting that label from daily data.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/en/science-drawdown.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>An automated market maker’s rebalancing decision can be framed as a binary prediction: does today show a signal to adjust? The paper compares models for predicting that label from daily data.</p>
+<p class="science-example">Imagine two cups you want to keep in a set proportion while the amount in one keeps changing. You have to pick when to top up. AMM rebalancing likewise uses a signal to identify possible moments to adjust, and a rule turns that signal into an allocation.</p>
 
 <h2 id="method">How the study works</h2>
 <p>It uses BTCUSDC daily data from January 2024 to January 2025 and splits chronologically 70/15/15. This QASA variant uses circuits to produce query, key, and value features, then applies standard softmax attention. The backtest includes classical, hybrid, and pure quantum models.</p>
+<p>In self-attention, a query is like a request for what today needs from history, keys identify which past days match, and values carry what those days contribute. QASA-Sequence uses variational circuits to make those three sets of features, followed by classical softmax attention. It shares ideas with the separate synthetic-series study while using its own architecture.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">BTCUSDC history</span></li><li><span class="science-step">Circuit generates queries, keys, values</span></li><li><span class="science-step">Attention and binary prediction</span></li><li><span class="science-step">Backtest allocations</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>QASA-Sequence returns 13.99% with a Sharpe ratio of 1.76 in the paper’s single-model comparison. Average returns are 11.2% for hybrid models, 9.8% for classical ones, and 4.4% for pure quantum ones. Maximum drawdown describes the largest peak-to-trough decline.</p>
+<p>Table I gives 13.99% return and −10.10% maximum drawdown for QASA Sequence, 13.16% and −8.21% for random forest, and 11.91% and −1.70% for QASA Hybrid. A higher return can come with a deeper fall from a peak. The chart treats that fall as its own comparison.</p>
+
+<figure class="science-chart" id="science-drawdown">
+  <figcaption><strong>Maximum drawdown magnitudes by model</strong><span>Table I, BTCUSDC test period. Original drawdowns shown as positive magnitudes. <a href="https://doi.org/10.1109/ICASSP55912.2026.11460972">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-drawdown.png" aria-label="Open full-size figure"><img src="science-drawdown.png" width="957" height="598" loading="lazy" alt="QASA Sequence 10.10; Random forest 8.21; QASA Hybrid 1.70"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Peak-to-trough decline (%)</th></tr></thead>
+      <tbody><tr><th scope="row">QASA Sequence</th><td>10.10</td></tr><tr><th scope="row">Random forest</th><td>8.21</td></tr><tr><th scope="row">QASA Hybrid</th><td>1.70</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The target is a signal, and the backtest scores what happens when an allocation rule uses that signal. Return, Sharpe, and drawdown make the outcomes comparable within this particular market period.</p>
+
+<p>If a portfolio reaches 110 and falls to 99, that is a 10% peak-to-trough decline even if it later recovers to 105. Drawdown keeps track of what the path put a holder through, alongside where the balance finished.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/ICASSP55912.2026.11460972">Quantum Adaptive Self-Attention for Financial Rebalancing: An Empirical Study on Automated Market Makers in Decentralized Finance</a></cite> · <a href="https://arxiv.org/abs/2509.16955">arXiv preprint</a><br>CS Chen, AHW Tsai · 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)</p>

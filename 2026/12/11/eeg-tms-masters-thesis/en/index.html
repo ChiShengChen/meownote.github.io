@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Two people with depression can respond differently to similar stimulation. This thesis asks whether pretreatment EEG carries signs of that difference, with two stimulation protocols as separate targets.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/en/science-validation.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/eeg-tms-masters-thesis/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Two people with depression can respond differently to similar stimulation. This thesis asks whether pretreatment EEG carries signs of that difference, with two stimulation protocols as separate targets.</p>
+<p class="science-example">If you have a few representative EEG patterns, a model can ask which group a new recording resembles most. Prototype learning turns each representative pattern into a point in the model’s feature space. You can then compare which feature extractor gives more useful distances.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The thesis uses EEG from 129 patients to predict response to rTMS and iTBS. It compares classical, quantum, and deep learning methods. ACTSNet uses temporal convolutions and attention on frontal EEG and classifies by proximity to learned class prototypes.</p>
+<p>The thesis compares ACTSNet with TapNet. ACTSNet extracts local time patterns from frontal EEG using convolution, combines them with attention, and predicts based on distance to class prototypes. The two stimulation protocols are separate classification tasks with their own cases and labels.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Frontal EEG window</span></li><li><span class="science-step">Convolution and attention</span></li><li><span class="science-step">Compare class prototype distances</span></li><li><span class="science-step">Predict response for each protocol</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>Table 4.3 reports outpatient validation accuracy of 83.5% for rTMS and 93.6% for iTBS with ACTSNet, compared with 76.3% and 68.4% for TapNet. It also reports shorter training times for ACTSNet.</p>
+<p>In Table 4.3, the outpatient evaluation has 30 rTMS and 37 iTBS participants. ACTSNet improves over TapNet by 7.2 and 25.2 accuracy points, respectively. These are validation results. The two tasks show different gains in these patients; the follow-up journal paper explores transfer across cohorts.</p>
+
+<figure class="science-chart" id="science-validation">
+  <figcaption><strong>Outpatient validation for two stimulation protocols</strong><span>Thesis Table 4.3, 30 rTMS and 37 iTBS participants. <a href="https://chishengchen.github.io/Thesis_library2.pdf">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-validation.png" aria-label="Open full-size figure"><img src="science-validation.png" width="957" height="706" loading="lazy" alt="rTMS · TapNet 76.3; rTMS · ACTSNet 83.5; iTBS · TapNet 68.4; iTBS · ACTSNet 93.6"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Validation accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">rTMS · TapNet</th><td>76.3</td></tr><tr><th scope="row">rTMS · ACTSNet</th><td>83.5</td></tr><tr><th scope="row">iTBS · TapNet</th><td>68.4</td></tr><tr><th scope="row">iTBS · ACTSNet</th><td>93.6</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>A prototype classifier asks which representative class pattern the EEG embedding is closest to. Table 4.3 reports validation on outpatient data. The next question is whether the distances stay useful on a different group of patients, which the linked journal study tests across datasets.</p>

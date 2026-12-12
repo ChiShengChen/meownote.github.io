@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/chinese-eeg-to-text/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Can EEG recorded during Chinese reading recover a sentence the model has never seen? EEG2TEXT-CN starts with a testable version of that question: how much of the text can the signal help a decoder recover?">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/chinese-eeg-to-text/en/science-overlap.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/chinese-eeg-to-text/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/chinese-eeg-to-text/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Can EEG recorded during Chinese reading recover a sentence the model has never seen? EEG2TEXT-CN starts with a testable version of that question: how much of the text can the signal help a decoder recover?</p>
+<p class="science-example">Imagine a sentence jigsaw with only two pieces: rain and umbrella. You know a possible theme. You still cannot tell whether someone took an umbrella out in the rain or forgot it on the train. Recovering a few characters and recovering how they fit together are separate challenges.</p>
 
 <h2 id="method">How the study works</h2>
 <p>In the ChineseEEG subset, a sentence is roughly ten characters long and the EEG has 128 channels sampled at 256 Hz. NICE-EEG encodes character-aligned segments. Masked pretraining and contrastive learning bring them into alignment with MiniLM representations, and a decoder with padding masks handles different sentence lengths.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Character-aligned EEG</li><li>NICE-EEG encoding</li><li>Alignment with MiniLM</li><li>Decode the Chinese sentence</li></ol><figcaption>Training aligns EEG with text. At test time, decoded tokens come from the EEG representation.</figcaption></figure>
+<p>The recordings align portions of EEG to the characters a person is reading. Contrastive training aligns signal features with language features. The decoder then produces tokens in sequence. Each earlier output can help predict the next one, and an early miss can send the rest in another direction.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Align EEG to reading</span></li><li><span class="science-step">Encode character segments</span></li><li><span class="science-step">Match language representations</span></li><li><span class="science-step">Decode text in sequence</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The evaluation uses more than 1,500 training and validation sentences and 300 held-out test sentences. The best BLEU-1 is 6.38%, with some lexical overlap and weak fluency. BLEU-1 mainly sees shared tokens, so rearranging them can still leave part of the score intact.</p>
+<p>Table 1 considers overlaps from one to four tokens. BLEU-1 is 6.38%, BLEU-2 falls to 2.12%, and longer matches are rarer. The encoder-only ablation is slightly higher at 6.74% for one token, with lower three- and four-token scores than the full model. That comparison suggests a role for the decoder in sequencing and gives single-token overlap its own control.</p>
+
+<figure class="science-chart" id="science-overlap">
+  <figcaption><strong>How many consecutive token sequences survived?</strong><span>Table 1, 300 held-out sentences. Longer matches are more demanding. <a href="https://arxiv.org/abs/2506.00854">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-overlap.png" aria-label="Open full-size figure"><img src="science-overlap.png" width="957" height="706" loading="lazy" alt="BLEU-1 6.38; BLEU-2 2.12; BLEU-3 1.52; BLEU-4 1.32"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">BLEU (%)</th></tr></thead>
+      <tbody><tr><th scope="row">BLEU-1</th><td>6.38</td></tr><tr><th scope="row">BLEU-2</th><td>2.12</td></tr><tr><th scope="row">BLEU-3</th><td>1.52</td></tr><tr><th scope="row">BLEU-4</th><td>1.32</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The experiment gives us a starting measurement for cross-modal alignment. To see how much of that gain comes from the signal, compare against the same decoder with shuffled EEG or no EEG and see how many common tokens it can recover from language priors alone.</p>

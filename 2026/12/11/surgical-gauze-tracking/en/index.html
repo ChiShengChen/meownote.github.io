@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/surgical-gauze-tracking/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="In a long minimally invasive surgery video, going frame by frame to find when gauze appeared takes time. The paper breaks the job into recognizing gauze in images and turning those detections into a timeline that someone can review.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/surgical-gauze-tracking/en/science-filter.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/surgical-gauze-tracking/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/surgical-gauze-tracking/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>In a long minimally invasive surgery video, going frame by frame to find when gauze appeared takes time. The paper breaks the job into recognizing gauze in images and turning those detections into a timeline that someone can review.</p>
+<p class="science-example">When editing a long video, a marker that jumps you to ten relevant seconds saves a long manual search. That is the idea behind a gauze timeline. Tissue and tools can look similar in a single frame, so the study also investigates whether sequences of detections hang together.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study compares YOLO detectors with Faster R-CNN using different backbones on human surgical videos. A regulating module follows detection to reduce false positives. The model marks intervals where gauze is visible and compares the timeline frame by frame against human annotations.</p>
+<p>Faster R-CNN proposes regions, classifies them, and estimates their boundaries. Its feature pyramid uses information at multiple resolutions so that a small piece of gauze still has a chance to be detected. A time filter can suppress an isolated false alarm. It can also remove a true detection if the gauze appeared only briefly.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Surgery video</span></li><li><span class="science-step">Propose boxes in each frame</span></li><li><span class="science-step">Check surrounding detections</span></li><li><span class="science-step">Review the timeline</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>Faster R-CNN with ResNet101-FPN performed best among the detectors. With the regulating module, accuracy reached 0.94 and F1 reached 0.862. F1 accounts for both false alarms and misses, which helps when many frames may contain no gauze.</p>
+<p>Table 4 on external videos shows the trade-off. With no filter, about 89 of every 100 frames showing gauze are detected. At k = 30, about 85 are detected. At the same time, the share of flagged frames that really show gauze rises from 81.2% to 87.6%. The two lines represent misses and the reliability of a flag.</p>
+
+<figure class="science-chart" id="science-filter">
+  <figcaption><strong>How filtering changes the precision–recall trade-off</strong><span>Table 4, external video evaluation, k=0 versus k=30. <a href="https://doi.org/10.1007/s11517-025-03471-2">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-filter.png" aria-label="Open full-size figure"><img src="science-filter.png" width="957" height="706" loading="lazy" alt="Recall · k=0 89.3; Recall · k=30 84.8; Precision · k=0 81.2; Precision · k=30 87.6"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Percent</th></tr></thead>
+      <tbody><tr><th scope="row">Recall · k=0</th><td>89.3</td></tr><tr><th scope="row">Recall · k=30</th><td>84.8</td></tr><tr><th scope="row">Precision · k=0</th><td>81.2</td></tr><tr><th scope="row">Precision · k=30</th><td>87.6</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The timeline tells you which seconds are worth revisiting. The same frame-level score can reflect very different errors, from a few stray frames to missing an entire appearance. For reviewing footage, those entry and exit intervals matter.</p>

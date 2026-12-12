@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="把加護病房的檢驗、生命徵象和臨床背景交給不同 AI 助手，最後再合併，它會比一個助手自己做得好嗎？這篇用同一批病歷來比兩種設計。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/science-stay.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>把加護病房的檢驗、生命徵象和臨床背景交給不同 AI 助手，最後再合併，它會比一個助手自己做得好嗎？這篇用同一批病歷來比兩種設計。</p>
+<p class="science-example">把它想成一場交班會議。有人熟悉檢驗，有人專看血壓和心率，有人負責把病史拼進去。分工可以減少一個人同時顧太多資料的負擔；最後誰記下哪筆資料、同事怎麼接手，又會決定會議結論能不能追溯。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>多代理版本先讓各代理讀各自的 eICU 資料，再透過共享記憶交給整合、預測、透明度和驗證代理。對照是一個代理處理任務。實驗分開看死亡預測、住院天數的誤差和透明度。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>檢驗、生命徵象與臨床背景</li><li>各自分析的代理</li><li>共享記憶與整合</li><li>預測、透明度、驗證</li></ol><figcaption>多代理實驗的資料流。單代理負責相同任務作為比較。</figcaption></figure>
+<p>電腦版本的交班靠共享記憶。檢驗、生命徵象與上下文代理把各自的分析交給整合代理，之後再走預測、透明度與驗證。論文的重點是比較兩種分工方式在同一份 eICU 資料上做預測的結果。透明度分數則用另一套定義評估。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">三路病歷資料</span></li><li><span class="science-step">檢驗值代理</span><span class="science-step">生命徵象代理</span><span class="science-step">臨床背景代理</span></li><li><span class="science-step">合併共享摘要</span></li><li><span class="science-step">做預測與檢核</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>多代理的死亡預測準確率是 59%，單代理為 56%。住院天數的平均誤差由 5.82 天降到 4.37 天。透明度分數則是單代理 86.21、多代理 85.5。</p>
+<p>表 I 在八次實驗的住院天數平均誤差由 5.82 降到 4.37 天，相差 1.45 天。死亡預測則從 55.7% 到 58.6%。這些都是基準上的預測分數。要知道模型能不能在病房幫上忙，另一個問題是預測接進工作流程之後，哪些決策真的會改、資訊能不能被核對。</p>
+
+<figure class="science-chart" id="science-stay">
+  <figcaption><strong>預測住院時間的平均誤差</strong><span>預印本表 I，八次比較的平均。 <a href="https://doi.org/10.1109/CIBCB66090.2025.11177136">原論文</a></span></figcaption>
+  <a class="science-image" href="science-stay.png" aria-label="開啟大圖"><img src="science-stay.png" width="957" height="490" loading="lazy" alt="單代理 5.82; 多代理 4.37"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">天（越低越好）</th></tr></thead>
+      <tbody><tr><th scope="row">單代理</th><td>5.82</td></tr><tr><th scope="row">多代理</th><td>4.37</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>分工讓不同資料能各自整理，合併後也多了一層需要追查的資訊傳遞。實驗中住院天數估計有改善，透明度分數沒有跟著提高。兩個數字各回答一個問題。</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/trained-frozen-absent/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="上一個股票排序實驗中，量子模型的回測比較好。這篇接著問，電路真的有學到對排名有用的東西，還是把一組固定的非線性特徵接進去就夠了？">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/trained-frozen-absent/science-uncertainty.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/trained-frozen-absent/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/trained-frozen-absent/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>上一個股票排序實驗中，量子模型的回測比較好。這篇接著問，電路真的有學到對排名有用的東西，還是把一組固定的非線性特徵接進去就夠了？</p>
+<p class="science-example">想像把同一個食譜做三次。第一次調醬料配方，第二次買現成的一瓶直接用，第三次完全省掉醬。若前兩盤吃起來幾乎一樣，你可以回答調醬的時間有沒有帶來差別。至於有醬和沒醬是否一樣，還得做另一個比較。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究在 2,000 檔東京證交所股票設六種條件，包括訓練、凍結、拿掉電路，以及參數量對照。用四段向前推進的切分和五組種子，並先設定差多少可當成實務上等效。</p>
+<p>論文把資料沿時間往前切，讓每段模型只從過去學。訓練、凍結和移除電路的版本共享流程。等效性檢定先設定一個小到可以忽略的差距，再問配對的資料是否足以把差距圈進去。這比只問哪一條線更高，多了一個有明確解析度的問題。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">同一天的股票特徵</span></li><li><span class="science-step">訓練電路</span><span class="science-step">凍結電路</span><span class="science-step">移除電路</span></li><li><span class="science-step">同樣排名與回測</span></li><li><span class="science-step">估計配對差異</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>500 個樣本外交易日的等效性檢定，把訓練與凍結電路的年化 Sharpe 差異限制在 ±0.03 內（p = 0.0055）。拿掉整層的比較只能排除更大的差距。經回測偏差調整後，沒有條件能和零明確區分。</p>
+<p>表 4 的 500 個樣本外交易日裡，訓練電路 −0.088、凍結電路 −0.096，估計配對差很小。各自的 Sharpe 區間卻都很寬。共用同一串交易日使配對差可以較精確；要判斷任何一條是否真的賺到風險調整後的報酬，還是得看每條線自身的不確定性。</p>
+
+<figure class="science-chart" id="science-uncertainty">
+  <figcaption><strong>500 日回測的 Sharpe 與 95% 區間</strong><span>表 4，各條件的分數區間。訓練與凍結的等效性須另外做配對檢定。 <a href="https://arxiv.org/abs/2611.10801">原論文</a></span></figcaption>
+  <a class="science-image" href="science-uncertainty.png" aria-label="開啟大圖"><img src="science-uncertainty.png" width="957" height="598" loading="lazy" alt="訓練電路 -0.088; 凍結電路 -0.096; 無電路 -0.006"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">年化 Sharpe</th><th scope="col">95% 區間</th></tr></thead>
+      <tbody><tr><th scope="row">訓練電路</th><td>-0.088</td><td>-1.27 – 1.04</td></tr><tr><th scope="row">凍結電路</th><td>-0.096</td><td>-1.29 – 1.03</td></tr><tr><th scope="row">無電路</th><td>-0.006</td><td>-1.21 – 1.13</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>「差異檢定不顯著」有可能只是資料太少。等效性檢定先設定範圍，再問資料能不能把差異框在裡面。因此這篇對「訓練電路有沒有貢獻」下的結論，比「這一層能否全部移除」更精確。</p>

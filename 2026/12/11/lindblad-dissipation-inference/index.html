@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,18 +200,25 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>量子位元和環境交換能量時，耗散率不會直接出現在感測器上。這篇問的是，從可觀測量一路怎麼變，能不能反推出耗散有多快，以及它有沒有隨時間改變。</p>
+<p class="science-example">想像你在另一個房間聽一個鐘擺，找不到手煞車在哪裡，但聽得出擺幅一點一點縮小。你可以從聲音衰退猜阻力。量子研究也常想從可量到的軌跡反推環境的影響，並確認不同的影響在讀值上是否能區分。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究用 Lindblad 方程描述開放系統，把幾個可觀測量的時間軌跡送入 Transformer，輸出耗散率。推論時不把系統的初始態或哈密頓量當輸入。案例從單量子位元、交互作用的雙量子位元，到有腔損失的 Jaynes–Cummings 模型。</p>
+<p>在有一個量子位元和一個腔模式的 Jaynes–Cummings 例子，兩條隨時間變動的耗散率各用三個多項式係數描述。模型輸入是三種可觀測量沿時間的軌跡，輸出是六個係數。這讓學習的目標從每一刻分開猜一個數，變成找一條可被少數數值描述的曲線。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">三條可觀測時間軌跡</span></li><li><span class="science-step">Transformer 整理動態</span></li><li><span class="science-step">估六個係數</span></li><li><span class="science-step">還原兩條耗散率</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>作者在這些模型重建固定與隨時間變化的耗散率，並在指定假設下分析了少數可觀測量是否足以唯一決定跳躍速率。數值重建回答能不能估準，唯一性分析回答能不能從這些量辨認。</p>
+<p>原文圖 3 比較模擬中的真值係數和模型估計。能重建帶參數的曲線，成立在動力模型與速率表示的設定下。若要測量腔損失和量子位元衰退都不同的裝置，還要先確認能量到哪些軌跡，哪些部分來自相同的讀值。</p>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>如果兩種耗散率在你量得到的變數上留下同一條軌跡，單靠模型就沒有線索選出哪個是真的。這篇的理論結果說的是哪些測量和假設可以讓這個反問題解得出來。</p>
 
 <h2 id="paper">讀論文</h2>
-<p class="paper-source"><cite><a href="https://doi.org/10.1103/gsxk-45mk">Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics</a></cite><br>CS Chen, EJ Kuo · Physical Review A</p>
+<p class="paper-source"><cite><a href="https://doi.org/10.1103/gsxk-45mk">Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics</a></cite> · <a href="https://arxiv.org/abs/2505.06928">公開預印本</a><br>CS Chen, EJ Kuo · Physical Review A</p>
 
 <h2 id="related">延伸閱讀</h2>
 <ul>

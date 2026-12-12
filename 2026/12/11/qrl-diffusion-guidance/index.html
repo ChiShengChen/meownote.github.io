@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrl-diffusion-guidance/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="擴散模型去噪的早期和後期，需要同樣大的提示引導嗎？這篇讓一個控制器每一步調整 classifier-free guidance（CFG），把調參變成一連串可以學的決策。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrl-diffusion-guidance/science-size.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrl-diffusion-guidance/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrl-diffusion-guidance/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>擴散模型去噪的早期和後期，需要同樣大的提示引導嗎？這篇讓一個控制器每一步調整 classifier-free guidance（CFG），把調參變成一連串可以學的決策。</p>
+<p class="science-example">一開始在雜訊裡畫一隻貓，你需要先把大致的形狀帶到位。到了最後一筆，可能比較希望保留毛髮和背景的自然感。每一步都把「貓」用一樣大的力氣塞回畫面，未必能同時做這兩件事。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>控制器由淺層量子電路抽特徵、小型 MLP 決定引導強度的改變量，另有經典 critic 評估狀態。它用 PPO 訓練，獎勵一併考慮分類信心、感知品質的改善和動作正規化。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>目前的去噪狀態</li><li>混合量子與經典策略</li><li>調整 CFG 強度</li><li>生成下一步去噪狀態</li></ol><figcaption>策略在每一步根據目前的去噪狀態調整 CFG，下一步再依新狀態決定。</figcaption></figure>
+<p>Classifier-free guidance 會比較有條件和沒有條件的兩個雜訊預測，再用一個強度把兩者差異加到更新。論文把目前步數、潛在表徵大小和類別信心等摘要交給控制器，讓它決定該把強度調高還是調低，生成下一張較乾淨的中間圖。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">去噪到目前畫面</span></li><li><span class="science-step">摘要表徵和步數</span></li><li><span class="science-step">控制器改 CFG</span></li><li><span class="science-step">下一步圖像</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
-<p>在 CIFAR-10，論文相對固定排程及經典控制器報告較好的 LPIPS、PSNR 與 SSIM，以及較少的控制器參數。也比較量子位數和深度的不同組合，觀察畫質與效率怎麼變。</p>
+<p>CIFAR-10 預印本表 I 比較經典 RL 控制器與混合 QRL。混合控制器參數較少，表列的平均 LPIPS 較低、PSNR 較高，SSIM 在報表精度下持平。另有量子位數與電路深度的比較。</p>
+<p>預印本表 I 的控制器參數由約 9.3k 到 2.5k，LPIPS 從 0.2221 到 0.2142，SSIM 的表列平均同為 0.0438。把它們分開看：省掉不少參數是一個工程結果，感知分數的變化較小，而且同時要看不同圖的變異。</p>
+
+<figure class="science-chart" id="science-size">
+  <figcaption><strong>去噪控制器的參數預算</strong><span>表 I，約數。圖只比較控制器參數量。 <a href="https://doi.org/10.1109/ICASSP55912.2026.11461991">原論文</a></span></figcaption>
+  <a class="science-image" href="science-size.png" aria-label="開啟大圖"><img src="science-size.png" width="957" height="490" loading="lazy" alt="經典 RL（MLP） 9.3; 混合 QRL 2.5"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">可訓練參數（千）</th></tr></thead>
+      <tbody><tr><th scope="row">經典 RL（MLP）</th><td>9.3</td></tr><tr><th scope="row">混合 QRL</th><td>2.5</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>固定排程只知道走到了第幾步。控制器能依目前影像狀態改變下一步的引導。改善的數字描述的是這個動態控制設計加上電路的整體效果，比較有相同回饋的經典控制器才有辦法把兩者分開。</p>

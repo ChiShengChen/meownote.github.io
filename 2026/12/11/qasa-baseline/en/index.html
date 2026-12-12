@@ -86,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -200,9 +201,11 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>A Transformer predicts some signals better after adding a small quantum circuit. The paper compares it against an equally narrow classical mapping to see what accounts for the difference.</p>
+<p class="science-example">Suppose you condense a meeting into two sentences. A good summary may help because it keeps the essential information. A different pen can write the same useful two sentences. QASA turns how much information is kept and how the bottleneck is implemented into separate tests.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The main experiment inserts a 36-parameter quantum bottleneck on the value path of the last encoder layer. A classical low-rank bottleneck uses 40 parameters in the same position. The study holds the other components and training setup fixed and compares both against the original Transformer on synthetic signals and ETTh1.</p>
+<p>The bottleneck compresses a larger token into a few numbers, transforms it, then projects back to the original dimension. The 36-parameter circuit and 40-parameter classical low-rank module occupy the same location. That makes compression itself easier to test than a comparison between models of very different sizes.</p>
 
 <h3 id="value-projection">The bottleneck in the last encoder layer</h3>
 <p>The public QASA benchmark code starts the final layer with standard multi-head self-attention. It then reduces each token vector, feeds it through a circuit with 36 trainable quantum parameters, projects it back to its original width, and applies the feed-forward network. The paper calls the module under comparison the value bottleneck. The classical control puts a comparably small module at the same location to test the contribution of the narrower path.</p>
@@ -214,6 +217,7 @@
 
 <h2 id="results">What the study found</h2>
 <p>On the chaotic logistic task, average MAE drops from 0.373 to 0.341 with QASA. The classical bottleneck reaches 0.344. The ordering changes on other signals: the original Transformer has the lowest MAE on the clean damped oscillator.</p>
+<p>On ETTh1 transformer oil temperature, MAE is 0.0718 for the original, 0.0621 for the classical bottleneck, and 0.0675 for QASA. The classical bottleneck leads that comparison. Looking back at several synthetic signals shows that a narrower feature path can have different effects depending on the signal. That is why the article visualizes favorable and unfavorable cases.</p>
 
 <h3 id="compare-results">Compare all three models</h3>
 <figure>

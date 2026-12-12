@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Can a quantum computer supply similarities for classifying biological measurements? The paper picks a small enough problem to execute on hardware and compares a quantum-kernel SVM with a classical SVM on the same inputs.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/en/science-hardware.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Can a quantum computer supply similarities for classifying biological measurements? The paper picks a small enough problem to execute on hardware and compares a quantum-kernel SVM with a classical SVM on the same inputs.</p>
+<p class="science-example">Imagine identifying drinks with just four ingredient measurements. You might first compare how alike two samples are, then use drinks you recognize to classify the others. That pairwise comparison is a kernel. The study computes it on a quantum device using four metabolomic features.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The team searches for four metabolomic features in simulation, then compares ways to encode them as circuit angles. The quantum device computes a kernel of sample similarities for the SVM. The classical comparison uses the same four features.</p>
+<p>The quantum kernel encodes each sample as a circuit state and estimates how similar the states are through measurements. An SVM uses the resulting similarity table to find a class boundary. Feature and angle-encoding choices are screened in simulation before IBM hardware validation. The classical SVM gets the same four inputs.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Four metabolomic features</span></li><li><span class="science-step">Quantum or classical similarity</span></li><li><span class="science-step">SVM class boundary</span></li><li><span class="science-step">Compare accuracy and hardware cost</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The best quantum-kernel SVM averaged 0.9434 accuracy on IBM hardware, against 0.9371 for the classical SVM. The scores are close on this dataset, and the paper discusses the cost of hardware communication and noise.</p>
+<p>The reported mean accuracies, 94.34% and 93.71%, differ by 0.63 percentage points. The full scale helps preserve that sense of size. A pairwise kernel can require many comparisons as data grow, and hardware noise and communication also matter to a practical feasibility assessment.</p>
+
+<figure class="science-chart" id="science-hardware">
+  <figcaption><strong>Two classifiers using the same four features</strong><span>Reported results, hardware QSVM and classical SVM. <a href="https://doi.org/10.1007/s10439-026-04204-8">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-hardware.png" aria-label="Open full-size figure"><img src="science-hardware.png" width="957" height="490" loading="lazy" alt="Quantum-kernel SVM 94.34; Classical SVM 93.71"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Mean accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">Quantum-kernel SVM</th><td>94.34</td></tr><tr><th scope="row">Classical SVM</th><td>93.71</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The experiment demonstrates a comparison on a real device. Fixing the input features helps isolate the kernel. Turning two close scores into a wider claim would require uncertainty across repetitions and tests on new data.</p>

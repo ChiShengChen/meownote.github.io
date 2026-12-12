@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="After QEEGNet was tested on motor imagery, the next question was whether the same gains would show up for other EEG tasks. The journal version widens the evaluation across datasets.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/en/science-tasks.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>After QEEGNet was tested on motor imagery, the next question was whether the same gains would show up for other EEG tasks. The journal version widens the evaluation across datasets.</p>
+<p class="science-example">A shoe that grips a running track can slip on wet grass. EEG tasks change the conditions too: imagining a movement and detecting a P300 response ask the model to use different evidence. The journal extension tests what happens when the same architectural idea moves across tasks.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The hybrid keeps its EEGNet base and quantum layers. The study compares it with conventional deep learning models on motor and cognitive tasks across datasets and learning settings, examining performance and noise robustness.</p>
+<p>EEGNet extracts features across time and channels. The hybrid sends a compact set of features through a variational layer. Motor imagery, error-related responses, and P300 tasks are evaluated with accuracy, F1, precision, and recall. That can distinguish a useful change for one class from a change in the overall score.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">EEG across tasks</span></li><li><span class="science-step">Shared EEGNet design</span></li><li><span class="science-step">Compare the quantum-layer change</span></li><li><span class="science-step">Evaluate by dataset and metric</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>QEEGNet remains competitive and robust in some settings. Improvements over standard methods vary by dataset. That gives the positive outcome on the earlier benchmark a more specific scope.</p>
+<p>In Table 3, BCIC-IV-2b accuracy is 73.21% for EEGNet and 72.62% for QEEGNet. KaggleERN gives 70.19% versus 70.65%, and PhysioP300 gives 64.37% versus 64.86%. The small changes go in both directions, which is exactly what the broader evaluation adds.</p>
+
+<figure class="science-chart" id="science-tasks">
+  <figcaption><strong>Effect of the circuit across EEG tasks</strong><span>Journal Table 3. Each pair is drawn on the same accuracy scale. <a href="https://doi.org/10.1007/s11265-025-01979-2">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-tasks.png" aria-label="Open full-size figure"><img src="science-tasks.png" width="957" height="922" loading="lazy" alt="2b · EEGNet 73.21; 2b · QEEGNet 72.62; ERN · EEGNet 70.19; ERN · QEEGNet 70.65; P300 · EEGNet 64.37; P300 · QEEGNet 64.86"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">2b · EEGNet</th><td>73.21</td></tr><tr><th scope="row">2b · QEEGNet</th><td>72.62</td></tr><tr><th scope="row">ERN · EEGNet</th><td>70.19</td></tr><tr><th scope="row">ERN · QEEGNet</th><td>70.65</td></tr><tr><th scope="row">P300 · EEGNet</th><td>64.37</td></tr><tr><th scope="row">P300 · QEEGNet</th><td>64.86</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>New datasets can change participants, signal properties, tasks, and preprocessing together. The dataset-level comparison tells us which settings are worth investigating one factor at a time. That is what the journal extension adds to the original conference study.</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="訓練時加上差分隱私，梯度就會變得更吵。Q-DPTS 問的是，在相同隱私預算之下，時間序列的預測誤差還能降多少。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/science-noise.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/">
@@ -200,16 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>訓練時加上差分隱私，梯度就會變得更吵。Q-DPTS 問的是，在相同隱私預算之下，時間序列的預測誤差還能降多少。</p>
+<p class="science-example">想像做全班平均成績的統計，希望加減一個人的資料，公布的數字都不會因此暴露他的分數。差分隱私把類似要求放進訓練更新，先控制單筆能推動模型多遠，再混入雜訊。代價是模型也看不清楚一部分有用的訊號。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究把變分量子電路接入預測模型。每個訓練樣本的梯度先做裁剪，聚合時加高斯雜訊，再記錄 ε 與 δ。用電力變壓器溫度資料（ETT）比較 LSTM、QASA、QRWKV 與 QLSTM 等基準。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>訓練視窗</li><li>計算各樣本梯度</li><li>裁剪、聚合並加噪</li><li>更新模型並計算隱私預算</li></ol><figcaption>隱私機制作用在訓練更新。經典和混合模型要在相同預算下比較誤差。</figcaption></figure>
+<p>先給每筆梯度設最大長度，把超出的裁短。加高斯雜訊後，還要用批次採樣率、訓練步數、雜訊量與目標 δ 一起計算 ε。ETTh1 的實驗用 16 個時間格預測下一格，表 I 對應的是幾種相同設定下的雜訊倍率。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">每筆輸入算更新</span></li><li><span class="science-step">裁剪單筆梯度</span></li><li><span class="science-step">加入高斯雜訊</span></li><li><span class="science-step">同時量隱私與誤差</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
-<p>論文報告在相同的隱私預算下，Q-DPTS 的預測誤差較小。隱私限制固定後，才能把這個結果讀成效用上的改善。</p>
+<p>ETTh1 表 I 分別比較沒有隱私機制和多種雜訊倍率的平均誤差。以同一倍率來看，實驗中的 QASA 在 MAE 優於 LSTM，加入較大雜訊時各自的 MAE 都上升。</p>
+<p>σ = 1.0 時，表 I 裡 LSTM 的 MAE 為 0.3081，QASA 為 0.2809。QASA 自己從沒有加雜訊的 0.2415 往上升，顯示隱私–效用取捨仍在。等雜訊以外的會計設定相同，才可以用這一列討論固定預算的比較。</p>
+
+<figure class="science-chart" id="science-noise">
+  <figcaption><strong>加入雜訊後，預測誤差怎麼變？</strong><span>表 I，ETTh1，16 步輸入、1 步預測。 <a href="https://doi.org/10.1109/GCWkshps68340.2025.11591110">原論文</a></span></figcaption>
+  <a class="science-image" href="science-noise.png" aria-label="開啟大圖"><img src="science-noise.png" width="957" height="706" loading="lazy" alt="LSTM · 無 DP 0.2539; LSTM · σ=1 0.3081; QASA · 無 DP 0.2415; QASA · σ=1 0.2809"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">MAE（越低越好）</th></tr></thead>
+      <tbody><tr><th scope="row">LSTM · 無 DP</th><td>0.2539</td></tr><tr><th scope="row">LSTM · σ=1</th><td>0.3081</td></tr><tr><th scope="row">QASA · 無 DP</th><td>0.2415</td></tr><tr><th scope="row">QASA · σ=1</th><td>0.2809</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>電路提供的是模型架構，隱私來自裁剪、雜訊和預算計算。時間序列常有重疊的視窗，部署前還要確定隱私分析保護的單位是視窗、紀錄還是整個使用者。</p>
+
+<p>把單筆梯度想成一支箭頭。上限是 2、原箭頭長 5 時，裁剪保留它指的方向，把長度縮成 2。這明確限制單筆帶來的影響，批次加噪後才進一步用會計方法量化隱私。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/GCWkshps68340.2025.11591110">Q-DPTS: Quantum Differentially Private Time Series Forecasting via Variational Quantum Circuits</a></cite> · <a href="https://arxiv.org/abs/2508.05036">arXiv 預印本</a><br>CS Chen, SYC Chen · IEEE Global Communications Conference Workshop (GLOBECOM Workshop) 2025</p>

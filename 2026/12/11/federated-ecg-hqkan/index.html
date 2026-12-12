@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="使用不同醫院或裝置的心電圖時，各地病例比例不見得一樣。HQKAN 這篇問的是，在原始 ECG 留在各端的前提下，較小的分類模型能不能兼顧辨識和傳輸成本。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/science-clients.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>使用不同醫院或裝置的心電圖時，各地病例比例不見得一樣。HQKAN 這篇問的是，在原始 ECG 留在各端的前提下，較小的分類模型能不能兼顧辨識和傳輸成本。</p>
+<p class="science-example">想像幾個診所要一起訓練模型，卻各自只能看到自己的心電圖。其中一間比較常遇到某種心律，另一間很少。即使大家交換同樣大小的更新，它們從病例學到的東西也可能很不一樣。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究把量子啟發的 Kolmogorov–Arnold 網路與 MLP 放在相同的 FedAvg 流程。各端先據自身樣本訓練，再交換模型更新。MIT-BIH 分五類心律，INCART 分三類，並比較不同用戶端配置。</p>
+<p>FedAvg 的做法像定期交換課堂筆記。各端從同一版模型出發，用自己的資料更新，再將變動聚合成下一版。HQKAN 和 MLP 用同一套安排，便能比較分類結構本身如何影響少數類別與傳輸量。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">各地 ECG 留在來源</span></li><li><span class="science-step">客戶端 A</span><span class="science-step">客戶端 B</span><span class="science-step">其他客戶端</span></li><li><span class="science-step">伺服器平均</span></li><li><span class="science-step">比較分類與通訊</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>HQKAN 在多數整體及少數類別指標上有改善。MIT-BIH 減少 37.35% 可訓練參數和 24.89% 通訊成本，INCART 分別減少 44.81% 和 36.41%。</p>
+<p>在 32 個客戶端、資料分布不同的設定，MIT-BIH 的 macro-F1 從 0.698 到 0.761，INCART 從 0.838 到 0.850。macro-F1 先對每個類別單獨算，再讓它們等權平均。若某種少見心律始終猜錯，很多常見心律答對也無法把它抵掉。</p>
+
+<figure class="science-chart" id="science-clients">
+  <figcaption><strong>32 個客戶端上的聯邦 ECG 分類</strong><span>表 I、II，資料分布不同的 32-client 設定，五個種子的平均。 <a href="https://arxiv.org/abs/2608.13914">原論文</a></span></figcaption>
+  <a class="science-image" href="science-clients.png" aria-label="開啟大圖"><img src="science-clients.png" width="957" height="706" loading="lazy" alt="MIT-BIH · MLP 0.698; MIT-BIH · HQKAN 0.761; INCART · MLP 0.838; INCART · HQKAN 0.850"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">Macro-F1</th></tr></thead>
+      <tbody><tr><th scope="row">MIT-BIH · MLP</th><td>0.698</td></tr><tr><th scope="row">MIT-BIH · HQKAN</th><td>0.761</td></tr><tr><th scope="row">INCART · MLP</th><td>0.838</td></tr><tr><th scope="row">INCART · HQKAN</th><td>0.850</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>參數少和網路上實際少傳多少，是兩個要分開算的數字。聯邦訓練這裡的設計重點是原始 ECG 留在來源處，傳的是模型更新。上面量到的好處是分類和通訊效率。</p>
+
+<p>想像 100 條訊號裡有 98 條屬於最常見的類別。全部猜成那一類，準確率就有 98%，少見類別依然一條都找不到。這也是表裡平均 F1 要讓各類同等計分的原因。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite><br>CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan · arXiv 預印本</p>

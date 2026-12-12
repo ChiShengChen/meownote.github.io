@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="如果要一口氣預測十一年的太陽活動，峰值有多高、什麼時候來，可能比每個月剛好差多少更有意思。這篇用太陽週期試驗一個有閘門的序列記憶。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/science-solar.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>如果要一口氣預測十一年的太陽活動，峰值有多高、什麼時候來，可能比每個月剛好差多少更有意思。這篇用太陽週期試驗一個有閘門的序列記憶。</p>
+<p class="science-example">追一條會升會降的海浪，說水位平均差多少是一個問題，說最高點早到了幾分鐘是另一個。預報太陽黑子週期也是這樣。兩條波形可能在平均誤差上看起來類似，最高點位置卻差了很遠。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>Gated QKAN-FWP 用慢模組產生會隨時間更新的快速權重。純量閘門平衡保留舊權重與寫入新權重，單量子位元反覆編碼資料的函數提供非線性。太陽週期設定用 528 個月輸入預測接下來的 132 個月。</p>
+<p>快速權重是模型拿來存這段歷史的暫存表。慢模組接到新訊號後，會提出怎麼寫入暫存表；閘門再決定留下舊內容多少。單量子位重複把輸入轉成旋轉角度，提供能在這個流程中訓練的非線性。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">黑子月資料</span></li><li><span class="science-step">慢模組提出改動</span></li><li><span class="science-step">閘門更新快速權重</span></li><li><span class="science-step">預測整個週期</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>12.5k 參數的模型在比較中有較低的縮放 MSE、峰值振幅誤差與峰值時間誤差。研究亦把已訓練的快速模組放到 IonQ 與 IBM 裝置，在 1,024 次量測下和無噪聲模擬的相對 MSE 相差約 0.1% 以內。</p>
+<p>表 7 把黑子高峰時間的差用月數算。GQKAN-QKANFWP 的平均誤差是 21.89 個月，長版 LSTM 是 23.34 個月，WaveNet-LSTM 是 27.35 個月。改善有幅度，最好的模型仍可能差上接近兩年。所以這裡適合看長期預報的相對比較，而非把算出的月份當成日期約定。</p>
+
+<figure class="science-chart" id="science-solar">
+  <figcaption><strong>太陽黑子高峰的時間錯開多少？</strong><span>表 7，五個種子的平均。132 個月預報視窗。 <a href="https://arxiv.org/abs/2605.06734">原論文</a></span></figcaption>
+  <a class="science-image" href="science-solar.png" aria-label="開啟大圖"><img src="science-solar.png" width="957" height="706" loading="lazy" alt="GQKAN-QKANFWP 21.89; LSTM-L 23.34; WaveNet-LSTM 27.35; Vanilla RNN 39.59"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">高峰時間誤差（月）</th></tr></thead>
+      <tbody><tr><th scope="row">GQKAN-QKANFWP</th><td>21.89</td></tr><tr><th scope="row">LSTM-L</th><td>23.34</td></tr><tr><th scope="row">WaveNet-LSTM</th><td>27.35</td></tr><tr><th scope="row">Vanilla RNN</th><td>39.59</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>預測平均誤差很小，仍可能把峰值錯開好幾個月。所以這篇同時報振幅和時間誤差。上機實驗則是在問單一快速模組的推論保真度，是另一個工程問題。</p>

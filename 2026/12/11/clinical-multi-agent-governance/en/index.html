@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="If separate AI agents examine ICU labs, vitals, and clinical context before pooling their work, do they do better than one agent? The study compares both designs on the same clinical database.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/en/science-stay.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/clinical-multi-agent-governance/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>If separate AI agents examine ICU labs, vitals, and clinical context before pooling their work, do they do better than one agent? The study compares both designs on the same clinical database.</p>
+<p class="science-example">Think of a shift handoff. One person knows the lab results, another follows blood pressure and heart rate, and a third brings in the clinical context. Splitting attention can help with a larger record. The handoffs then matter for whether you can trace a conclusion back to the information behind it.</p>
 
 <h2 id="method">How the study works</h2>
 <p>Specialists read different parts of the eICU records. Their shared memory feeds agents for integration, prediction, transparency, and validation. A single agent is the comparison. The study evaluates mortality predictions, length-of-stay error, and transparency separately.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Labs, vitals, and context</li><li>Separate specialist agents</li><li>Shared memory and integration</li><li>Prediction, transparency, validation</li></ol><figcaption>Data flow in the multi-agent arm. A single agent handles the same task for comparison.</figcaption></figure>
+<p>The software version uses shared memory. The lab, vitals, and context agents pass their observations to an integration agent, followed by prediction, transparency, and validation. The experiment tests two ways to organize these tasks on the same eICU data and measures transparency separately.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Three types of records</span></li><li><span class="science-step">Lab agent</span><span class="science-step">Vitals agent</span><span class="science-step">Context agent</span></li><li><span class="science-step">Integrate shared memory</span></li><li><span class="science-step">Predict and verify</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The multi-agent system reached 59% mortality prediction accuracy, compared with 56% for a single agent. Mean length-of-stay error fell from 5.82 to 4.37 days. On transparency, the single agent scored 86.21 and the multi-agent system scored 85.5.</p>
+<p>Over eight runs in Table I, average length-of-stay error drops from 5.82 to 4.37 days, a difference of 1.45 days. Mortality prediction rises from 55.7% to 58.6%. These are benchmark results. A separate deployment study would ask which decisions would change and whether a clinician could check the underlying information.</p>
+
+<figure class="science-chart" id="science-stay">
+  <figcaption><strong>Mean length-of-stay prediction error</strong><span>Preprint Table I, means across eight runs. <a href="https://doi.org/10.1109/CIBCB66090.2025.11177136">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-stay.png" aria-label="Open full-size figure"><img src="science-stay.png" width="957" height="490" loading="lazy" alt="Single agent 5.82; Multiple agents 4.37"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Days (lower is better)</th></tr></thead>
+      <tbody><tr><th scope="row">Single agent</th><td>5.82</td></tr><tr><th scope="row">Multiple agents</th><td>4.37</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Specialization lets each information source be handled separately. It also adds more handoffs to trace. Length-of-stay estimates improved in this comparison while the transparency score stayed slightly lower. Those metrics answer different questions.</p>

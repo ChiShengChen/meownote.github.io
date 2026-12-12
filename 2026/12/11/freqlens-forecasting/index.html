@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/freqlens-forecasting/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="交通模型說明天早上又會塞車。它靠的是一天一次的上班週期，還是一天兩次的尖峰？FreqLens 想把預測拆到頻率這一層。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/freqlens-forecasting/science-traffic.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/freqlens-forecasting/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/freqlens-forecasting/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>交通模型說明天早上又會塞車。它靠的是一天一次的上班週期，還是一天兩次的尖峰？FreqLens 想把預測拆到頻率這一層。</p>
+<p class="science-example">家裡的用電每天都有一個大循環，用早晚電器時還可能出現半天的節奏。你可以把預測想成同時聽幾條節拍，今天哪一拍最影響下一個小時，要等模型做出一次實際預測才知道。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>模型把頻率當成可訓練參數，並用多樣性正則化避免大家擠在同一個頻率。學出週期之後，再用符合 Shapley 值的歸因衡量各頻率對當次預測的貢獻。頻率的位置和它的貢獻是兩個輸出。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>一段歷史訊號</li><li>從資料學到的頻率</li><li>時間序列預測</li><li>各頻率的貢獻</li></ol><figcaption>頻率發現找出模型可用的週期，歸因再衡量每個週期對這次預測的作用。</figcaption></figure>
+<p>一般頻譜可以先找原始資料中的大尖峰。FreqLens 把週期當成參數，訓練時從預測的誤差回頭調整它。接著讓不同頻率能各自加入或拿掉，計算某個頻率平均讓預測移多少。這個歸因的對象是模型輸出，和原資料有多強的週期是兩件事。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">連續觀測</span></li><li><span class="science-step">學出不同節拍</span></li><li><span class="science-step">合成未來預測</span></li><li><span class="science-step">逐頻率算貢獻</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>交通資料的五次獨立實驗都找到接近一天和半天的成分，平均週期分別是 24.6 ± 0.1 小時與 11.8 ± 0.1 小時。天氣資料還發現週期比輸入窗長約十倍的成分。</p>
+<p>表 3 在交通資料挑 FFT 振幅最大的兩個尖峰，只找到約 24.1 小時的日循環。FreqLens 在這組設計裡學到 24.6 與 11.8 小時。這提示模型學週期時能利用預測目標，和只看訊號振幅的選法會挑到不同成分。交通資料中的週與月週期則沒有在五次都找到。</p>
+
+<figure class="science-chart" id="science-traffic">
+  <figcaption><strong>交通資料裡學到的兩個週期</strong><span>表 2，五個種子的平均。日與半日參考週期為 24 和 12 小時。 <a href="https://arxiv.org/abs/2602.08768">原論文</a></span></figcaption>
+  <a class="science-image" href="science-traffic.png" aria-label="開啟大圖"><img src="science-traffic.png" width="957" height="706" loading="lazy" alt="日週期 · 參考 24; 日週期 · FreqLens 24.6; 半日 · 參考 12; 半日 · FreqLens 11.8"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">週期（小時）</th></tr></thead>
+      <tbody><tr><th scope="row">日週期 · 參考</th><td>24</td></tr><tr><th scope="row">日週期 · FreqLens</th><td>24.6</td></tr><tr><th scope="row">半日 · 參考</th><td>12</td></tr><tr><th scope="row">半日 · FreqLens</th><td>11.8</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>學到的頻率來自訓練資料，單次輸入不用完整跨過一週才有機會用到週期線索。Shapley 歸因則說明模型這次怎麼用它。這兩層資訊讓「資料裡有週期」和「預測有靠這個週期」可以分開檢驗。</p>

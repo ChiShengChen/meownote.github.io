@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +200,19 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>供應鏈資料既有每個節點的歷史，也可能有節點之間的關係。這篇用 SupplyGraph 來預測需求，一個關鍵問題是分數來自時間窗，還是來自圖上的連線。</p>
+<p class="science-example">想像連鎖麵包店做明天備料：可以只看自己的銷量，也可以順便看鄰店昨天是否缺貨、上游工廠的出貨。圖神經網路通常用邊把資料從相連的節點送過去。這篇其中一個實驗恰好只設了各節點通往自己的邊。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究比較 MLP、GNN 與 GCN，採用 7:2:1 的訓練、驗證、測試切分並用 MAE、MSE 評分。單節點實驗把 164 個節點的歷史疊成時間窗，鄰接矩陣設定為單位矩陣，各節點只有自迴圈。</p>
+<p>把 164 個節點各自幾天的資料疊起來，可以做出每個時間窗的輸入。鄰接矩陣用單位矩陣時，圖上的聚合保留每個節點自己的訊號。後面的全連接層仍能學出複雜的特徵，研究就有了利用時序本身的對照。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">節點需求歷史</span></li><li><span class="science-step">疊成時間窗</span></li><li><span class="science-step">自迴圈圖聚合</span></li><li><span class="science-step">各產品的需求預測</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>論文對單節點任務的結論是，即使在這個自迴圈設定下，時序資料也能讓模型學到需求的非線性模式。逐產品結果並沒有固定的優勢，例如表 1 的 POP015K 在 GNN 的測試 MSE 高於 MLP。</p>
+<p>表 1 裡拿 POP015K 來看，MLP 的 MSE 為 60.3381，GNN 為 72.2665。別的產品和另一種任務也有不同排序。逐產品的數字比只看模型名字有用。若要問「連上鄰店能不能進步」，還要保持時間窗一致，再用真實供應鏈關係替換自迴圈。</p>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>單位矩陣沒有節點間訊息可傳，這個實驗能說明時間特徵和模型如何預測個別節點。要單獨量到供應鏈關係的價值，我會保留相同時間窗，再比較真實連線和只有自迴圈的圖。</p>

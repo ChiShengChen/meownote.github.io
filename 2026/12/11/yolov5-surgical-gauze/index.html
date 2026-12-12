@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/yolov5-surgical-gauze/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="影片裡一塊紗布只出現幾秒，模型要在畫面中找到它，也要夠快才能接到追蹤流程。這篇研究以 YOLOv5x6 做術中影片的即時紗布偵測。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/yolov5-surgical-gauze/science-visibility.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/yolov5-surgical-gauze/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/yolov5-surgical-gauze/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>影片裡一塊紗布只出現幾秒，模型要在畫面中找到它，也要夠快才能接到追蹤流程。這篇研究以 YOLOv5x6 做術中影片的即時紗布偵測。</p>
+<p class="science-example">如果只有一小角白布從畫面邊緣露出來，人要多看幾秒才確定。只看當格畫面的偵測器更容易漏掉這種情況。這篇最適合一起看「整體分數」和「碰到哪類遮擋會失手」。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究用腹腔鏡影片訓練 YOLOv5x6，對測試畫面計算陽性預測值、敏感度與平均精確率（mAP）。另外把標記和過濾後的偵測轉成紗布出現時間軸，與人工標註對照。</p>
+<p>YOLO 在單次推論中同時預測類別與邊界框。系統把每張畫面有沒有可信的紗布框，畫在影片時間軸上。每張 11.3 ms 是測試硬體的模型運算時間，整段影片還需要解碼、傳輸和顯示。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">腹腔鏡影格</span></li><li><span class="science-step">YOLO 一次輸出標籤和框</span></li><li><span class="science-step">標記紗布出現</span></li><li><span class="science-step">按遮擋狀況評估</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>測試的陽性預測值是 0.920、敏感度 0.828、mAP 0.881。模型推論每圖 11.3 ms，加入標記與過濾後的平均準確率是 0.899。前一組數字是畫面的偵測，後一個數字描述過濾後的結果。</p>
+<p>表 1 把畫面依狀況分組。乾淨紗布的召回率為 99.6%，模糊時 73.3%，只露出一小部分時是 45.7%。在後者，約有一半可見影格沒有被抓到。把時間軸當成搜尋提示時，這會影響人要回看多長的片段。</p>
+
+<figure class="science-chart" id="science-visibility">
+  <figcaption><strong>紗布看不清楚時，能抓到多少？</strong><span>表 1，測試集按畫面條件分組。 <a href="https://doi.org/10.1007/s10439-022-03033-9">原論文</a></span></figcaption>
+  <a class="science-image" href="science-visibility.png" aria-label="開啟大圖"><img src="science-visibility.png" width="957" height="706" loading="lazy" alt="清楚 99.6; 部分沾血 97.0; 模糊 73.3; 僅部分可見 45.7"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">召回率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">清楚</th><td>99.6</td></tr><tr><th scope="row">部分沾血</th><td>97.0</td></tr><tr><th scope="row">模糊</th><td>73.3</td></tr><tr><th scope="row">僅部分可見</th><td>45.7</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>推論快只是即時流程的一部分，影片讀取、標記和顯示也要時間。0.828 的敏感度還告訴我們，畫面中的可見紗布有一部分會漏掉。用時間軸回看漏報是否聚成整段，比單看每幀耗時更接近原來的用途。</p>

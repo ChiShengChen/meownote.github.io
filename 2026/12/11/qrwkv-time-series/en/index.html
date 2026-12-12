@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="A sine wave, a chaotic series, and a signal that abruptly changes regimes all involve predicting the next point. They pose different problems. This study asks on which patterns quantum channel mixing helps.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/en/science-oscillators.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>A sine wave, a chaotic series, and a signal that abruptly changes regimes all involve predicting the next point. They pose different problems. This study asks on which patterns quantum channel mixing helps.</p>
+<p class="science-example">A steady beat gives you a good clue for its next tick. If someone suddenly switches the speed, the established pattern can lead you astray. Averaging across “time series” can hide that two forecasts are solving different problems.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study retains RWKV’s time mixing and puts a differentiable variational circuit into part of the feedforward channel mixer. It compares the hybrid and original on ten engineered sequences, including ARMA, chaotic logistic maps, periodic waves, and regime changes.</p>
+<p>RWKV separates memory across time from mixing features at one step. The hybrid keeps the time route and uses a trainable quantum circuit for part of the channel mixer. The synthetic signals have known origins, so the same architectural change can be compared on similar tasks with and without noise.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Synthetic signal history</span></li><li><span class="science-step">Keep the time mixer</span></li><li><span class="science-step">Replace part of the channel mixer</span></li><li><span class="science-step">Compare errors by waveform</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
-<p>The hybrid wins six of ten cases, including chaotic logistic, sine, triangle, and ARMA signals. The original leads on piecewise regimes, square waves, and seasonal trends, among other tasks.</p>
+<p>Table 1 marks six of ten tasks as better for the hybrid, including chaotic logistic, sine, triangle, and ARMA. The classical model has lower MAE and MSE on the clean damped oscillator and piecewise regimes. The hybrid’s square-wave MAE is lower while its MSE is higher.</p>
+<p>In Table 1, on the clean damped oscillator, MAE is 0.3891 for classical RWKV and 0.5221 for the hybrid. The noisy oscillator gives 0.0720 versus 0.0490. The tasks use different scales, so the chart sets each classical baseline to 100% and compares the direction within each pair.</p>
+
+<figure class="science-chart" id="science-oscillators">
+  <figcaption><strong>Hybrid error changes direction between oscillator tasks</strong><span>Calculated from Table 1. 100% is the classical baseline for each task. <a href="https://arxiv.org/abs/2505.13524">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-oscillators.png" aria-label="Open full-size figure"><img src="science-oscillators.png" width="957" height="490" loading="lazy" alt="Clean damped oscillator 134.2; Noisy damped oscillator 68.1"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Hybrid MAE / per-task classical MAE (%)</th></tr></thead>
+      <tbody><tr><th scope="row">Clean damped oscillator</th><td>134.2</td></tr><tr><th scope="row">Noisy damped oscillator</th><td>68.1</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>With synthetic data, we know what structure each series contains. Six wins and four losses make it worth asking whether a signal is smooth, jumps suddenly, or contains noise, then tracing which kinds of forecasts improve.</p>

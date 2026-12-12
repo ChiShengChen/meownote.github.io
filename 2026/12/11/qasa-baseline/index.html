@@ -86,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -200,9 +201,11 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>Transformer 加上一層小量子電路後，某些時間序列預測得更準。論文想找到原因，所以把量子電路和同樣窄的經典映射放在一起比。</p>
+<p class="science-example">假設你把一段很長的會議整理成兩句。摘要有用，可能因為它挑出了最重要的訊息。這時再換一支不同的筆來寫，同樣兩句也可能有一樣的幫助。QASA 的研究把「寫得短」和「用哪種方式寫」變成可分開測的兩件事。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>主實驗在最後一個編碼層的 value 路徑加入 36 參數的量子瓶頸，另外做一個同位置、40 參數的經典低秩瓶頸。固定其餘模型與訓練設定，在合成訊號與 ETTh1 上比較兩者和原版 Transformer。</p>
+<p>瓶頸把高維的 token 降到很少幾個數，經過變換後再投回原維度。36 個參數的電路和 40 個參數的低秩經典模組，都佔了模型中同一個位置。這個對照比拿大小差很多的模型比較，更能隔離壓縮本身的貢獻。</p>
 
 <h3 id="value-projection">最後一層的特徵瓶頸</h3>
 <p>公開的 QASA benchmark 程式先在最後一層執行標準多頭自注意力，接著把每個 token 的向量降維，送入含 36 個可訓練量子參數的電路，再升回原維度並接前饋網路。論文稱比較中的這個模組為 value bottleneck。為了測試較窄的特徵路徑本身有多少影響，實驗再加入同位置的經典對照。</p>
@@ -215,6 +218,7 @@
 
 <h2 id="results">看到了什麼結果</h2>
 <p>混沌 logistic 任務的平均 MAE 從原版的 0.373 降到 QASA 的 0.341，經典瓶頸也達到 0.344。回到震盪規律不同的訊號，表現會換順序。例如乾淨的阻尼振盪任務，原版的 MAE 最低。</p>
+<p>在 ETTh1 的真實變壓器油溫比較中，原版、經典瓶頸和 QASA 的 MAE 是 0.0718、0.0621、0.0675。經典瓶頸在這一列更低。再回頭看合成訊號的好幾列，才會發現窄特徵路徑的效果取決於訊號本身。這解釋為何圖要同時給出它幫到和幫不到的例子。</p>
 
 <h3 id="compare-results">三個模型一起看</h3>
 <figure>

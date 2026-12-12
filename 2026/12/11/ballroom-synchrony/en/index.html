@@ -200,13 +200,25 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Judges might agree one pair of dancers moved more in sync without saying which second or body segment made the difference. The paper breaks synchrony down into frame-level similarities in direction.</p>
+<p class="science-example">Two dancers of different heights may extend their arms together without their hands reaching the same height. You can ask whether the elbow-to-wrist arrows turn in the same direction at the same time. That question separates a useful part of synchrony from some differences in body size.</p>
 
 <h2 id="method">How the study works</h2>
 <p>YOLOv8 estimates each dancer’s joint positions. The system turns joints into limb vectors, normalizes the lengths, compares directions, and weights the segment scores. Each score can then be traced to a time in the video.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Ballroom dance video</li><li>YOLOv8 joint positions</li><li>Normalized limb vectors</li><li>Framewise weighted comparison</li></ol><figcaption>Joint positions are converted into limb vectors before comparing the dancers limb by limb.</figcaption></figure>
+<p>YOLOv8 finds joints such as shoulders, elbows, and knees in the video. Subtracting their coordinates makes limb vectors; dividing by length preserves orientation. Compare corresponding vectors in a frame and combine limb scores with weights. A hidden joint can also make the corresponding arrow unreliable.</p>
+<p>The study records 60 frames per second. The authors’ manuscript fills missing keypoints with cubic-spline interpolation, then summarizes scores over seconds. Viewers can revisit a low-scoring second and ask whether upper or lower limbs diverged, keeping in mind that interpolation can smooth brief changes.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Paired video frames</span></li><li><span class="science-step">Locate both dancers’ joints</span></li><li><span class="science-step">Compare normalized limb directions</span></li><li><span class="science-step">Weight and compare with judges</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
-<p>Compared with rankings from three judges, the system matches the first-place choice and orders second and third differently. This preprint shows overlap and disagreement between measured synchrony and judging of the performance as a whole.</p>
+<p>The three judges and the system all compare the same three videos. The judges are asked to focus on synchronization. The system first scores upper- and lower-limb movement separately, then combines the frame-level measurements.</p>
+<p>The preprint comparison reports agreement with the three judges on first place and divergence for second and third. To understand a disagreement, look for a segment where joint directions align but the beat or movement onset could differ. The vector score captures the part of synchrony the camera can measure in this setup.</p>
+
+<figure class="science-chart science-concept" id="science-concept">
+  <figcaption><strong>Keep the limb direction, normalize the length</strong><span>Method sketch based on the authors’ manuscript: make limb vectors from 2D joint coordinates, normalize, then compare. <a href="https://doi.org/10.2139/ssrn.5603878">Original paper</a></span></figcaption>
+  <img src="science-concept.png" width="1270" height="565" loading="lazy" alt="The original A and B vectors differ in length. After normalization they have the same length and direction.">
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Length normalization makes it possible to compare direction even when two arms differ in length. To explain a discrepancy with the judges, go back to the clip and see which movements the synchrony metric is picking up.</p>

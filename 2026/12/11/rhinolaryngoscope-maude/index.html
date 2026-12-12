@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="一張鼻咽喉內視鏡故障排行榜，背後的分母是什麼？這篇用 FDA 的 MAUDE 資料庫找出實務上常被通報的問題類型，分析對象是通報件數。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/science-reports.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>一張鼻咽喉內視鏡故障排行榜，背後的分母是什麼？這篇用 FDA 的 MAUDE 資料庫找出實務上常被通報的問題類型，分析對象是通報件數。</p>
+<p class="science-example">如果你只看客服收到的維修單，常被報修的零件很容易找出來。要算整批機器的故障率，還得知道總共賣了多少、用了幾次。MAUDE 可以想成醫療器材的問題登記簿，尤其適合先找出值得再追查的重複模式。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究整理 2016 至 2023 年的上市後通報，依照裝置故障與傷害類型分類。同一份資料既能看到裝置哪裡出了問題，也能把患者相關事件另行整理。</p>
+<p>研究把通報拆成「裝置出了什麼問題」和「病人遇到什麼事件」兩份分類。破損或影像不清是第一種，出血是第二種。同一份報告可能提供裝置端與病人端兩種資訊，所以讀每一欄先確認計數到底在數什麼。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">上市後事件通報</span></li><li><span class="science-step">篩選鼻咽喉內視鏡</span></li><li><span class="science-step">分開整理故障與事件</span></li><li><span class="science-step">計算類別件數</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>2,591 件通報裡有 2,534 件裝置故障、56 件傷害和 1 件死亡。裝置問題以破損（1,058 件）、漏液（632 件）與影像品質不佳（467 件）為主。患者相關事件以通報中的出血最常見。</p>
+<p>把最常見的三種裝置問題畫成條形圖，破損、漏液、影像不佳的量級就出來了。這個排序可以幫你理解回溯報告中哪些類別反覆出現。不同器材的使用量和上報習慣沒有同時標準化，圖上的高低留在這一批通報的尺度內。</p>
+
+<figure class="science-chart" id="science-reports">
+  <figcaption><strong>通報件數最多的三種裝置問題</strong><span>結果章節，2016–2023 年 MAUDE 通報。 <a href="https://humanfactors.jmir.org/2025/1/e67036/">原論文</a></span></figcaption>
+  <a class="science-image" href="science-reports.png" aria-label="開啟大圖"><img src="science-reports.png" width="957" height="598" loading="lazy" alt="破損 1,058; 漏液 632; 影像品質不佳 467"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">通報件數</th></tr></thead>
+      <tbody><tr><th scope="row">破損</th><td>1,058</td></tr><tr><th scope="row">漏液</th><td>632</td></tr><tr><th scope="row">影像品質不佳</th><td>467</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>40.8% 是破損通報占這批資料的比例。資料沒有同一期間的總使用次數，因此這些數字擅長回答「通報集中在哪裡」，也會受到上報習慣影響。</p>

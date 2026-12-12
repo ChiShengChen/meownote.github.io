@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poets-regional-language/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="沒有作者簡介，讀一位唐代詩人的作品時，詩裡會不會留下一點南北方的線索？這篇把國文課上會讀到的意象，變成可以用史料核對的預測。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poets-regional-language/science-origin.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poets-regional-language/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poets-regional-language/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>沒有作者簡介，讀一位唐代詩人的作品時，詩裡會不會留下一點南北方的線索？這篇把國文課上會讀到的意象，變成可以用史料核對的預測。</p>
+<p class="science-example">如果讀到「江南」就猜南方，會猜對一些詩。要是北方詩人也常寫江南，模型就得靠其他搭配、意象和典故來判斷。把同一位詩人的幾首詩放在一起，通常比只讀一句更能看出一個人的用語習慣。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究合併同一位詩人的作品，連到 CBDB 籍貫，得到分布於十道的 357 位詩人。用字元 n-gram 的 TF-IDF、季節、意象和典故做特徵，按詩人做驗證，避免同人的不同詩跨進訓練和測試。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>《全唐詩》按詩人彙整</li><li>連到 CBDB 籍貫</li><li>從作品抽取語言特徵</li><li>以詩人為單位驗證</li></ol><figcaption>詩人是分析單位，每位詩人的作品歸在一起，再看語言特徵能否預測地域。</figcaption></figure>
+<p>研究用 TF-IDF 強調對這位詩人常見、對其他詩人相對少見的字組，也把意象與季節等資訊組成可讀的特徵。CBDB 的出生或籍貫位置提供分類標籤，作品依作者合併後才做五折評估。這個分法可以降低辨認同一人的文風就答對的風險。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">按詩人整理作品</span></li><li><span class="science-step">連上 CBDB 地域</span></li><li><span class="science-step">抽字組、意象與典故</span></li><li><span class="science-step">分開驗證不同詩人</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>南北分類準確率 0.69，多數類別基準是 0.53。訊號在盛唐弱、晚唐較清楚。吃整個作品集的 GuwenBERT 表徵也只和 TF-IDF 相近。論文另外報告詩語距離與地理距離的相關是探索性的，約為 p = 0.09。</p>
+<p>表 1 中多數基準 53%，線性 SVM 64%，MLP 69%。圖 7 的年代內比較，在盛唐約 50%、晚唐約 68%。這支模型有時把南方詩人猜北方，值得回到作品和生平找例子。宮廷語體的影響是研究提出的解釋，需要由史料再驗證。</p>
+
+<figure class="science-chart" id="science-origin">
+  <figcaption><strong>從詩猜南北，模型比多數猜法準多少？</strong><span>表 1，按詩人做五折交叉驗證。 <a href="https://arxiv.org/abs/2606.24093">原論文</a></span></figcaption>
+  <a class="science-image" href="science-origin.png" aria-label="開啟大圖"><img src="science-origin.png" width="957" height="706" loading="lazy" alt="多數基準 53; 線性 SVM 64; 隨機森林 67; MLP 69"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">多數基準</th><td>53</td></tr><tr><th scope="row">線性 SVM</th><td>64</td></tr><tr><th scope="row">隨機森林</th><td>67</td></tr><tr><th scope="row">MLP</th><td>69</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>猜錯的詩人有時比猜對的更有意思。初唐有些南方詩人讀起來像北方，論文提出宮廷語體影響作為歷史解釋。模型幫忙指向該回去讀哪位詩人。風格來源還要用活動地點、年代和作品細讀一起查。</p>

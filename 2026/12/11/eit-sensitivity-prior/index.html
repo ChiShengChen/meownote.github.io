@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,18 +200,27 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>同樣是導電率升高，把變化放在電極旁邊或物體中央，外圈看到的訊號會不同。敏感度矩陣記錄這些位置對量測的影響，SPfusion 想學的正是這張矩陣。</p>
+<p class="science-example">想像把一滴鹽水放進水槽。它落在電極旁邊和落在中央，可能讓同一組電壓計做出不同反應。把一小塊位置當成一個格子，每格導電率變一下，所有電極跟著變多少。把這些影響排起來，就得到敏感度矩陣。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>SPfusion 用條件擴散生成不均勻的敏感度先驗。先以粗訓練穩定生成，再做細訓練保留細節。去噪網路同時看直角座標和極座標的表徵，生成的矩陣再交給模型式求解器，從電極量測反推圖像。</p>
+<p>SPfusion 用直角和極座標的兩種視角整理訊號。前者像方格地圖，容易描述相鄰的位置；後者沿著電極圍成的圓形結構表達角度與距離。擴散模型學的是反問題所需的敏感度先驗，你仍然用一個重建器把這個先驗和當次電極量測合起來。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">不同位置改變導電率</span></li><li><span class="science-step">直角座標的空間特徵</span><span class="science-step">極座標的方向特徵</span></li><li><span class="science-step">生成敏感度矩陣</span></li><li><span class="science-step">電極資料反推影像</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>實驗用模擬、實機量測和公開基準，比較了監督式、非監督式和其他擴散方法。論文報告重建的準確度和穩定性都有改善。要比較的輸出仍是導電率重建，即使學習模組直接生成的是敏感度矩陣。</p>
+<p>如果圖看起來清楚，先回頭問是資料變多，還是模型更善用原本的量測。論文在模擬資料、實體量測和外部基準對照重建精度與穩定度。模型的價值是換掉固定的敏感度描述之後，在這些測試裡能比較可靠地把變化放回對的位置。</p>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這個設計的看點是它改變了反推過程看待每筆量測的方式。舉例來說，如果系統矩陣把中央的變化映射得太弱，求解器就很難把那點辨認出來。由生成模型提供先驗後，影像依然經過同一類物理反問題求解。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/TII.2025.3642293">Unsupervised Sensitivity Prior Generation With Diffusion Model for EIT Image Reconstruction</a></cite><br>Z Wang, T Zhang, X Zhang, R Fu, D de la Calle, CS Chen, AE Loshelder, et al · IEEE Transactions on Industrial Informatics</p>
+
+<p class="source-detail">方法圖及文中數據依公開摘要整理。</p>
 
 <h2 id="related">延伸閱讀</h2>
 <ul>

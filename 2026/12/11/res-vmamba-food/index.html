@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="長得差不多的菜，要靠切法、配料或紋理來分。ResVMamba 的問題是，要怎麼在同一個模型捕捉整盤菜的排列，也保留幾塊配料的小特徵？">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/science-results.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>長得差不多的菜，要靠切法、配料或紋理來分。ResVMamba 的問題是，要怎麼在同一個模型捕捉整盤菜的排列，也保留幾塊配料的小特徵？</p>
+<p class="science-example">滷肉和紅燒肉的照片，從遠看都可能是深色方塊。分類需要看到肉的切法、表面的油亮、配菜和餐盤的整體排列。只看局部或只看一整盤，都可能把某種關鍵線索漏掉。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究將 selective state-space 模型放進視覺骨幹，透過掃描傳遞較遠位置的資訊，再用深層殘差路徑保留有辨識力的局部資訊。在含 241 個細類的 CNFOOD-241 上，拿 VMamba 與其他影像模型做對照。</p>
+<p>VMamba 用選擇性狀態空間把影像位置整理成掃描路徑，讓較遠的圖像區域也能影響表徵。深層殘差替資料和梯度留一條比較短的通路。專文比較的是同一批菜色與切分方法，而不是直接拿不同資料集的百分比替架構排名。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">菜色照片</span></li><li><span class="science-step">掃描保留遠距資訊</span></li><li><span class="science-step">殘差路徑保留特徵</span></li><li><span class="science-step">預測細分類別</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>PLOS ONE 期刊版的 ResVMamba 報告 top-1 81.70%、top-5 96.83%，top-1 比同表的 VMamba-S 高 1.12 個百分點。早期預印本的無預訓練設定報告 79.54%，是另一個設定。</p>
+<p>原文表 3 的 CMAL-Net top-1 是 78.56%，VMamba-S 是 80.58%，ResVMamba 是 81.70%。換句話說，這個設定下殘差版的增量相對 VMamba-S 是 1.12 個百分點。top-5 差距則小得多，適合把問題定位到「正解已在候選裡，能否排到第一」。</p>
+
+<figure class="science-chart" id="science-results">
+  <figcaption><strong>CNFOOD-241 的食物分類首選</strong><span>期刊原文表 3，同一資料切分的測試結果。 <a href="https://doi.org/10.1371/journal.pone.0322695">原論文</a></span></figcaption>
+  <a class="science-image" href="science-results.png" aria-label="開啟大圖"><img src="science-results.png" width="957" height="598" loading="lazy" alt="CMAL-Net 78.56; VMamba-S 80.58; ResVMamba 81.70"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">Top-1 準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">CMAL-Net</th><td>78.56</td></tr><tr><th scope="row">VMamba-S</th><td>80.58</td></tr><tr><th scope="row">ResVMamba</th><td>81.70</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>從同表結果可以追問殘差模組增加了多少。版本之間只看最後一個百分比容易混到預訓練和切分的差異。對外帶餐照片這類新場景，容易搞混哪些類別也值得單獨評估。</p>
+
+<p>也可以想像一個測試集有許多同款炒飯，卻只有幾張某種少見糕點。每張圖等權的 top-1 仍會比較受炒飯影響。分類品質若要反映少見菜色，可以加看逐類結果，找出最容易混淆的菜。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1371/journal.pone.0322695">Improving fine-grained food classification using deep residual learning and selective state space models</a></cite> · <a href="https://arxiv.org/abs/2402.15761">Res-VMamba 預印本</a><br>CS Chen, GY Chen, D Zhou, D Jiang, D Chen, SH Chang · PLoS ONE</p>

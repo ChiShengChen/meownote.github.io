@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +200,19 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>腦波分類和控制實體裝置差著一段路。這篇研究做了一個小型機器人原型，想知道運動想像的 EEG 經過辨識後，能否進到即時動作流程。</p>
+<p class="science-example">用手機語音輸入時，少聽一個字可能只讓句子怪一點。如果介面把每次判斷直接變成一個動作，錯一筆就有看得見的影響。腦波裝置有類似落差：在表格上交出一個分類，和在時間上交出一串穩定的分類，分數不能互換。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究用自建的運動想像資料，讓預訓練的 Vision Transformer（ViT）判斷錄到的 EEG 分段對應哪一類，再把預測類別接到原型的動作介面。從訊號到動作，前半段的分類錯誤會一路傳到後半段。</p>
+<p>這個原型把錄到的運動想像 EEG 分段，餵給預訓練的 Vision Transformer。可以把模型理解成把一小塊訊號當成一個區段來看，最後把整個樣本送到分類輸出。示意圖畫到模型和一般裝置介面為止，重點是 EEG 的不確定性怎麼傳到介面。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">腦波片段</span></li><li><span class="science-step">模型整理訊號</span></li><li><span class="science-step">辨識意圖類別</span></li><li><span class="science-step">裝置介面</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>結果章節報告在這個自建資料集上，整體分類準確率為 57.41%。研究實作了從 EEG 分類到裝置動作的原型，也觀察到不同人與不同次量測的腦波變異會讓控制不穩。</p>
+<p>原文結果章節的 57.41% 是自建資料集整體分類準確率。報告指出原始訊號處理、跨人與跨次量測的變異都是挑戰。想評估一段即時體驗，可以把每一小段分類畫在時間軸，再問同類預測會維持多久，以及錯誤是否成串出現。</p>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>57.41% 量的是資料集的分類。看即時控制還要問一串預測會不會連續跳類，以及從輸入到動作要等多久。把這兩種評估分開，就知道原型還卡在哪一段。</p>

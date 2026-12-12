@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,18 +200,25 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>When a qubit exchanges energy with its surroundings, the dissipation rate is hidden from the sensor. This paper asks whether observable trajectories reveal how fast dissipation happens and how that rate changes over time.</p>
+<p class="science-example">Imagine hearing a pendulum in another room and noticing that the swings grow quieter. You can infer something about friction even without seeing where it acts. Quantum experiments can likewise use trajectories to infer environmental effects and ask whether two possible explanations would look the same to the sensors.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study uses Lindblad dynamics and gives a Transformer time series of a few observables to reconstruct dissipation. Inference takes neither the initial state nor the Hamiltonian as input. Examples range from single qubits and interacting pairs to a Jaynes–Cummings model with cavity loss.</p>
+<p>For the Jaynes–Cummings example with a qubit and a cavity mode, each of two time-varying dissipation rates has three polynomial coefficients. The model reads trajectories of three observables and returns those six coefficients. It estimates a compact description of the curves rather than an unrelated value at every moment.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Three observable trajectories</span></li><li><span class="science-step">Transformer models dynamics</span></li><li><span class="science-step">Estimate six coefficients</span></li><li><span class="science-step">Recover two rate curves</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The authors reconstruct fixed and time-dependent dissipation rates in these settings. Under stated assumptions, they also analyze whether a small set of observables uniquely determines the jump rates. Accuracy measures how well the method estimates rates, and uniqueness asks whether the observations identify them.</p>
+<p>Figure 3 compares simulator coefficients with estimates. Reconstructing those curves relies on the modeled dynamics and the assumed family of rate curves. A new device with different cavity loss and qubit decay would first need observable trajectories that distinguish the two effects.</p>
 
 <h2 id="meaning">What the results mean</h2>
 <p>If two dissipation profiles leave identical tracks on your sensors, a model has no evidence for choosing between them. The theoretical part gives conditions under which the inverse problem has enough information to answer.</p>
 
 <h2 id="paper">Read the paper</h2>
-<p class="paper-source"><cite><a href="https://doi.org/10.1103/gsxk-45mk">Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics</a></cite><br>CS Chen, EJ Kuo · Physical Review A</p>
+<p class="paper-source"><cite><a href="https://doi.org/10.1103/gsxk-45mk">Unraveling quantum environments: Transformer-assisted learning in Lindblad dynamics</a></cite> · <a href="https://arxiv.org/abs/2505.06928">Open preprint</a><br>CS Chen, EJ Kuo · Physical Review A</p>
 
 <h2 id="related">Related reading</h2>
 <ul>

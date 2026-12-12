@@ -86,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -200,9 +201,11 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>When an EEG-generated picture looks right, what part did it get right? NECOMIMI separates two questions: whether an EEG representation matches the image and whether a generated image preserves the object or scene concept the participant saw.</p>
+<p class="science-example">Suppose you give a friend three clues about a photograph: plane, sea, deck. Their drawing may get the plane right while inventing the lighting, color, and wings. EEG-to-image generation also splits the information carried by the recording from the details the generator fills in.</p>
 
 <h2 id="method">How the study works</h2>
 <p>NERV encodes EEG into a vector aligned with image representations. The study first does matching on unseen categories, then uses the vector to condition a diffusion generator. Its CAT score adds a category-level semantic check for the outputs.</p>
+<p>Figure 3 gives a useful comparison. The first row has stimulus images and the second gives the generator their CLIP image representations. The third uses EEG alone as its condition. The fourth adds a diffusion prior to bring EEG features closer to image features. Each column shares one original stimulus, so the changes can be read across rows.</p>
 
 <h3 id="four-rows">Four rows for the same visual stimulus</h3>
 <p>The top row shows the images presented during EEG recording. The second conditions the generator on a CLIP embedding of the original image, which provides a reference for what the generator can do with a rich visual prompt. The third passes an EEG embedding directly to the generator. The fourth first maps the EEG embedding into a CLIP-like representation with a diffusion prior.</p>
@@ -220,6 +223,7 @@
 
 <h2 id="results">What the study found</h2>
 <p>In the journal paper, the two-stage EEG generator averages FID 183.8 over ten participants. Replacing six posterior channels with noise raises it to 240.6. Lower FID means a closer match to the reference distribution. The preprint also notes the model’s tendency to generate broad concepts such as landscapes in place of specific objects.</p>
+<p>CAT checks categories or attributes item by item, while FID compares distributions of images. Tables 3 and 5 help explain how a picture can preserve a plane and lose its setting. Disturbing six posterior channels makes two-stage FID worse. That tells us the model depended on those signals; identifying the role of one electrode would require finer controls.</p>
 
 <h3 id="perturbation">Perturb six channels and compare the full set</h3>
 <p>We replaced signals from O1, O2, Oz, PO3, PO4, and POz with Gaussian noise and kept the other channels intact. These electrodes sit on the posterior scalp. Perturbing those inputs tests the model's sensitivity to that set of channels. <a href="https://medinform.jmir.org/2025/1/e72027">Perturbation experiment and Table 5</a></p>

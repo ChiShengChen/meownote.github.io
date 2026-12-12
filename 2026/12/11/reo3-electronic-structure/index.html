@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/reo3-electronic-structure/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="ReO₃ 是氧化物，導電性卻可以和銀相比。這篇去量它的電子能帶，想問穿過費米能附近的電子態是哪些，量到的動量分布和計算能不能對上。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/reo3-electronic-structure/science-concept.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/reo3-electronic-structure/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/reo3-electronic-structure/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,24 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>ReO₃ 是氧化物，導電性卻可以和銀相比。這篇去量它的電子能帶，想問穿過費米能附近的電子態是哪些，量到的動量分布和計算能不能對上。</p>
+<p class="science-example">想像山谷被水填到一個高度。看那個高度的等高線，就可以知道水在哪些位置延伸出去。費米面有點像在能量–動量地圖裡切一層：看哪一些電子態剛好到可參與導電的能量附近。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>作者用對體相敏感的角分辨光電子能譜（ARPES）。按射出的電子能量與方向整理能帶色散，追蹤 Re 5d 和 O 2p 衍生的能帶，再將實驗和密度泛函理論的能帶及費米面量化比較。</p>
+<p>角分辨光電子能譜（ARPES）按飛出角度和動能記錄強度，轉回晶體裡的動量與能量。原文圖 4 像沿幾條路線逐一切開，圖 5 看費米面的一個平面切面。電子的運動和自旋彼此影響時，原本靠得很近的能帶可以分開。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">照射 ReO₃ 晶體</span></li><li><span class="science-step">記錄電子角度與能量</span></li><li><span class="science-step">重建能帶和費米面</span></li><li><span class="science-step">比對自旋軌道計算</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>量測看到 Re 5d 與 O 2p 能帶清楚色散，也在費米面看到與 Re 5d 自旋軌道作用相符的動量分裂。這個分裂提供一個直接檢驗計算的尺度。</p>
+<p>圖 4a 的 Γ 點，自旋軌道相關分裂約 450 meV。圖 5 在 Γ–X–M 平面看到三個費米面分支，α 和 β 在 Γ 周圍，γ 在 M 周圍。這讓理論要解釋的不只是材料導不導電，也包括切面裡哪些帶在哪裡分開。</p>
+
+<figure class="science-chart science-concept" id="science-concept">
+  <figcaption><strong>自旋軌道作用讓能帶在 Γ 點分開</strong><span>曲線為概念示意，Γ 點分裂約 450 meV 取自圖 4a。 <a href="https://doi.org/10.1103/PhysRevB.103.115125">原論文</a></span></figcaption>
+  <img src="science-concept.png" width="1270" height="565" loading="lazy" alt="兩條曲線沿 Γ 到 X，Γ 點的能量差約 450 meV。">
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>看總電導像在看整體表現，費米面則指出哪些動量上有可參與輸運的電子態。把動量分裂納入比較，理論就得同時解釋能帶的位置和形狀。</p>

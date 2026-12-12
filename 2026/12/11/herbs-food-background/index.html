@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="拍菜時桌面常比食物佔更多畫面，卻不一定能告訴我們這是哪道菜。HERBS 想讓分類器保留食物的多尺度線索，把不相關的背景壓下去。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/science-top.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/herbs-food-background/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>拍菜時桌面常比食物佔更多畫面，卻不一定能告訴我們這是哪道菜。HERBS 想讓分類器保留食物的多尺度線索，把不相關的背景壓下去。</p>
+<p class="science-example">想像一道蒸包子放在紅色塑膠盤上。模型如果只靠紅盤子猜品項，一換成白盤答案就可能變。HERBS 要讓模型在大小不同的範圍保留料理線索，也少把桌面、餐盤和背景誤當成主角。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究在 CNFOOD-241 用兼顧辨識細節與背景抑制的網路做細類分類，並用 Grad-CAM 與特徵圖對照 VGG16 和 RepViT。分數看分類是否成功，視覺化則檢查模型主要在哪些位置取資訊。</p>
+<p>從特徵圖裡選出辨識區域，像在大圖上先找有哪些小地方值得放大，再合併幾種尺度的資訊。預印本圖 4 的熱圖讓你比較 VGG16、RepViT 和 HERBS 各在圖上關注哪裡。熱圖有助於檢查模型使用的線索，大面積亮色本身也要配合分類結果一起讀。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">食物照片</span></li><li><span class="science-step">抽出不同尺度特徵</span></li><li><span class="science-step">保留食物區域</span></li><li><span class="science-step">看首選及候選答案</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>預印本在表 2 報告測試 top-1 82.72%、top-5 97.19%。例圖中，HERBS 的關注範圍可覆蓋較多食物區域。top-5 較高表示答案常已進入候選，最可能的一類有時仍會猜錯。</p>
+<p>表 2 把同一批測試圖上的 top-1、top-5 分開。HERBS 是 82.72% 和 97.19%，表內 ResVMamba 是 81.70% 和 96.83%。這組多出的 1.02 個 top-1 百分點發生在相同資料切分的比較，有助區分模型改動和測試圖片差異。</p>
+
+<figure class="science-chart" id="science-top">
+  <figcaption><strong>同一張菜照，第一名和前五名的比較</strong><span>預印本表 2，同樣的 CNFOOD-241 測試圖。 <a href="https://www.preprints.org/manuscript/202410.2080/v1">原論文</a></span></figcaption>
+  <a class="science-image" href="science-top.png" aria-label="開啟大圖"><img src="science-top.png" width="957" height="706" loading="lazy" alt="ResVMamba · 首選 81.70; HERBS · 首選 82.72; ResVMamba · 前五名 96.83; HERBS · 前五名 97.19"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">測試準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">ResVMamba · 首選</th><td>81.70</td></tr><tr><th scope="row">HERBS · 首選</th><td>82.72</td></tr><tr><th scope="row">ResVMamba · 前五名</th><td>96.83</td></tr><tr><th scope="row">HERBS · 前五名</th><td>97.19</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這個模型能幫飲食紀錄提出菜名候選。碗裡實際放了多少、有哪些看不見的食材，仍是不同的預測目標。把任務拆開，才能知道菜名高分會幫到哪一段。</p>
+
+<p>想驗證模型是不是靠餐盤顏色，可以把同樣的包子放在兩種背景，用同角度拍，再比較兩張圖片的預測。不一樣的熱圖能指出值得測的地方，這種配對影像則讓我們比較改背景本身帶來的影響。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://www.preprints.org/manuscript/202410.2080/v1">Food classification for dietary support using fine-grained visual recognition with the HERBS Network</a></cite><br>CS Chen, YH Yang, GY Chen, SH Chang · Preprints 預印本</p>

@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +200,19 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>序列模型每步都要決定記住多少舊資訊。用同一個閘門控制整張記憶矩陣時，快變的特徵和慢變的特徵得共用一個遺忘速度。這篇把控制細到每個元素。</p>
+<p class="science-example">想像把旅行計畫寫在一張表。日期一旦確定就很少改，天氣預報卻每天都得更新。若同一個「保留比例」套到整張表，不是天氣圖留太久，就是行程也一起被抹掉。矩陣閘門讓不同格子各有自己的更新速度。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>CMG 由低秩模組產生一張介於零和一之間的閘門矩陣。每個元素把閘門當成舊狀態的權重，把一減閘門當成新提案的權重。加權仍是有界的，也保留可用平行前綴掃描計算的結構。</p>
+<p>以某一格為例，閘門是 0.8，就留下 80% 舊值，加入 20% 新提案。另一格可以取反方向的比例。兩項權重加起來仍然是一，保持更新的尺度有界；固定各時間的係數後，各步都是仿射更新，可以把許多步用掃描式組合。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">目前輸入</span></li><li><span class="science-step">產生新狀態提案</span></li><li><span class="science-step">每格決定保留比例</span></li><li><span class="science-step">更新記憶再預測</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>研究比較四種調制方法、四種 fast-weight 架構與五個序列長度。CMG 在使用 QKAN 快速模組的架構上改善最穩定。模擬 Jaynes–Cummings 和 transmon–resonator 動態時，4、8、16 步的 MSE 約在 0.001 或以下，比純量閘門至少低 91.2%。</p>
+<p>論文同時測單步和直接多步。單步只問「下一點差多少」，4、8 或 16 步是請模型一次說出幾段後的發展。若會積累時間動態的偏差，遠處預測較容易顯形。這也是作者特別在兩種模擬量子系統比較獨立閘門和純量閘門的原因。</p>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>把空間分到每個元素後，一些權重可以保留久一點，另一些就能追上新輸入。這組多步實驗的重要之處，是改善在預測目標往後移時還留得住。比較對象是同一族架構裡的純量閘門。</p>

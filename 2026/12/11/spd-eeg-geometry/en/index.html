@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/spd-eeg-geometry/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="An EEG covariance matrix describes which channels vary together. These symmetric positive-definite matrices have a geometry of their own, and the map that turns one into a Transformer token can change how training behaves.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/spd-eeg-geometry/en/science-embeddings.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/spd-eeg-geometry/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/spd-eeg-geometry/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>An EEG covariance matrix describes which channels vary together. These symmetric positive-definite matrices have a geometry of their own, and the map that turns one into a Transformer token can change how training behaves.</p>
+<p class="science-example">Picture EEG channels as musicians playing together. You can track each musician’s volume or track which pairs get louder at the same time. Covariance is that second table. It has symmetry and positivity inherited from the signals, so treating its cells as unrelated numbers can lose useful structure.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study keeps the Transformer fixed and compares Euclidean, Log-Euclidean, and Bures–Wasserstein (BWSPD) embeddings. It derives gradient properties from matrix conditioning, then runs over 1,500 experiments across motor imagery, ERP, and SSVEP data from 36 people.</p>
+<p>SPD matrices are symmetric positive definite. A matrix logarithm moves them to a coordinate system suited to linear operations before making tokens. BWSPD provides a different way to represent distances. The study changes the map into tokens while holding the Transformer design fixed so differences can be tied more closely to the representation.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">EEG channels</span></li><li><span class="science-step">Window covariance matrices</span></li><li><span class="science-step">Log-Euclidean</span><span class="science-step">BWSPD</span><span class="science-step">Euclidean map</span></li><li><span class="science-step">One Transformer design</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The theory gives BWSPD a more favorable gradient conditioning bound. Log-Euclidean leads on classification, with BWSPD remaining competitive. Batch normalization in embedding space helps substantially on 56-channel ERP data and has little effect on 8-channel SSVEP.</p>
+<p>In Table 1 for BCI2a, average accuracy is 95.37% for Log-Euclidean, 63.97% for BWSPD, and 54.15% for Euclidean. The chart shows the within-dataset averages across subjects. In BCIcha the three are closer. A bound on gradient conditioning describes numerical behavior during training, which then has to be checked against task errors.</p>
+
+<figure class="science-chart" id="science-embeddings">
+  <figcaption><strong>One architecture, three embeddings on BCI2a</strong><span>Table 1, per-subject test results averaged across nine participants. <a href="https://arxiv.org/abs/2601.21521">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-embeddings.png" aria-label="Open full-size figure"><img src="science-embeddings.png" width="957" height="598" loading="lazy" alt="Log-Euclidean 95.37; BWSPD 63.97; Euclidean 54.15"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Average accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">Log-Euclidean</th><td>95.37</td></tr><tr><th scope="row">BWSPD</th><td>63.97</td></tr><tr><th scope="row">Euclidean</th><td>54.15</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Gradient conditioning tells us how the geometry of the input can affect optimization. Classification accuracy also depends on the data and task. Keeping one architecture across embeddings helps isolate which part of the system changed.</p>

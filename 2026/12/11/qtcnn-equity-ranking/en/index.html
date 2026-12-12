@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="When you rank many stocks on the same day, the job is to decide which belong closer to the top. This study puts a quantum temporal convolutional network (QTCNN) into a Tokyo Stock Exchange benchmark to see how well it ranks out of sample.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/en/science-ranking.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qtcnn-equity-ranking/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>When you rank many stocks on the same day, the job is to decide which belong closer to the top. This study puts a quantum temporal convolutional network (QTCNN) into a Tokyo Stock Exchange benchmark to see how well it ranks out of sample.</p>
+<p class="science-example">Imagine ranking a group of runners. Everyone can be slow today while the ranking still identifies who finished first. Cross-sectional forecasting also asks who is relatively ahead on the same day. The portfolio backtest turns that ordering into a return series.</p>
 
 <h2 id="method">How the study works</h2>
 <p>A classical temporal encoder extracts features at several scales from technical-indicator sequences. A quantum convolution circuit processes the features. The study builds a long–short portfolio from the ranking and uses out-of-sample Sharpe to score returns relative to their variability.</p>
+<p>Temporal convolution first extracts shapes in each stock’s history. Quantum convolution transforms the compressed vector. Alongside standard models, the paper tests a circuit with entanglement removed and an MLP replacement, giving the experiment some leverage over which part of the architecture matters.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Each stock’s history</span></li><li><span class="science-step">Temporal convolution</span></li><li><span class="science-step">Hybrid circuit scores</span></li><li><span class="science-step">Same-day ranking and backtest</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>QTCNN reached a Sharpe of 0.538, about 72% above the strongest classical baseline in that backtest. The comparison scores the entire model and portfolio procedure, including both the classical encoder and the quantum circuit.</p>
+<p>The out-of-sample window in Table 6 is 22 trading days. Sharpe is 0.538 for QTCNN, 0.451 without entanglement, 0.412 with the same temporal encoder and an MLP, and 0.313 for a classical Transformer. Those values compare ranking and portfolio rules over this short window. A companion study tests circuit contributions across 500 out-of-sample days.</p>
+
+<figure class="science-chart" id="science-ranking">
+  <figcaption><strong>Model comparison in the short backtest</strong><span>Table 6, 22 out-of-sample days, average of five runs. <a href="https://arxiv.org/abs/2512.06630">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-ranking.png" aria-label="Open full-size figure"><img src="science-ranking.png" width="957" height="706" loading="lazy" alt="QTCNN 0.538; No entanglement 0.451; Temporal conv. + MLP 0.412; Transformer 0.313"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Out-of-sample Sharpe</th></tr></thead>
+      <tbody><tr><th scope="row">QTCNN</th><td>0.538</td></tr><tr><th scope="row">No entanglement</th><td>0.451</td></tr><tr><th scope="row">Temporal conv. + MLP</th><td>0.412</td></tr><tr><th scope="row">Transformer</th><td>0.313</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>To learn which layer contributed, a follow-up would keep the data, encoder, and backtest fixed and change whether the circuit is trained, frozen, or removed. This paper establishes the whole-model benchmark. The companion article explains that later ablation.</p>

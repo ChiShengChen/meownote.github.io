@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poetry-gendered-language/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Men’s poems vastly outnumber women’s in this corpus of the Complete Tang Poems. To compare their word choices, we first have to ask what the imbalance itself does to the statistics.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poetry-gendered-language/en/science-corpus.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poetry-gendered-language/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poetry-gendered-language/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Men’s poems vastly outnumber women’s in this corpus of the Complete Tang Poems. To compare their word choices, we first have to ask what the imbalance itself does to the statistics.</p>
+<p class="science-example">Imagine two recipe books, one with ten recipes and another with a thousand. The bigger book can use more ingredients and repeat salt far more often. Divide distinct ingredients by all appearances and the big book can get a lower ratio. Lexical diversity in the Complete Tang Poems faces the same denominator problem.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The authors connect the corpus to poet biographies from CBDB, covering 2,460 poets and 41,378 poems. They rank each group’s top 500 unigrams and bigrams, convert ranks to scores, and subtract between groups. For lexical diversity, they repeatedly sample equal lengths and compare the ratio of distinct types to all tokens (TTR).</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Poem corpus and poet biographies</li><li>Check corpus size by group</li><li>Resample equal lengths and recompute TTR</li><li>Compare lexical diversity</li></ol><figcaption>This path shows the length-controlled experiment. The frequency-ranking analysis separately compares common words.</figcaption></figure>
+<p>Type-token ratio works like that recipe fraction. The authors repeatedly sample equal lengths from both groups and recompute it to see how length affects the distribution. For the different question of which words are more common in each group, they convert their respective top-500 rankings into scores.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Tang poems and CBDB</span></li><li><span class="science-step">Check sizes and ranks</span></li><li><span class="science-step">Equal-size samples for TTR</span><span class="science-step">Rank the top 500 in each group</span></li><li><span class="science-step">Compare lexical diversity</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>Table 1 of the authors’ manuscript has 39,702 poems by men and 425 by women. The raw corpus gives women a higher TTR. Equal-length resampling reverses that direction for unigrams and bigrams in Tables 2a and 7a. The rank analysis still picks up differences in imagery, with emotional terms tending to rank higher in the women’s group.</p>
+<p>The chart from Table 1 makes the gap between 39,702 poems and 425 visible. In Tables 2a and 7a of the retained manuscript, equal-length sampling reverses the raw female-group TTR advantage. That result comes from the added robustness check. A word exclusive to one top-500 list may still appear farther down in the other.</p>
+
+<figure class="science-chart" id="science-corpus">
+  <figcaption><strong>How unbalanced is the corpus?</strong><span>Table 1 in the paper and retained manuscript. Unknown author gender is shown separately. <a href="https://tadh.org.tw/en/2026/12/01/%E3%80%8A%E6%95%B8%E4%BD%8D%E5%85%B8%E8%97%8F%E8%88%87%E6%95%B8%E4%BD%8D%E4%BA%BA%E6%96%87%E3%80%8B%E7%AC%AC17%E6%9C%9F%E5%87%BA%E5%88%8A%E4%BA%86%EF%BC%81/">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-corpus.png" aria-label="Open full-size figure"><img src="science-corpus.png" width="957" height="598" loading="lazy" alt="Men poets 39,702; Women poets 425; Unknown gender 1,251"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Poems</th></tr></thead>
+      <tbody><tr><th scope="row">Men poets</th><td>39,702</td></tr><tr><th scope="row">Women poets</th><td>425</td></tr><tr><th scope="row">Unknown gender</th><td>1,251</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>In a much larger corpus, common words have more opportunities to recur. The reversal shows why claims about vocabulary richness need a controlled denominator. A word found in only one group’s top 500 may still occur at a lower rank in the other.</p>

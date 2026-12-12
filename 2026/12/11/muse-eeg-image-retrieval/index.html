@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="想像有人看了一張圖，你只拿得到他當時的 EEG。給你 200 張候選圖，能不能找到他看過的那一張？MUSE 把這當成跨模態配對來做。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/science-rank.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/muse-eeg-image-retrieval/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>想像有人看了一張圖，你只拿得到他當時的 EEG。給你 200 張候選圖，能不能找到他看過的那一張？MUSE 把這當成跨模態配對來做。</p>
+<p class="science-example">想像在書架上找一本藍色封面的書。第一名錯了，若前五名都是藍色而且包含真的那本，至少模型抓住一部分線索。這篇的題目是找圖，200 張候選相當於一排很長的書架，沒有要模型從頭畫一本書。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究比較適合多通道時間序列的 EEG 編碼器，並用帶相似度限制的對比學習預訓練。目標是讓配對的腦波和影像表徵靠近，也讓兩個模態的相似度關係能對上。測試時再按相似度替候選圖排序。</p>
+<p>配對訓練讓同次的腦波和圖片在向量空間靠近。相似度保留還多看一層：如果圖像裡兩類本來就相近，腦波表徵不應隨意把這種關係抹掉。這像一張有街道相對位置的地圖，不只有一串孤立地址。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">EEG 訊號編碼</span><span class="science-step">候選圖片編碼</span></li><li><span class="science-step">配對向量拉近</span></li><li><span class="science-step">保留相似關係</span></li><li><span class="science-step">依分數排候選圖</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>在 200 選一的未見類別設定下，top-1 是 19.3%，top-5 是 48.8%。均勻亂猜的 top-1 是 0.5%。因此分數證明 EEG 裡有可供檢索的訊號，也顯示很多試次的第一名仍然會錯。</p>
+<p>看原文表 1 的同人訓練、同人測試設定。NICE 平均 top-1 為 13.8%、top-5 為 39.5%，MUSE-SK 分別為 19.3%、48.8%。同一個模型的兩種分數指的是不同的候選門檻。方法跨人的表現還要用留出新受試者的結果讀。</p>
+
+<figure class="science-chart" id="science-rank">
+  <figcaption><strong>200 選一的腦波配對</strong><span>表 1，同受試者設定的平均。比較首選與前五名。 <a href="https://arxiv.org/abs/2406.16910">原論文</a></span></figcaption>
+  <a class="science-image" href="science-rank.png" aria-label="開啟大圖"><img src="science-rank.png" width="957" height="706" loading="lazy" alt="NICE · 首選 13.8; MUSE-SK · 首選 19.3; NICE · 前五名 39.5; MUSE-SK · 前五名 48.8"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">NICE · 首選</th><td>13.8</td></tr><tr><th scope="row">MUSE-SK · 首選</th><td>19.3</td></tr><tr><th scope="row">NICE · 前五名</th><td>39.5</td></tr><tr><th scope="row">MUSE-SK · 前五名</th><td>48.8</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>從 top-1 到 top-5 的落差說明候選名次帶來的資訊。腦波可能把目標推到少數選項裡，精細區分相似候選仍有困難。這也是配對實驗會同時報前幾名命中率的理由。</p>

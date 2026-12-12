@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="標註到的 EEG 太少時，生成模型可以補樣本。但如果手上已經有各類的頻譜分布，還有必要讓生成器每次從純雜訊開始嗎？">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/science-separation.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/conditional-quantum-flow-eeg/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>標註到的 EEG 太少時，生成模型可以補樣本。但如果手上已經有各類的頻譜分布，還有必要讓生成器每次從純雜訊開始嗎？</p>
+<p class="science-example">如果你在學畫貓，從幾筆貓的輪廓開始，會比從一張亂塗的紙開始少走很多步。生成 EEG 特徵也是這樣。手上某一類動作已經有幾個例子，就可以用它們當一個起始分布，測看看多加的模型是否真的有用。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>CQFM 用一個 306 參數電路，給它流動時間和類別，從類別先驗出發，把樣本逐步推向目標分布。使用非負頻譜表徵，讓生成器讀出時不必做量子態斷層重建。研究再用合成資料訓練分類器、拿真實資料測試。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>依類別抽樣的頻譜先驗</li><li>由類別和流動時間控制的電路</li><li>合成 EEG 表徵</li><li>用真實 EEG 評估分類</li></ol><figcaption>以合成資料訓練分類器，再看真實資料的分類是否改善。</figcaption></figure>
+<p>研究先把多通道訊號投影到能區分不同運動想像的空間，再用非負的頻譜表徵。條件流動會從該類的先驗取樣，然後在不同流動時刻調整分布。生成資料用來訓練分類器，再拿真實資料測試，這是 TSTR 在問的問題。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">多通道 EEG</span></li><li><span class="science-step">類別頻譜先驗</span></li><li><span class="science-step">條件流動修正樣本</span></li><li><span class="science-step">真實資料驗證分類</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>在 BCI IV-2a，從類別先驗出發比從雜訊開始的 QuDDPM 高 5.1 個準確率百分點，但簡單的類別高斯先驗也能追上 CQFM。當先驗改從其他受試者轉移時，加上流動模型可拿回 7.2 個百分點，9 位受試者都有改善。</p>
+<p>換成別人的先驗後，各類更容易擠在一起。原文把類別之間的距離除以組內變異的尺度，真實資料為 2.95、轉移先驗 1.37、CQFM 生成後回到 2.22。這個差別有助理解為何這時候合成樣本值得加：它補回一些能用來分辨各類的空間。</p>
+
+<figure class="science-chart" id="science-separation">
+  <figcaption><strong>先驗換人後，生成模型補回多少類別差異？</strong><span>原文對轉移先驗的類別幾何分析，N=25。 <a href="https://arxiv.org/abs/2609.14019">原論文</a></span></figcaption>
+  <a class="science-image" href="science-separation.png" aria-label="開啟大圖"><img src="science-separation.png" width="957" height="706" loading="lazy" alt="真實資料 2.95; 跨人先驗 1.37; 經典 flow matching 1.62; CQFM 2.22"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">距離相對組內變異</th></tr></thead>
+      <tbody><tr><th scope="row">真實資料</th><td>2.95</td></tr><tr><th scope="row">跨人先驗</th><td>1.37</td></tr><tr><th scope="row">經典 flow matching</th><td>1.62</td></tr><tr><th scope="row">CQFM</th><td>2.22</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>同一個生成器的貢獻會隨先驗品質改變。現成先驗已經貼近資料時，直接取樣就能拿到大部分好處。跨人先驗有偏差時，學習怎麼把分布推回來才顯出用途。</p>

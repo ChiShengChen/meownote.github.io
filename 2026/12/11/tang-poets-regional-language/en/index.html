@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poets-regional-language/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="If you did not know a Tang poet’s birthplace, could the verse give you a clue about north or south? The study turns patterns a reader might notice into predictions that can be checked against historical records.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poets-regional-language/en/science-origin.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poets-regional-language/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tang-poets-regional-language/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>If you did not know a Tang poet’s birthplace, could the verse give you a clue about north or south? The study turns patterns a reader might notice into predictions that can be checked against historical records.</p>
+<p class="science-example">Guessing “south” when a poem mentions Jiangnan will work sometimes. Northern poets can write about Jiangnan too, so the classifier needs other phrases, imagery, and allusions. Reading several poems by one person also gives more evidence about a style than reading a single line.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The authors group poems by author and link origins through CBDB, building a corpus of 357 poets from ten circuits. Character n-gram TF-IDF, imagery, season, and allusion become features. Evaluation is at the poet level, so one author’s poems are kept together.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Group poems by poet</li><li>Link origins through CBDB</li><li>Extract language features</li><li>Evaluate at poet level</li></ol><figcaption>Each poet&#x27;s works stay together when testing whether the language features predict region.</figcaption></figure>
+<p>TF-IDF gives weight to sequences that are prominent for one poet and less common across the others. The study adds interpretable features for imagery, seasons, and allusions. CBDB supplies geographic labels, and five-fold evaluation groups texts by poet first so recycling someone’s style across train and test is less likely.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Gather works by poet</span></li><li><span class="science-step">Link geographic labels from CBDB</span></li><li><span class="science-step">Extract sequences and imagery</span></li><li><span class="science-step">Evaluate across poets</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>North–south accuracy is 0.69 against a majority baseline of 0.53. The signal is weak in the High Tang and stronger in the Late Tang. GuwenBERT on whole collections only matches TF-IDF. The reported association of linguistic and geographic distance is exploratory, with p around 0.09.</p>
+<p>In Table 1, the majority baseline gives 53% accuracy, linear SVM 64%, and MLP 69%. The within-era comparison in Figure 7 is about 50% in the High Tang and 68% in the Late Tang. Southern poets read as northern suggest a line of investigation. The proposed influence of court language still needs historical evidence.</p>
+
+<figure class="science-chart" id="science-origin">
+  <figcaption><strong>Can verse beat the majority guess for north vs. south?</strong><span>Table 1, five-fold evaluation at the poet level. <a href="https://arxiv.org/abs/2606.24093">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-origin.png" aria-label="Open full-size figure"><img src="science-origin.png" width="957" height="706" loading="lazy" alt="Majority guess 53; Linear SVM 64; Random forest 67; MLP 69"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">Majority guess</th><td>53</td></tr><tr><th scope="row">Linear SVM</th><td>64</td></tr><tr><th scope="row">Random forest</th><td>67</td></tr><tr><th scope="row">MLP</th><td>69</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Some wrong answers are more interesting than the right ones. Southern poets read as northern in the Early Tang suggest a possible influence of court style. The model points to poets worth revisiting, and dates, places, and close reading help test the historical explanation.</p>

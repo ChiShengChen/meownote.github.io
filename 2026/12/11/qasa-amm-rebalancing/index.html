@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="自動做市的再平衡可以先化成一個二選一問題：今天是否出現需要調整的訊號？這篇研究比較不同模型怎麼從日資料預測這個標籤。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/science-drawdown.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qasa-amm-rebalancing/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>自動做市的再平衡可以先化成一個二選一問題：今天是否出現需要調整的訊號？這篇研究比較不同模型怎麼從日資料預測這個標籤。</p>
+<p class="science-example">假設桌上兩杯水要維持某個比例，一杯的量常變，你要選什麼時候補水。自動做市的再平衡也有點像這樣：模型先找可能需要調整的時刻，再用一套規則把預測變成配置。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究用 2024 年 1 月至 2025 年 1 月的 BTCUSDC 日資料，按時間切成 70%／15%／15%。這個版本的 QASA 用量子電路產生查詢、鍵和值的特徵，再交給標準 softmax 注意力，和經典、混合、純量子模型一起回測。</p>
+<p>自注意力裡的查詢像「今天需要哪種歷史資訊」，鍵像各天的查找標籤，值是當天能貢獻的資訊。QASA-Sequence 用變分電路做出三組特徵，再用經典 softmax 算加權。這個版本跟合成時間序列的低秩對照有共享構想，也有自己的設計。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">BTCUSDC 歷史</span></li><li><span class="science-step">量子電路產生查詢鍵值</span></li><li><span class="science-step">自注意力及二元預測</span></li><li><span class="science-step">配置規則做回測</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>QASA-Sequence 在文中單模型的報酬為 13.99%，Sharpe 為 1.76。混合模型的平均報酬為 11.2%，經典和純量子組分別為 9.8% 與 4.4%。比較也列最大回撤，描述期間內從高點跌落的幅度。</p>
+<p>表 I 中 QASA Sequence 報酬 13.99%、最大回撤 −10.10%；隨機森林報酬 13.16%、最大回撤 −8.21%；QASA Hybrid 的報酬 11.91%、回撤 −1.70%。高報酬和抗回撤不一定選同一個模型。圖把最高點到低點的跌幅當成單獨的比較。</p>
+
+<figure class="science-chart" id="science-drawdown">
+  <figcaption><strong>不同模型的最大回撤幅度</strong><span>表 I，BTCUSDC 測試區段。以正數表示原表的回撤幅度。 <a href="https://doi.org/10.1109/ICASSP55912.2026.11460972">原論文</a></span></figcaption>
+  <a class="science-image" href="science-drawdown.png" aria-label="開啟大圖"><img src="science-drawdown.png" width="957" height="598" loading="lazy" alt="QASA Sequence 10.10; 隨機森林 8.21; QASA Hybrid 1.70"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">由峰落到谷的幅度（%）</th></tr></thead>
+      <tbody><tr><th scope="row">QASA Sequence</th><td>10.10</td></tr><tr><th scope="row">隨機森林</th><td>8.21</td></tr><tr><th scope="row">QASA Hybrid</th><td>1.70</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>預測的是訊號，回測衡量的則是訊號接到配置規則後的結果。Sharpe、報酬和回撤是在這個市場區間算出來的，讓讀者能比較，同時也界定了結果可以用在哪裡。</p>
+
+<p>例如回測的資產值先到 110、再掉到 99，即使之後回到 105，這一段從峰到谷仍跌了 10%。最大回撤會留下這種持有過程裡的跌幅，和最後到底增加多少各自回答不同的問題。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/ICASSP55912.2026.11460972">Quantum Adaptive Self-Attention for Financial Rebalancing: An Empirical Study on Automated Market Makers in Decentralized Finance</a></cite> · <a href="https://arxiv.org/abs/2509.16955">arXiv 預印本</a><br>CS Chen, AHW Tsai · 2026 IEEE International Conference on Acoustics, Speech, and Signal Processing (ICASSP)</p>

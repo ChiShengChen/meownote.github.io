@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Similar-looking dishes may differ in the cut, garnish, or texture. ResVMamba asks how one model can keep track of an entire plate while retaining cues from small ingredients.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/en/science-results.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/res-vmamba-food/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Similar-looking dishes may differ in the cut, garnish, or texture. ResVMamba asks how one model can keep track of an entire plate while retaining cues from small ingredients.</p>
+<p class="science-example">At a distance, two braised pork dishes may both look like dark cubes. A classifier needs cues such as how the meat is cut, its surface, the garnish, and the arrangement on the plate. A close-up and a view of the entire dish carry different information.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The visual backbone uses a selective state-space scan to move information across locations. Deep residual connections preserve discriminative local information. The study compares VMamba and other models on the 241 fine-grained categories in CNFOOD-241.</p>
+<p>VMamba uses a selective state-space scan so that distant image positions can influence a representation. Deep residual connections give features and gradients a shorter route through layers. The paper compares models on the same dishes and split, so the percentages stay tied to one evaluation.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Food image</span></li><li><span class="science-step">Scan for long-range cues</span></li><li><span class="science-step">Residual path carries features</span></li><li><span class="science-step">Predict the fine-grained class</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The PLOS ONE version reports 81.70% top-1 and 96.83% top-5, with top-1 improving by 1.12 percentage points over VMamba-S in the same table. The earlier preprint reports 79.54% for a setup without pretrained weights.</p>
+<p>Table 3 gives top-1 of 78.56% for CMAL-Net, 80.58% for VMamba-S, and 81.70% for ResVMamba. In that setup, adding the residual design is a 1.12-point gain over VMamba-S. The top-5 difference is smaller, suggesting a useful next check: when the answer is already on the shortlist, how often does the model put it first?</p>
+
+<figure class="science-chart" id="science-results">
+  <figcaption><strong>First-choice food classification on CNFOOD-241</strong><span>Journal Table 3, tests on the same data split. <a href="https://doi.org/10.1371/journal.pone.0322695">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-results.png" aria-label="Open full-size figure"><img src="science-results.png" width="957" height="598" loading="lazy" alt="CMAL-Net 78.56; VMamba-S 80.58; ResVMamba 81.70"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Top-1 accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">CMAL-Net</th><td>78.56</td></tr><tr><th scope="row">VMamba-S</th><td>80.58</td></tr><tr><th scope="row">ResVMamba</th><td>81.70</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The paired comparison in one table is where you can estimate what the residual component added. Across versions, pretraining and split choices matter as well. It is also worth testing which categories get confused in a new setting, such as takeout photos.</p>
+
+<p>A test set can have many photos of a common fried rice and only a few of a rare pastry. Top-1 gives equal weight to images, so the rice class affects the total more. Per-class results would reveal which dishes the classifier tends to confuse.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1371/journal.pone.0322695">Improving fine-grained food classification using deep residual learning and selective state space models</a></cite> · <a href="https://arxiv.org/abs/2402.15761">Res-VMamba preprint</a><br>CS Chen, GY Chen, D Zhou, D Jiang, D Chen, SH Chang · PLoS ONE</p>

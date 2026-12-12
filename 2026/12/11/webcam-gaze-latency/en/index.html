@@ -86,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -200,9 +201,11 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>When a browser gaze tracker reports 0 ms, ask where the clock starts. This paper measures the time between capturing a camera frame and producing a gaze coordinate. That interval matters when you line gaze data up with a stimulus on screen.</p>
+<p class="science-example">Imagine following a moving dot in a browser. The dot is already on the right when a coordinate from your earlier glance to the left arrives. Label that coordinate “now,” and the log pairs your gaze with the wrong stimulus. The delay matters both for how the cursor feels and for the labels in the experiment.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The method keeps a timestamp for each frame. It uses captureTime when available and presentationTime when the browser can report only when it submitted the frame for presentation. A queue pairs coordinates with the exact source frame in the instrumented FaceMesh plus KRR pipeline. For WebGazer, where the pairing is hidden, the method yields a verifiable lower bound.</p>
+<p>The pipeline has three clocks: the source camera frame, the moment the gaze engine has a coordinate, and the display update. Referencing the same frame separates time to produce a coordinate from time to draw it. A browser presentation timestamp comes later than capture, so a duration measured from it is a lower bound.</p>
 
 <h3 id="three-times">Timestamp the three events</h3>
 <p>The first event is the capture of the source frame, <var>t</var><sub>c</sub>. The second is the gaze engine emitting its coordinates, <var>t</var><sub>e</sub>. Their difference measures frame-to-result latency. We also record <var>t</var><sub>r</sub>, the <code>requestAnimationFrame</code> callback following the cursor update, to estimate latency up to the rendering pass. Measuring when the display actually emits light takes a separate measurement.</p>
@@ -236,6 +239,17 @@ async function measureFrame&lt;T&gt;(
 
 <h2 id="results">What the study found</h2>
 <p>Stamping a frame at gaze-output time makes the difference approach zero. With source-frame timing on one laptop, median lower bounds were 22.0–22.8 ms for FaceMesh plus KRR and 32.8–34.0 ms for WebGazer. All four runs used presentationTime.</p>
+<p>In the sweep task in Table 1, the p95 inference time is 27.0 ms for FaceMesh plus KRR and at least 52.0 ms for WebGazer. About 95 in 100 measurements are at or below the p95. Look up angular error and jitter in the same table before comparing the engines. Smooth movement and low latency measure different things.</p>
+
+<figure class="science-chart" id="science-sweep">
+  <figcaption><strong>Inference p95 in the sweep task</strong><span>Table 1, one participant. The WebGazer value is a lower bound. <a href="https://arxiv.org/abs/2608.11566">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-sweep.png" aria-label="Open full-size figure"><img src="science-sweep.png" width="957" height="490" loading="lazy" alt="FaceMesh + KRR 27.0; WebGazer (lower bound) 52.0"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Milliseconds</th></tr></thead>
+      <tbody><tr><th scope="row">FaceMesh + KRR</th><td>27.0</td></tr><tr><th scope="row">WebGazer (lower bound)</th><td>52.0</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h3 id="measurements">Measure again on the same laptop</h3>
 <p>The paper reports four runs from one participant on one laptop, all using <code>presentationTime</code>. FaceMesh+KRR recorded medians of 22.0–22.8 ms and p95 values of 26.8–27.0 ms across the two tasks. The corresponding WebGazer lower bounds were 32.8–34.0 ms at the median and 50.6–52.0 ms at p95. WebGazer's p95 lower bound already exceeds a 50 ms budget in these runs. The numbers illustrate the effect of the measurement method. Comparisons across devices or participants would require repeat runs. <a href="https://arxiv.org/html/2608.11566#S4.SS2">Paper results and Table 1</a></p>

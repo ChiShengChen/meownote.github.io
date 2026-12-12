@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="量子電腦能不能拿來算生物資料分類的相似度？這篇挑一個小規模、可以真的上機的問題，看看量子核 SVM 和相同輸入的經典 SVM 差多少。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/science-hardware.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/biomedical-quantum-hardware/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>量子電腦能不能拿來算生物資料分類的相似度？這篇挑一個小規模、可以真的上機的問題，看看量子核 SVM 和相同輸入的經典 SVM 差多少。</p>
+<p class="science-example">假如有一排未知配方的果汁，只量四種成分，你可以先比「哪兩杯像」，再用已知配方做分類。核函數做的是這種成對比較。這篇用四個代謝體特徵，改用量子電腦算成對相似度。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>先在模擬中搜尋四個代謝體特徵，並比較特徵送進量子電路的角度編碼。量子裝置算出的核把樣本相似度交給 SVM，經典版本拿同樣四個特徵做對照。</p>
+<p>量子核把各樣本編成電路狀態，透過量測估計兩個狀態有多像。SVM 接到的是整張樣本相似度表，再找能區分類別的界線。研究先用模擬找特徵和角度編碼，最後才在 IBM 硬體驗證。經典組也用同四個特徵，所以輸入資訊量可比。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">四項代謝特徵</span></li><li><span class="science-step">量子或經典相似度</span></li><li><span class="science-step">以 SVM 找分類界線</span></li><li><span class="science-step">比較精度與硬體成本</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>IBM 真實量子硬體上的最佳量子核 SVM 平均準確率為 0.9434，經典 SVM 為 0.9371。這個資料集上的數字很接近，論文也記錄噪聲與硬體通訊的負擔。</p>
+<p>讀 94.34% 和 93.71% 時，兩個平均只差 0.63 個百分點。在窄一點的圖上容易顯得差很多，因此圖用完整比例尺。成對相似度要計算的組合會隨樣本數很快增加，硬體雜訊及通訊成本也要一起看，才能理解可行性和部署距離。</p>
+
+<figure class="science-chart" id="science-hardware">
+  <figcaption><strong>相同四個特徵，兩種相似度模型</strong><span>結果摘要，實體量子硬體的 QSVM 與經典 SVM。 <a href="https://doi.org/10.1007/s10439-026-04204-8">原論文</a></span></figcaption>
+  <a class="science-image" href="science-hardware.png" aria-label="開啟大圖"><img src="science-hardware.png" width="957" height="490" loading="lazy" alt="量子核 SVM 94.34; 經典 SVM 93.71"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">平均準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">量子核 SVM</th><td>94.34</td></tr><tr><th scope="row">經典 SVM</th><td>93.71</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這裡跨過的是「能上機完成比較」的門檻。把特徵固定住才有辦法比較核函數。要把兩個接近的分數推成更普遍的結論，還需要看重複試驗的不確定性和新資料。</p>

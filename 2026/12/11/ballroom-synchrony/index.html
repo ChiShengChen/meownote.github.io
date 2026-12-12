@@ -200,13 +200,25 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>看兩組雙人舞，評審可能覺得其中一組更整齊，但不容易說差在第幾秒、哪個肢段。這篇把「一起動」拆成逐格可以檢查的方向相似度。</p>
+<p class="science-example">如果兩人身高不同，一起伸手時手掌離地的高度本來就不一樣。同步可以改從胳臂的方向問：兩邊手肘到手腕的箭頭是不是同時轉到相近的角度？這個問法比較不會把體型差異當成失拍。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>從雙人舞影片用 YOLOv8 取兩位舞者的關節座標。把關節連成肢段向量，長度正規化後比較方向，再將多個肢段的分數加權。這讓分數可以回到影片裡的片段。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>雙人舞影片</li><li>YOLOv8 關節位置</li><li>正規化肢段向量</li><li>逐格比較並加權</li></ol><figcaption>先把影像轉成兩位舞者的肢段向量，再比較各個肢段的同步程度。</figcaption></figure>
+<p>影片先交給 YOLOv8 找肩、肘、膝等關節。兩個關節相減得到一支代表肢段的向量，除以長度後留下方向。可以比較同一影格的兩支向量，再用不同肢段的權重組成分數。如果一個關節被舞伴擋住，誤差也會傳到那支箭頭上。</p>
+<p>錄影採每秒 60 格。原稿用三次樣條從相鄰影格補缺失座標，再算每秒的平均分數。於是讀者可以找回分數低的那一秒，看到是上肢或下肢先不同步，也能留意插補有可能把短暫變化抹平。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">雙人舞同步影格</span></li><li><span class="science-step">定位各自關節</span></li><li><span class="science-step">比較單位肢段向量</span></li><li><span class="science-step">加權後核對評審</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
-<p>與三位評審的排名比較，系統和評審選出同一組第一名，第二與第三名的順序則不同。這份預印本的比較顯示動作同步分數與人工整體評價有重疊，也有分歧。</p>
+<p>三位評審和系統看的都是同三支影片。研究請評審以同步為重點排序；系統則先分開看上肢與下肢，再將逐格結果彙整成整段分數。</p>
+<p>預印本公開比較說明系統和三位評審的結果同意第一名，第二與第三名的次序不同。如果要理解分歧，可以挑一段動作方向特別整齊、但節拍或動作開始時間不一致的片段。此時向量分數回答的是同步中比較容易從鏡頭量的那一部分。</p>
+
+<figure class="science-chart science-concept" id="science-concept">
+  <figcaption><strong>把手臂長短拿掉，只比較方向</strong><span>示意。作者稿依 2D 關節座標形成肢段向量，長度正規化後再比較。 <a href="https://doi.org/10.2139/ssrn.5603878">原論文</a></span></figcaption>
+  <img src="science-concept.png" width="1270" height="565" loading="lazy" alt="原始 A、B 向量長度不同。正規化後兩支長度和角度相同。">
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>正規化後，一長一短的手臂只要方向相近，就可以拿來比姿態。要解釋和評審的差異，可以回看片段，判斷機器看到的肢段同步，和人看重的整體表現各在哪裡出現。</p>

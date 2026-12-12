@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="看到一條平滑正弦波、混沌序列和突然換段的訊號，都叫做預測下一點，難點卻不一樣。這篇把它們分開，問量子 channel mixing 在哪種波形比較有用。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/science-oscillators.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qrwkv-time-series/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>看到一條平滑正弦波、混沌序列和突然換段的訊號，都叫做預測下一點，難點卻不一樣。這篇把它們分開，問量子 channel mixing 在哪種波形比較有用。</p>
+<p class="science-example">如果你聽一個規律上下擺的節拍，對下一拍的時刻很有把握。假如旋鈕突然從慢速切高速，原本規律的經驗可能還會拖累預測。把不同訊號都叫「時間序列」時，這兩種難題容易被平均分數藏住。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究保留 RWKV 的 time mixing，在部分前饋通道混合換上可微的變分量子電路。用十種人工序列與原版做對照，包括 ARMA、混沌 logistic map、週期波與狀態切換。</p>
+<p>RWKV 把時間上的記憶和同一時刻的特徵混合分開。混合版本保留這條時序路徑，只把前饋的部分通道運算交給一個可學的量子電路。人工波形的來源已知，可以直接比同一個改動在有雜訊與沒有雜訊的近似任務上怎麼變。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">人工訊號歷史</span></li><li><span class="science-step">保留原本時間混合</span></li><li><span class="science-step">換掉部分通道混合</span></li><li><span class="science-step">逐波形比較誤差</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
-<p>混合版本在十種裡贏六種，包括混沌 logistic、正弦、三角波與 ARMA。突然換段、方波和季節趨勢等任務上，原版分數較好。</p>
+<p>表 1 在十個任務中將六個標為混合模型較佳，包含混沌 logistic、正弦、三角波及 ARMA。乾淨的阻尼振盪和突然換段的訊號，原版在 MAE 與 MSE 都較低。方波則是混合 MAE 較小，MSE 卻較高。</p>
+<p>看表 1 的兩種阻尼振盪。乾淨訊號中，經典 MAE 是 0.3891，量子混合 0.5221；有雜訊的版本是 0.0720 對 0.0490。各任務量尺可能不同，因此圖將各自的經典分數設為 100%，從每一對比較的方向讀結果。</p>
+
+<figure class="science-chart" id="science-oscillators">
+  <figcaption><strong>只換波形的雜訊，混合模型的誤差方向也變了</strong><span>由表 1 計算；100% 為該任務的經典基準。 <a href="https://arxiv.org/abs/2505.13524">原論文</a></span></figcaption>
+  <a class="science-image" href="science-oscillators.png" aria-label="開啟大圖"><img src="science-oscillators.png" width="957" height="490" loading="lazy" alt="乾淨阻尼振盪 134.2; 有雜訊的阻尼振盪 68.1"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">混合 MAE／各任務經典 MAE（%）</th></tr></thead>
+      <tbody><tr><th scope="row">乾淨阻尼振盪</th><td>134.2</td></tr><tr><th scope="row">有雜訊的阻尼振盪</th><td>68.1</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>人工資料的好處是知道各條序列有哪些結構。六勝四負提醒我們回去看信號是連續、突然跳變，還是有噪聲，再分析通道混合改動幫的是哪種預測。</p>

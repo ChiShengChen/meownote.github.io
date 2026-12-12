@@ -200,19 +200,27 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Electrical impedance tomography (EIT) works backward from electrode measurements to a map of conductivity inside the body or object. Once a reconstruction shows a convincing outline, the next question is whether the electrode readings support it.</p>
+<p class="science-example">Imagine probing the edge of a sealed container to find a region that conducts better. Applying a current and measuring voltages is a little like listening to echoes from outside a playing field to guess what is inside. A limited number of readings and some noise leave room for different interiors to look alike from the outside.</p>
 
 <h2 id="method">How the study works</h2>
 <p>D²PC-EIT uses two diffusion paths. One transports an initial reconstruction toward a refined one. The other uses controlled sampling from Gaussian noise. An invertible neural network connects conductivity and measurement space so that physical correction can bring the reconstruction back into agreement with the electrode data.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Electrode readings</li><li>Diffusion paths from initial image and noise</li><li>Physical consistency correction</li><li>Conductivity image</li></ol><figcaption>Method sketch. The correction uses measurement space to constrain the image.</figcaption></figure>
+<p>One path starts from a rough reconstruction and refines it, like a drawing begun with a sketch. The other samples from noise, leaving room for different possible detail. The physical correction uses an invertible mapping to bring candidate reconstructions back to the measurement space. The sketch shows the data flow; each branch has its own sampling method in the paper.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Electrode measurements</span></li><li><span class="science-step">Start from a rough image</span><span class="science-step">Start from Gaussian noise</span></li><li><span class="science-step">Correct against readings</span></li><li><span class="science-step">Reconstructed conductivity</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The study tests physical phantoms and human measurements. The abstract reports RMSE 3.93, PSNR 31.98, and SSIM 0.98 with 100 sampling steps. The experiments cover fixed shapes and changing conductivity, with GAN, DDPM, and Schrödinger Bridge comparisons.</p>
+<p>The three reported numbers describe different things. RMSE 3.93 measures errors in values, PSNR 31.98 puts error relative to the signal peak on a logarithmic scale, and SSIM 0.98 emphasizes structure. The 100 sampling steps are a reconstruction budget. Image fidelity and consistency with the electrodes both matter. Neither metric is a measurement of diagnostic accuracy.</p>
 
 <h2 id="meaning">What the results mean</h2>
 <p>These checks answer different questions. SSIM mostly tells us about structural similarity, while measurement consistency asks whether the result explains what was observed. The initial reconstruction gives one branch a more informative starting point, and the correction step constrains what the two branches can produce.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/TMM.2026.3724748">Dual-diffusion with Physical Correction for EIT Image Reconstruction</a></cite><br>Z Wang, T Zhang, L Xie, X Zhang, CS Chen, X Chen, Q Wang · IEEE Transactions on Multimedia</p>
+
+<p class="source-detail">The method diagram and reported results are based on the public abstract.</p>
 
 <h2 id="related">Related reading</h2>
 <ul>

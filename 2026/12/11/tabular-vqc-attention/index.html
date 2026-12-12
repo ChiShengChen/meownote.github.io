@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="把表格資料送進量子電路，注意力會帶來多大幫助？這篇從簡單的全連接電路一路比到全量子 Transformer，連多少參數一起算。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/science-boston.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/tabular-vqc-attention/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>把表格資料送進量子電路，注意力會帶來多大幫助？這篇從簡單的全連接電路一路比到全量子 Transformer，連多少參數一起算。</p>
+<p class="science-example">挑模型像比較幾種大小的工具箱。大一點的箱子當然可以裝更多，還得知道那幾件額外工具在你的工作裡有沒有真的用到。這篇對表格資料做的事，是把電路接法而不是模型名字拿來比。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究在五個分類與迴歸基準比較全連接、殘差、混合 Transformer 和全量子 Transformer 電路。有些全連接電路的跨區塊接線已經能混合部分特徵，讓研究能問再加顯式注意力值得多少。</p>
+<p>表格的一列先被轉成電路中的數值。全連接電路用區塊間的接線混合特徵，注意力電路再有一層根據資料決定誰該影響誰。R² 把誤差和只預測平均值相比，所以接近 1 表示解釋了更多變異。模型大小只是成本的一種。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">表格欄位</span></li><li><span class="science-step">轉成電路輸入</span></li><li><span class="science-step">全連接／殘差</span><span class="science-step">混合／全量子注意力</span></li><li><span class="science-step">同時比較分數和參數</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>全連接電路用少 40% 至 50% 的參數，就達到含注意力電路約 90% 至 96% 的 R²。以 Boston Housing 為例，三組種子的平均 R² 為 0.829，同容量 MLP 為 0.753。全量子 Transformer 的分類也受益於 LayerNorm。</p>
+<p>表 II 的 Boston Housing 上，FC-VQC 的 R² 是 0.829，緊湊 MLP 0.753，使用較多參數的 CatBoost 是 0.862。量子電路贏參數接近的對手，和贏所有對手，是兩個不同的結論。換到 Concrete，FC-VQC 的 0.774 也低於緊湊 MLP 的 0.867。</p>
+
+<figure class="science-chart" id="science-boston">
+  <figcaption><strong>同一組表格資料的模型比較</strong><span>表 II，三個種子的平均。CatBoost 的參數規模較大。 <a href="https://arxiv.org/abs/2604.23931">原論文</a></span></figcaption>
+  <a class="science-image" href="science-boston.png" aria-label="開啟大圖"><img src="science-boston.png" width="957" height="598" loading="lazy" alt="緊湊 MLP 0.753; FC-VQC 0.829; CatBoost 0.862"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">R²（越高越好）</th></tr></thead>
+      <tbody><tr><th scope="row">緊湊 MLP</th><td>0.753</td></tr><tr><th scope="row">FC-VQC</th><td>0.829</td></tr><tr><th scope="row">CatBoost</th><td>0.862</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>注意力的價值取決於簡單模型裡原本有多少特徵混合。有跨區塊接線的基準才比得到這個差異。結果是在五個表格基準的準確度與參數量取捨，還可以另外比較執行成本。</p>

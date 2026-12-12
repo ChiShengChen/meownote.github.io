@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="What is the denominator in a list of rhinolaryngoscope failures? This paper uses the FDA’s MAUDE database to identify the kinds of device problems that were reported in practice. Its unit of analysis is a report.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/en/science-reports.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/rhinolaryngoscope-maude/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>What is the denominator in a list of rhinolaryngoscope failures? This paper uses the FDA’s MAUDE database to identify the kinds of device problems that were reported in practice. Its unit of analysis is a report.</p>
+<p class="science-example">A repair desk can tell you which parts show up repeatedly on repair slips. A failure rate takes a denominator too: how many units were sold or how often they were used. Think of MAUDE as a log of device problems, useful for finding patterns worth investigating.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The team reviewed postmarket reports from 2016 through 2023, classifying device problems and patient events separately. That makes it possible to ask both what went wrong with the device and what happened to the patient.</p>
+<p>The researchers sort questions about device problems from questions about patient events. Breakage and poor image quality concern the device; bleeding concerns a patient event. One report can contain information about both. The first check when reading a column is what its counts actually represent.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Postmarket reports</span></li><li><span class="science-step">Select rhinolaryngoscopes</span></li><li><span class="science-step">Classify failures and events</span></li><li><span class="science-step">Count reports by category</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>Among 2,591 reports, there were 2,534 device malfunctions, 56 injuries, and one death. Breakage (1,058 reports), fluid leaks (632), and poor image quality (467) led device problems. Bleeding was the most common reported patient-related event.</p>
+<p>Put the three common device problems on a chart and the relative sizes of breakage, leaks, and poor imaging become easier to see. The ranking describes what recurs in this collection of reports. Procedure volumes and reporting habits are not standardized across devices, so the chart’s scope is the reports in the study.</p>
+
+<figure class="science-chart" id="science-reports">
+  <figcaption><strong>Three most reported device problems</strong><span>Results section, MAUDE reports from 2016 to 2023. <a href="https://humanfactors.jmir.org/2025/1/e67036/">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-reports.png" aria-label="Open full-size figure"><img src="science-reports.png" width="957" height="598" loading="lazy" alt="Breakage 1,058; Fluid leak 632; Poor image quality 467"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Reports</th></tr></thead>
+      <tbody><tr><th scope="row">Breakage</th><td>1,058</td></tr><tr><th scope="row">Fluid leak</th><td>632</td></tr><tr><th scope="row">Poor image quality</th><td>467</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The 40.8% for breakage is a share of these reports. The database lacks the total number of procedures for the same period, so the counts tell us where reports clustered and are sensitive to reporting practices.</p>

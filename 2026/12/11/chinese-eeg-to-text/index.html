@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/chinese-eeg-to-text/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="能不能從一段中文閱讀時的腦波，還原出模型從沒看過的句子？EEG2TEXT-CN 先問一個可以做實驗的小問題，看看 EEG 提供的線索足以讓解碼器找回多少字。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/chinese-eeg-to-text/science-overlap.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/chinese-eeg-to-text/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/chinese-eeg-to-text/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>能不能從一段中文閱讀時的腦波，還原出模型從沒看過的句子？EEG2TEXT-CN 先問一個可以做實驗的小問題，看看 EEG 提供的線索足以讓解碼器找回多少字。</p>
+<p class="science-example">想像一張句子拼圖，只找到「雨」和「傘」兩片。你可以猜主題，還不確定是下雨的人帶了傘，還是把傘忘在車上。從腦波生成中文，找到幾個字和找回它們的關係，是兩種難度。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>ChineseEEG 子集中，句子約十個字，EEG 有 128 個通道、以 256 Hz 取樣。模型按字切割 EEG，用 NICE-EEG 編碼，搭配遮罩式預訓練和對比學習對齊 MiniLM 的語言表徵。最後用帶 padding mask 的解碼器生成變長句子。</p>
-<figure id="method-flow" class="paper-flow"><ol><li>和閱讀字元對齊的 EEG</li><li>NICE-EEG 編碼</li><li>與 MiniLM 表徵對齊</li><li>解碼完整中文句</li></ol><figcaption>訓練時用對比學習連結 EEG 和文字，測試時從 EEG 表徵解碼。</figcaption></figure>
+<p>研究知道眼睛正在讀哪個字，所以能把同一時間點的訊號和它對齊。特徵靠對比訓練進到文字向量附近，再由解碼器依序生成。這個設計讓文字模型能依前面已生成的字往下寫，前面一旦猜錯，也可能把後面的字帶偏。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">閱讀字元與 EEG 對時</span></li><li><span class="science-step">編成字元級向量</span></li><li><span class="science-step">對齊語言表徵</span></li><li><span class="science-step">依序生成文字</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>論文在超過 1,500 筆訓練加驗證句和 300 筆保留測試句上實驗。最佳 BLEU-1 為 6.38%，有一些字詞重合，語法和流暢度仍很弱。BLEU-1 主要看單字重疊，即使次序排錯，也可能保留一些分數。</p>
+<p>表 1 把字串切成長度 1 到 4 的片段。BLEU-1 為 6.38%，BLEU-2 掉到 2.12%，後面的更低。只看編碼器的消融在單字稍高到 6.74%，三字和四字反而低於完整模型。這個小差距提示，解碼器的效果較可能出現在排列上；用字重疊本身需要另一個對照。</p>
+
+<figure class="science-chart" id="science-overlap">
+  <figcaption><strong>生成句子保留了多少連續字組？</strong><span>表 1，300 筆保留測試句。片段越長，命中條件越嚴。 <a href="https://arxiv.org/abs/2506.00854">原論文</a></span></figcaption>
+  <a class="science-image" href="science-overlap.png" aria-label="開啟大圖"><img src="science-overlap.png" width="957" height="706" loading="lazy" alt="BLEU-1 6.38; BLEU-2 2.12; BLEU-3 1.52; BLEU-4 1.32"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">BLEU（%）</th></tr></thead>
+      <tbody><tr><th scope="row">BLEU-1</th><td>6.38</td></tr><tr><th scope="row">BLEU-2</th><td>2.12</td></tr><tr><th scope="row">BLEU-3</th><td>1.52</td></tr><tr><th scope="row">BLEU-4</th><td>1.32</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這個結果的價值在於量出了跨模態對齊的起點。把 EEG 打亂或拿掉，讓同一個解碼器只靠語言先驗作答，就可以追問對上的常見字有多少真的來自訊號。</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-motor-imagery/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="最早的 QEEGNet 實驗先問一個小問題：把量子層接進 EEGNet，能不能把人想像的動作從腦波區分出來？先挑一個大家能共同比較的資料集。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-motor-imagery/science-individual.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-motor-imagery/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-motor-imagery/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>最早的 QEEGNet 實驗先問一個小問題：把量子層接進 EEGNet，能不能把人想像的動作從腦波區分出來？先挑一個大家能共同比較的資料集。</p>
+<p class="science-example">做運動想像時，受試者不必真的抬手，研究觀察與想像動作相關的腦波。就像從合奏聲辨識哪個樂手加入，經常只能找到很弱的信號；不同人的腦波表徵和背景噪音也不同。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究在 BCI Competition IV-2a 上比較 EEGNet 與嵌入量子層的混合版本。兩種模型接同類運動想像 EEG，逐受試者比較辨識分數，也檢查噪聲下的穩定性。</p>
+<p>EEGNet 以卷積整理一段時間內的變化，再混合通道位置的線索。QEEGNet 將壓縮過的特徵送進少量量子位元的變分層，測試多一種非線性轉換的差別。原文圖 3、4 用 UMAP 把高維特徵投影出來，可以看群聚形狀；評分仍要用保留的測試資料。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">運動想像腦波</span></li><li><span class="science-step">時間與空間卷積</span></li><li><span class="science-step">量子特徵轉換</span></li><li><span class="science-step">同一受試者對照</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>會議論文報告 QEEGNet 在大多數受試者上的分數高於 EEGNet，也測出某些抗噪表現。增益會因人而異，所以逐受試者的比較可以看到平均值蓋住的差別。</p>
+<p>表 III 的整體測試準確率為 EEGNet 37.7% 和 QEEGNet 38.1%。受試者 2 從 22.9% 到 30.2%，受試者 8 則從 32.3% 到 28.1%。小小的平均改變來自好幾個方向不同的個案，正適合用逐人配對圖看。</p>
+
+<figure class="science-chart" id="science-individual">
+  <figcaption><strong>個人分數可能往不同方向變</strong><span>原文表 III，兩位例子和九位受試者平均。 <a href="https://doi.org/10.1109/SiPS62058.2024.00035">原論文</a></span></figcaption>
+  <a class="science-image" href="science-individual.png" aria-label="開啟大圖"><img src="science-individual.png" width="957" height="922" loading="lazy" alt="第 2 位 · EEGNet 22.9; 第 2 位 · QEEGNet 30.2; 第 8 位 · EEGNet 32.3; 第 8 位 · QEEGNet 28.1; 整體 · EEGNet 37.7; 整體 · QEEGNet 38.1"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">測試準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">第 2 位 · EEGNet</th><td>22.9</td></tr><tr><th scope="row">第 2 位 · QEEGNet</th><td>30.2</td></tr><tr><th scope="row">第 8 位 · EEGNet</th><td>32.3</td></tr><tr><th scope="row">第 8 位 · QEEGNet</th><td>28.1</td></tr><tr><th scope="row">整體 · EEGNet</th><td>37.7</td></tr><tr><th scope="row">整體 · QEEGNet</th><td>38.1</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>這組實驗證明混合管線可以在指定基準上做運動想像分類。若要了解它是否取決於 IV-2a 的訊號和任務，就要像後來的期刊版，把相同想法拿到別的資料集再試。</p>
+
+<p>四類等機率亂猜的期望準確率是 25%。表 III 有人的分數接近這條線，也有人的分數超過 60%。同一個平均值不能反映使用者之間的落差，這也解釋為什麼本文用個別受試者的數字帶你看。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/SiPS62058.2024.00035">QEEGNet: Quantum machine learning for enhanced electroencephalography encoding</a></cite><br>CS Chen, SYC Chen, AHW Tsai, CS Wei · 2024 IEEE International Workshop on Signal Processing Systems (SiPS)</p>

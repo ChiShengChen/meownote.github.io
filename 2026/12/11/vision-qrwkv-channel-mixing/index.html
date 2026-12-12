@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="RWKV 把序列裡位置之間的資訊傳遞，和每個位置內的特徵混合分開。Vision-QRWKV 想知道只改後者，能不能讓影像分類看見更細微的線索。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/science-images.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/vision-qrwkv-channel-mixing/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>RWKV 把序列裡位置之間的資訊傳遞，和每個位置內的特徵混合分開。Vision-QRWKV 想知道只改後者，能不能讓影像分類看見更細微的線索。</p>
+<p class="science-example">想像你在讀一張影像地圖。可以沿著相鄰位置找一塊陰影的形狀，也可以站在單一位置，看亮度、邊緣、紋理這幾種特徵怎麼組合。Vision-QRWKV 改的是第二個步驟。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究在 RWKV 的 channel mixing 放進變分量子電路，保留其餘影像分類架構的比較設定。用 MedMNIST 系列、MNIST 與 FashionMNIST 等 14 個資料集比較經典與混合模型。</p>
+<p>RWKV 的 time mixing 讓不同 token 互通訊息；channel mixing 把同一個 token 的特徵重新組合。研究只在通道混合放量子電路，讓整個分類過程可以在相似的骨架上對照。在影像輸入上，這些 token 來自不同位置。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">影像區塊變成 token</span></li><li><span class="science-step">跨位置傳訊息</span></li><li><span class="science-step">電路混合同一位置的特徵</span></li><li><span class="science-step">比較各影像資料集</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>混合模型在多數資料集較好，論文特別提到 ChestMNIST、RetinaMNIST 與 BloodMNIST 等細微或嘈雜的分類問題。比較中的進步幅度會隨資料集改變。</p>
+<p>表 1 的 RetinaMNIST 從 49.25% 升到 53.75%，但 PathMNIST 從 74.00% 降到 71.11%。一共 14 個資料集，8 個提高、2 個持平、4 個降低。所以把「有幫助」說成哪些影像、在什麼條件下有幫助，會比只報一個平均更接近實驗。</p>
+
+<figure class="science-chart" id="science-images">
+  <figcaption><strong>兩個影像資料集，效果方向不同</strong><span>表 1，經典與混合 RWKV 在相同資料集比較。 <a href="https://arxiv.org/abs/2506.06633">原論文</a></span></figcaption>
+  <a class="science-image" href="science-images.png" aria-label="開啟大圖"><img src="science-images.png" width="957" height="706" loading="lazy" alt="Retina · 經典 49.25; Retina · 混合 53.75; Path · 經典 74.00; Path · 混合 71.11"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">測試準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">Retina · 經典</th><td>49.25</td></tr><tr><th scope="row">Retina · 混合</th><td>53.75</td></tr><tr><th scope="row">Path · 經典</th><td>74.00</td></tr><tr><th scope="row">Path · 混合</th><td>71.11</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>把電路放在 channel mixing，能把問題限定在特徵如何重新組合，而不是同時換掉整套影像模型。這解釋了為什麼逐資料集列分數，比宣稱某種架構總是更強來得具體。</p>
+
+<p>還有一個容易因圖表而混淆的地方。PathMNIST 的原版準確率比 RetinaMNIST 高，可能只是兩套資料與任務難度不同。看圖要從同一資料集的兩根柱開始比較。清楚知道改的是同一個位置的特徵怎麼混合，才有可能接著追問哪類紋理受益。</p>
 
 <h2 id="paper">讀論文</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2506.06633">Vision-QRWKV: Exploring Quantum-Enhanced RWKV Models for Image Classification</a></cite><br>CS Chen · arXiv 預印本</p>

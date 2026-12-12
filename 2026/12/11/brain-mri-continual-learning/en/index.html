@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Suppose a model has learned to outline tumors and now receives MRI scans labeled only for brain age. With the old images unavailable for replay, can you update it and still keep the segmentation working?">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/en/science-retention.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/brain-mri-continual-learning/">
@@ -200,13 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Suppose a model has learned to outline tumors and now receives MRI scans labeled only for brain age. With the old images unavailable for replay, can you update it and still keep the segmentation working?</p>
+<p class="science-example">Imagine a shared manual for working with MRI. Outlining a tumor needs a boundary on each slice, while estimating age needs one number. Rewriting the manual lets a new job learn quickly and can change how the old job works. LoRA gives each job a short addendum and a way to express its own kind of answer.</p>
 
 <h2 id="method">How the study works</h2>
 <p>BraTS tumor segmentation arrives first and IXI brain-age estimation second. A pretrained 3D MRI backbone stays frozen. Each task trains its own low-rank adapter and output head, using less than 0.1% trainable parameters per task. Dice measures segmentation overlap, and mean absolute error (MAE) measures age prediction error.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>3D brain MRI</li><li>Frozen shared backbone</li><li>Task-specific LoRA and head</li><li>Tumor segmentation or brain age</li></ol><figcaption>New tasks share the frozen backbone and use their own LoRA adapter and output head.</figcaption></figure>
+<p>Segmentation has to recover a three-dimensional location, so features pass into a decoder. In the placement experiment in Table 3, encoder-only LoRA scores 0.19 Dice and adapting both encoder and decoder scores 0.50. Dice measures overlap between two masks on a scale that reaches 1 for an exact match. The age error is the same in that comparison because age uses a separate path to one number.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Brain MRI</span></li><li><span class="science-step">Frozen backbone</span></li><li><span class="science-step">Segmentation adapter and head</span><span class="science-step">Brain-age adapter and head</span></li><li><span class="science-step">Tumor mask or age</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
-<p>After learning the second task, full fine-tuning dropped from 0.80 to 0.16 Dice. Linear probing held 0.79 Dice but had a brain-age MAE of 1.45. LoRA reached 0.62 ± 0.07 Dice and 0.16 ± 0.05 MAE while preserving its first-task performance.</p>
+<p>In the main experiment in Table 1, full fine-tuning drops from 0.80 to 0.16 Dice after learning brain age. Linear probing goes from 0.79 to 0.78 and LoRA stays at 0.60. Table 4 reports a separate shot-count ablation.</p>
+<p>Follow the segmentation score before and after age training, within Table 1. Full fine-tuning falls from 0.80 to 0.16, while LoRA stays at 0.60. Isolation protects the older task, though its starting score is lower. Tables 1 and 4 use different comparison setups. The chart uses only Table 1, and the paper flags some unusually low age errors as likely overfit to few-shot validation.</p>
+
+<figure class="science-chart" id="science-retention">
+  <figcaption><strong>Tumor segmentation Dice before and after brain-age training</strong><span>Table 1, 32-shot, mean of three seeds. Compare before and after the second task. <a href="https://arxiv.org/abs/2602.23533">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-retention.png" aria-label="Open full-size figure"><img src="science-retention.png" width="957" height="706" loading="lazy" alt="Full fine-tuning · before 0.80; Full fine-tuning · after 0.16; LoRA · before 0.60; LoRA · after 0.60"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Dice (higher means more overlap)</th></tr></thead>
+      <tbody><tr><th scope="row">Full fine-tuning · before</th><td>0.80</td></tr><tr><th scope="row">Full fine-tuning · after</th><td>0.16</td></tr><tr><th scope="row">LoRA · before</th><td>0.60</td></tr><tr><th scope="row">LoRA · after</th><td>0.60</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The first task stays stable because its backbone, adapter, and head stay fixed. There is a trade-off: full fine-tuning still gave the strongest segmentation before the second task arrived. LoRA also systematically underestimated brain age, so the direction of the errors matters alongside their average size.</p>

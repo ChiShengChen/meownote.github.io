@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="ECG collections from different hospitals or devices can have different proportions of arrhythmia types. This study asks whether a smaller classifier can keep up on accuracy and reduce communication while raw ECG stays with its original source.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/en/science-clients.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/federated-ecg-hqkan/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>ECG collections from different hospitals or devices can have different proportions of arrhythmia types. This study asks whether a smaller classifier can keep up on accuracy and reduce communication while raw ECG stays with its original source.</p>
+<p class="science-example">Imagine several clinics learning a shared classifier while each sees only its own ECGs. One clinic sees a particular arrhythmia regularly and another rarely does. Even updates of the same size can reflect very different cases.</p>
 
 <h2 id="method">How the study works</h2>
 <p>A quantum-inspired Kolmogorov–Arnold network and an MLP run under the same FedAvg protocol. Clients train on their local samples and exchange model updates. The team tests five classes on MIT-BIH and three on INCART under multiple client configurations.</p>
+<p>FedAvg works a little like sharing review notes at intervals. Each client starts with one model version, updates it on local records, and the server averages those updates for the next round. HQKAN and the MLP use that same procedure, so the comparison can focus on architecture, minority-class performance, and communication.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">ECG stays at each site</span></li><li><span class="science-step">Client A</span><span class="science-step">Client B</span><span class="science-step">Other clients</span></li><li><span class="science-step">Server averages updates</span></li><li><span class="science-step">Compare accuracy and traffic</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>HQKAN improves most aggregate and minority-class metrics. On MIT-BIH, it uses 37.35% fewer trainable parameters and 24.89% less communication. The reductions on INCART are 44.81% and 36.41%.</p>
+<p>With 32 clients and heterogeneous label distributions, macro-F1 moves from 0.698 to 0.761 on MIT-BIH and from 0.838 to 0.850 on INCART. Macro-F1 averages separate class scores with equal weights. A model that misses a rare rhythm cannot hide the misses behind many correct predictions for a common rhythm.</p>
+
+<figure class="science-chart" id="science-clients">
+  <figcaption><strong>Federated ECG classification with 32 clients</strong><span>Tables I and II, 32 heterogeneous clients, five-seed averages. <a href="https://arxiv.org/abs/2608.13914">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-clients.png" aria-label="Open full-size figure"><img src="science-clients.png" width="957" height="706" loading="lazy" alt="MIT-BIH · MLP 0.698; MIT-BIH · HQKAN 0.761; INCART · MLP 0.838; INCART · HQKAN 0.850"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Macro-F1</th></tr></thead>
+      <tbody><tr><th scope="row">MIT-BIH · MLP</th><td>0.698</td></tr><tr><th scope="row">MIT-BIH · HQKAN</th><td>0.761</td></tr><tr><th scope="row">INCART · MLP</th><td>0.838</td></tr><tr><th scope="row">INCART · HQKAN</th><td>0.850</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Parameter savings and actual communication savings are different things to measure. This federated setup keeps the raw ECG at its source and shares updates. The measured benefits concern classification and communication efficiency.</p>
+
+<p>If 98 of 100 records belong to one class, always predicting it gives 98% accuracy and still misses every rare case. That is what motivates an F1 average that gives classes equal weight.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2608.13914">Hybrid Quantum-inspired Kolmogorov-Arnold Networks for Privacy-Aware Federated Biosignal Learning</a></cite><br>CH Lin, SYC Chen, YC Hsu, KC Peng, JC Jiang, CS Chen, TY Li, NY Chen, EJ Kuo, HS Goan · arXiv preprint</p>

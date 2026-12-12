@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="A generator can avoid repetition and use many different words while still missing what the prompt calls for. This paper compares classical and quantum text generators to see what each metric tells us.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/en/science-word-order.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-text-generation/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,15 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>A generator can avoid repetition and use many different words while still missing what the prompt calls for. This paper compares classical and quantum text generators to see what each metric tells us.</p>
+<p class="science-example">Compare “rain falls into the pond” with “the pond falls into rain.” Many of the words match and the meaning changes. BLEU-1 counts word overlap. Checking adjacent words and actually reading the output gives you more evidence about a sentence.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The study evaluates Transformers, QKSAN, QRWKV, and QASA on sentences, short stories, quantum phrases, haiku, and proverbs. Perplexity, BLEU, vocabulary diversity, and repetition track predictability on the corpus, reference overlap, and the variety of the outputs.</p>
+<p>The experiments ask Transformers, MLPs, and several quantum or quantum-inspired sequence models to generate short sentences, stories, and forms such as haiku. Perplexity tracks how surprising tokens are given the preceding text. Repetition and Distinct-1 give different views of vocabulary use. Together the metrics explain more than one league table.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Text datasets</span></li><li><span class="science-step">Compare generators</span></li><li><span class="science-step">Generate outputs</span></li><li><span class="science-step">Score tokens and order separately</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The classical Transformer has the lowest average perplexity (1.21) and highest BLEU-1 (0.2895). QKSAN reaches 0.2800 BLEU-1 with zero reported repetition. QRWKV reaches Distinct-1 of 1.000 on some tasks.</p>
+<p>Simple Sentences in Table III gives QRWKV BLEU-1 of 1.000 and BLEU-2 of 0.000. The Transformer gives 0.336 and 0.136. Matching individual words and preserving adjacent word pairs come apart in this example. The small benchmark also differs from an open-ended writing evaluation.</p>
+
+<figure class="science-chart" id="science-word-order">
+  <figcaption><strong>Short sentences: matching tokens and adjacent pairs</strong><span>Table III, Simple Sentences. The two BLEU scores use different match units. <a href="https://arxiv.org/abs/2508.21332">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-word-order.png" aria-label="Open full-size figure"><img src="science-word-order.png" width="957" height="706" loading="lazy" alt="QRWKV · BLEU-1 1.000; QRWKV · BLEU-2 0.000; Transformer · BLEU-1 0.336; Transformer · BLEU-2 0.136"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">BLEU score</th></tr></thead>
+      <tbody><tr><th scope="row">QRWKV · BLEU-1</th><td>1.000</td></tr><tr><th scope="row">QRWKV · BLEU-2</th><td>0.000</td></tr><tr><th scope="row">Transformer · BLEU-1</th><td>0.336</td></tr><tr><th scope="row">Transformer · BLEU-2</th><td>0.136</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>A Distinct-1 of 1.000 means the measured output had no repeated individual tokens. A short or scrambled sentence can do that too. Reading examples beside the scores helps tell whether a model improved vocabulary coverage or the sentence as a whole.</p>
+
+<p>A four-word output with no repeated words gets Distinct-1 of 1. Shuffling the same four words leaves that score intact. That is why the paper pairs a diversity measure with metrics that use overlap with the reference sentence.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://arxiv.org/abs/2508.21332">Quantum-enhanced natural language generation: A multi-model framework with hybrid quantum-classical architectures</a></cite><br>CS Chen, EJ Kuo · arXiv preprint</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="Differential privacy makes training gradients noisier. Q-DPTS asks how much forecasting error can be recovered while keeping the privacy budget fixed.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/en/science-noise.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qdpts-private-forecasting/">
@@ -200,16 +201,34 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>Differential privacy makes training gradients noisier. Q-DPTS asks how much forecasting error can be recovered while keeping the privacy budget fixed.</p>
+<p class="science-example">Suppose a class average should reveal little about an individual student if you add or remove that student’s record. Differential privacy formalizes a related idea for model updates. It limits how strongly an example can affect the update and adds noise. That also blurs some useful training information.</p>
 
 <h2 id="method">How the study works</h2>
 <p>The model uses a variational quantum circuit. Training clips gradients per example and adds Gaussian noise during aggregation, tracking ε and δ. On Electricity Transformer Temperature (ETT), the study compares LSTM, QASA, QRWKV, and QLSTM among its baselines.</p>
-<figure id="method-flow" class="paper-flow"><ol><li>Training windows</li><li>Per-example gradients</li><li>Clip, aggregate, and add noise</li><li>Update and account for privacy</li></ol><figcaption>Privacy operates on training updates. Forecasting errors are compared at a fixed privacy budget.</figcaption></figure>
+<p>The method limits each example’s gradient length, then adds Gaussian noise. Privacy accounting uses the sampling rate, number of training steps, noise level, and target delta to bound epsilon. The ETTh1 benchmark predicts one step from sixteen and lists a set of noise multipliers in Table I.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Compute per-example updates</span></li><li><span class="science-step">Clip their gradients</span></li><li><span class="science-step">Add Gaussian noise</span></li><li><span class="science-step">Account for privacy and error</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
-<p>The paper reports lower forecasting error for Q-DPTS at the same privacy budget. Holding the privacy constraint fixed allows that difference to be read as a gain in utility.</p>
+<p>ETTh1 Table I compares error without the privacy mechanism and at several noise multipliers. At matching multipliers within this setup, QASA has lower MAE than LSTM, and stronger noise raises MAE for both.</p>
+<p>At sigma 1.0, Table I gives LSTM MAE of 0.3081 and QASA MAE of 0.2809. QASA itself rises from 0.2415 without the privacy mechanism. Forecasting utility still has a cost. A shared noise multiplier can be treated as a shared budget when the other accounting settings are also matched.</p>
+
+<figure class="science-chart" id="science-noise">
+  <figcaption><strong>How does training noise change forecast error?</strong><span>Table I, ETTh1, 16 input steps and one forecast step. <a href="https://doi.org/10.1109/GCWkshps68340.2025.11591110">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-noise.png" aria-label="Open full-size figure"><img src="science-noise.png" width="957" height="706" loading="lazy" alt="LSTM · no DP 0.2539; LSTM · σ=1 0.3081; QASA · no DP 0.2415; QASA · σ=1 0.2809"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">MAE (lower is better)</th></tr></thead>
+      <tbody><tr><th scope="row">LSTM · no DP</th><td>0.2539</td></tr><tr><th scope="row">LSTM · σ=1</th><td>0.3081</td></tr><tr><th scope="row">QASA · no DP</th><td>0.2415</td></tr><tr><th scope="row">QASA · σ=1</th><td>0.2809</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The circuit supplies the model architecture. Clipping, noise, and accounting supply the privacy guarantee. For overlapping time windows, the privacy unit matters: it could represent a window, a record, or an entire participant depending on the analysis.</p>
+
+<p>Think of a gradient as an arrow. With a clipping limit of 2, an arrow of length 5 keeps its direction and shrinks to length 2. That limits the influence of a single example. The noise and accounting then quantify the privacy guarantee.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/GCWkshps68340.2025.11591110">Q-DPTS: Quantum Differentially Private Time Series Forecasting via Variational Quantum Circuits</a></cite> · <a href="https://arxiv.org/abs/2508.05036">arXiv preprint</a><br>CS Chen, SYC Chen · IEEE Global Communications Conference Workshop (GLOBECOM Workshop) 2025</p>

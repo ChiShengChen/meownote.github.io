@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/hard-xray-valence-orbitals/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="光電子能譜通常讓人想到能量和動量。這篇用硬 X 光研究 ReO₃，問能不能從不同方向量到的強度，畫出參與鍵結的價電子軌域朝向。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/hard-xray-valence-orbitals/science-concept.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/hard-xray-valence-orbitals/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/hard-xray-valence-orbitals/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,24 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>光電子能譜通常讓人想到能量和動量。這篇用硬 X 光研究 ReO₃，問能不能從不同方向量到的強度，畫出參與鍵結的價電子軌域朝向。</p>
+<p class="science-example">一把傘從正上方和從側面看，輪廓差很多。如果你每次換個角度都量到另一個投影，就能拼出原本朝向。這篇用硬 X 光讓價電子離開固體，從不同晶向觀察強度，利用不同軌域向不同方向放出電子的差異。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>作者在數個晶體取向量測硬 X 光光電子能譜。挑出不同束縛能範圍後，整理其中的方向強度、扣除等向背景，再以極座標描繪圖形。產生軌域圖的是量測強度，計算則用來檢查圖形和軌域指派。</p>
+<p>實驗測的是 ReO₃ 的硬 X 光光電子譜。研究挑數段束縛能範圍，將各方向的訊號積分，再扣掉近似等向的背景。結果用極座標呈現。可以把它看成在一個能量窗裡掃方向，而不是一張把不同能量全部混在一起的圖。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">硬 X 光激發電子</span></li><li><span class="science-step">改變晶體方向</span></li><li><span class="science-step">依束縛能分段</span></li><li><span class="science-step">用強度畫軌域形狀</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>低束縛能的 0 至 2 eV 視窗呈現 Re 5d t₂g 的方向特徵，7.5 至 10.5 eV 則對應 e_g。這些能量分段和論文的軌域計算相符。</p>
+<p>低能窗的 t₂g 對稱性和較深處的 e_g 不同，中間的 2–7.5 eV 區間主要是 t₂g，也帶一些 e_g。能量區間圖可以當原文圖 2、3 的索引。作者另外拿電子結構和光電子譜計算比對，查成像結果能不能由同一個軌域解釋。</p>
+
+<figure class="science-chart science-concept" id="science-concept">
+  <figcaption><strong>ReO₃ 的三個束縛能窗</strong><span>原文圖 2、3 的能量窗與軌域特徵。 <a href="https://doi.org/10.1103/PhysRevResearch.4.033108">原論文</a></span></figcaption>
+  <img src="science-concept.png" width="1270" height="565" loading="lazy" alt="0–2 eV 為 t₂g，2–7.5 eV 以 t₂g 為主，7.5–10.5 eV 為 e_g。">
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>兩張圖可以來自同一塊晶體、卻有不同形狀，因為它們把不同能量的電子挑了出來。角分辨光電子能譜提供能帶怎麼走，這個實驗則補上特定能量的軌域形狀。</p>

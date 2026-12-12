@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/large-cognition-model/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="一段腦波可能在某一刻有短暫的變化，也可能只是某個頻帶整段都比較強。Large Cognition Model（LCM）想讓同一個表徵把這兩種線索留下來，再拿去做不同的 EEG 任務。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/large-cognition-model/science-pretraining.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/large-cognition-model/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/large-cognition-model/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>一段腦波可能在某一刻有短暫的變化，也可能只是某個頻帶整段都比較強。Large Cognition Model（LCM）想讓同一個表徵把這兩種線索留下來，再拿去做不同的 EEG 任務。</p>
+<p class="science-example">聽鼓聲時，你可以說鼓在第幾秒敲下去，也可以說它一秒大約敲幾下。EEG 同樣有那兩種線索。電極上量到一段混在一起的電壓起伏；時間和頻譜兩種看法，會保留不同的訊號資訊。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>LCM 在 Transformer 內同時做時間注意力和頻譜注意力。前者看不同時刻的關係，後者整理頻率成分的關係。研究以自監督學習預訓練，再把模型調整到各下游任務，並拿同一個未預訓練的架構作比較。</p>
+<p>LCM 預訓練時會遮住一部分輸入，讓模型用其餘可見訊號重建被遮住的內容。它也使用對比學習對齊表徵。雙路注意力再分別整理「哪個時段跟哪個有關」和「哪些頻率成分一起變」，把可轉移的特徵留給下游分類器。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">多通道電壓</span></li><li><span class="science-step">時間上的關係</span><span class="science-step">頻率成分的關係</span></li><li><span class="science-step">遮罩重建和對比訓練</span></li><li><span class="science-step">下游 EEG 分類</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>作者在多個 EEG 基準中報告跨受試者與跨任務的表現。值得分開看的是，未預訓練的 LCM 在部分下游任務已能超過某些通用 EEG 模型，這讓架構本身成為一個可比較的因素。</p>
+<p>表 2 的 BCIC-2A 顯示，同一個 LCM 用不用預訓練，平衡準確率從 52.63% 到 61.66%。在 BCIC-2B 則從 68.25% 到 75.23%。平衡準確率先對每類單獨算召回再取平均，常見類別不能單靠樣本數把分數抬高。圖上比的是同資料集的兩根柱，不同資料集間的難度也不同。</p>
+
+<figure class="science-chart" id="science-pretraining">
+  <figcaption><strong>同一個 LCM，加預訓練前後</strong><span>表 2。在同一資料集內比較兩種訓練。 <a href="https://arxiv.org/abs/2502.17464">原論文</a></span></figcaption>
+  <a class="science-image" href="science-pretraining.png" aria-label="開啟大圖"><img src="science-pretraining.png" width="957" height="706" loading="lazy" alt="2A · 無預訓練 52.63; 2A · 有預訓練 61.66; 2B · 無預訓練 68.25; 2B · 有預訓練 75.23"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">平衡準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">2A · 無預訓練</th><td>52.63</td></tr><tr><th scope="row">2A · 有預訓練</th><td>61.66</td></tr><tr><th scope="row">2B · 無預訓練</th><td>68.25</td></tr><tr><th scope="row">2B · 有預訓練</th><td>75.23</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>預訓練和架構是兩個不同的改動。要問預訓練貢獻多少，適合在固定 LCM 架構和受試者切分下比較有、無預訓練的結果。這樣才能把跨人表現的提升和資料或模型本身的差別分開。</p>

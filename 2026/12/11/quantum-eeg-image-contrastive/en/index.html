@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="An image and the EEG recorded while viewing it come in very different formats. This paper tries to match the two in a shared representation and tests a quantum encoder inside that process.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/en/science-shortlist.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/quantum-eeg-image-contrastive/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>An image and the EEG recorded while viewing it come in very different formats. This paper tries to match the two in a shared representation and tests a quantum encoder inside that process.</p>
+<p class="science-example">Imagine spreading 200 images on a table. A friend can only hand you a clue based on your recorded EEG. They do not have to draw the answer; they can compare the clue against the candidates. The quantum encoder transforms the clue, and the two sides still need a common way to measure similarity.</p>
 
 <h2 id="method">How the study works</h2>
 <p>One side receives EEG time series and the other processes images. A contrastive objective pulls together the representations from the same trial and separates mismatched pairs. The authors insert a quantum encoder into this training setup and check the learned cross-modal representations.</p>
+<p>Figure 2 has an image side and an EEG side. On ThingsEEG 200-way zero-shot classification, the EEG encoders include QSTConv and QNervFormer, each with a graph-attention variant. Graph attention pools information across EEG channels according to learned relationships before EEG and image vectors are scored.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Paired EEG and image</span></li><li><span class="science-step">EEG → quantum encoder</span><span class="science-step">Image → visual encoder</span></li><li><span class="science-step">Vector similarity</span></li><li><span class="science-step">Rank 200 candidates</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
-<p>The conference paper reports that the quantum encoder learns usable alignments and improves contrastive learning in its comparison. The result concerns putting the EEG and images into a space where they can be matched.</p>
+<p>The paper compares four quantum encoders in 200-way recognition on ThingsEEG. QNervFormer-GA has the highest average top-1 and top-5 scores. These tables compare encoder and graph-attention designs within the quantum variants.</p>
+<p>Across ten participants in Tables I and II, QSTConv averages 3.5% top-1 and 13.7% top-5. QNervFormer-GA gives 5.2% and 20.3%. QNervFormer alone is already close at 5.1% and 20.2%. Within the quantum variants in those tables, the encoder family makes a larger difference than adding graph attention.</p>
+
+<figure class="science-chart" id="science-shortlist">
+  <figcaption><strong>Image matching by quantum EEG encoder</strong><span>Table II of the paper, 200-way matching, ten-participant averages. <a href="https://doi.org/10.1109/ICASSP49660.2025.10889504">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-shortlist.png" aria-label="Open full-size figure"><img src="science-shortlist.png" width="957" height="706" loading="lazy" alt="QSTConv 13.7; QSTConv-GA 16.8; QNervFormer 20.2; QNervFormer-GA 20.3"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Top-5 accuracy (%)</th></tr></thead>
+      <tbody><tr><th scope="row">QSTConv</th><td>13.7</td></tr><tr><th scope="row">QSTConv-GA</th><td>16.8</td></tr><tr><th scope="row">QNervFormer</th><td>20.2</td></tr><tr><th scope="row">QNervFormer-GA</th><td>20.3</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Pairs, test candidate counts, and the training objective all affect the score. To isolate the encoder’s contribution, the comparison I would look for uses the same data and objective with a classical encoder of comparable capacity.</p>

@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,18 +200,27 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>The same change in conductivity can look different to the electrodes depending on whether it happens near the edge or the center. A sensitivity matrix captures those relationships. That matrix is what SPfusion learns.</p>
+<p class="science-example">Picture a drop of salt water near an electrode and then in the center of a tank. It can change the same voltmeter readings by different amounts. For every tiny region, ask how its conductivity would change all the readings. Arrange those relationships and you have a sensitivity matrix.</p>
 
 <h2 id="method">How the study works</h2>
 <p>SPfusion generates an inhomogeneous sensitivity prior with conditional diffusion. Coarse training stabilizes generation, and fine training refines detail. The denoising network uses both Cartesian and polar representations. A model-driven inverse solver then uses the generated matrix to turn electrode readings into an image.</p>
+<p>SPfusion considers Cartesian and polar coordinates. Cartesian coordinates are like a square grid of neighbors. Polar coordinates express distance and direction around the electrode ring. Diffusion learns the sensitivity prior for the inverse problem. A reconstruction stage still combines that prior with the readings from this particular scan.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Local conductivity changes</span></li><li><span class="science-step">Cartesian spatial features</span><span class="science-step">Polar directional features</span></li><li><span class="science-step">Generate a sensitivity matrix</span></li><li><span class="science-step">Reconstruct from readings</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>On simulated data, physical measurements, and a public benchmark, the paper reports more accurate and stable reconstructions than the supervised, unsupervised, and diffusion baselines it compares. The evaluation still concerns the conductivity image, even though the learned component outputs a sensitivity matrix.</p>
+<p>If the picture looks sharper, ask whether the sensors measured more or the algorithm used what they measured more effectively. The paper compares reconstruction accuracy and stability on simulations, physical measurements, and a public benchmark. Its claim concerns how the learned sensitivity helps place changes using those observations.</p>
 
 <h2 id="meaning">What the results mean</h2>
 <p>The design changes how the inverse solver interprets each measurement. If the system matrix understates the signal from a change in the center, for example, the solver has a harder time locating it. Here a learned prior supplies the matrix, and the image still comes from a physics-based inverse problem.</p>
 
 <h2 id="paper">Read the paper</h2>
 <p class="paper-source"><cite><a href="https://doi.org/10.1109/TII.2025.3642293">Unsupervised Sensitivity Prior Generation With Diffusion Model for EIT Image Reconstruction</a></cite><br>Z Wang, T Zhang, X Zhang, R Fu, D de la Calle, CS Chen, AE Loshelder, et al · IEEE Transactions on Industrial Informatics</p>
+
+<p class="source-detail">The method diagram and reported results are based on the public abstract.</p>
 
 <h2 id="related">Related reading</h2>
 <ul>

@@ -85,6 +85,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +200,19 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>A sequence model has to decide how much memory to keep at each step. With one gate across a memory matrix, fast and slow features must share a retention rate. This paper gives each element its own gate.</p>
+<p class="science-example">A trip spreadsheet might have dates you rarely change and a weather column you update every day. Apply one retention rate to the whole sheet and you may keep old weather too long or lose settled plans. A matrix gate lets different cells update at different rates.</p>
 
 <h2 id="method">How the study works</h2>
 <p>CMG builds a matrix of gates between zero and one using a low-rank head. Each gate weights the old state, and its complement weights the proposed update. The weighted update stays bounded and remains compatible with a parallel prefix scan.</p>
+<p>If a gate for one cell is 0.8, the update keeps 80% of the old value and writes 20% of the new proposal. A neighboring cell can do the reverse. The weights still sum to one. Once you know the step’s coefficients, the affine updates can be composed with a scan rather than processed one by one.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Current input</span></li><li><span class="science-step">Propose new state</span></li><li><span class="science-step">Gate each memory cell</span></li><li><span class="science-step">Update and forecast</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>The study compares four modulation rules across four fast-weight architectures and five sequence lengths. CMG helps most consistently when the fast programmer uses QKAN. On simulated Jaynes–Cummings and transmon–resonator dynamics, it keeps MSE around 0.001 or less at 4, 8, and 16 steps, at least 91.2% below scalar gating.</p>
+<p>The paper tests both one-step and direct multi-step forecasting. The single step asks about the very next point; the 4-, 8-, or 16-step versions ask how well the model predicts farther ahead. Errors in the underlying dynamics can become clearer there, which is why the paper tests complementary and scalar gates on two simulated quantum systems.</p>
 
 <h2 id="meaning">What the results mean</h2>
 <p>Per-element control lets some weights hold context while others follow a new input. The multi-step comparison shows the gain persists as the forecast moves farther out, relative to scalar gating in the same family.</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/en/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="For an eleven-year solar forecast, how high the peak gets and when it arrives can matter as much as the month-by-month error. This study uses solar cycles to test a gated sequence memory.">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/en/science-solar.png">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/en/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/gated-qkan-solar-cycles/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="zh_TW">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">The research question</h2>
 <p>For an eleven-year solar forecast, how high the peak gets and when it arrives can matter as much as the month-by-month error. This study uses solar cycles to test a gated sequence memory.</p>
+<p class="science-example">For an ocean wave, mean water-level error and the time of the crest are different outcomes. Solar sunspot cycles have the same issue. Forecasts can have similar averages and still put the peak far apart.</p>
 
 <h2 id="method">How the study works</h2>
 <p>Gated QKAN-FWP uses a slow module to produce fast weights that change over time. A scalar gate balances retention and writing, and a single-qubit data re-uploading function supplies nonlinearity. The solar example uses 528 months of input to predict the next 132.</p>
+<p>Fast weights act as a scratchpad for this input history. The slower module proposes what to write after seeing a new observation. A gate decides how much of the old scratchpad to retain. Repeatedly encoding the input in a single-qubit rotation supplies a trainable nonlinear transformation.</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>Study workflow</figcaption>
+  <ol><li><span class="science-step">Monthly sunspot counts</span></li><li><span class="science-step">Slow module proposes updates</span></li><li><span class="science-step">Gate the fast weights</span></li><li><span class="science-step">Forecast a full cycle</span></li></ol>
+</figure>
 
 <h2 id="results">What the study found</h2>
 <p>A 12.5k-parameter model improves scaled MSE, peak amplitude error, and peak timing error against the recurrent comparisons. The trained fast module also runs on IonQ and IBM devices, staying within 0.1% relative MSE of the noiseless simulation at 1,024 shots.</p>
+<p>Table 7 measures sunspot peak timing in months. GQKAN-QKANFWP averages 21.89 months of error, the larger LSTM 23.34, and WaveNet-LSTM 27.35. The gain has a size, and even the leading model is on average nearly two years off. That is a comparison of long-range forecasts, with limited precision for the date of an individual maximum.</p>
+
+<figure class="science-chart" id="science-solar">
+  <figcaption><strong>How far off is the sunspot peak?</strong><span>Table 7, five-seed averages for the 132-month forecast. <a href="https://arxiv.org/abs/2605.06734">Original paper</a></span></figcaption>
+  <a class="science-image" href="science-solar.png" aria-label="Open full-size figure"><img src="science-solar.png" width="957" height="706" loading="lazy" alt="GQKAN-QKANFWP 21.89; LSTM-L 23.34; WaveNet-LSTM 27.35; Vanilla RNN 39.59"></a>
+  <details class="science-table"><summary>Chart data</summary>
+    <table><thead><tr><th scope="col">Condition</th><th scope="col">Peak timing error (months)</th></tr></thead>
+      <tbody><tr><th scope="row">GQKAN-QKANFWP</th><td>21.89</td></tr><tr><th scope="row">LSTM-L</th><td>23.34</td></tr><tr><th scope="row">WaveNet-LSTM</th><td>27.35</td></tr><tr><th scope="row">Vanilla RNN</th><td>39.59</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">What the results mean</h2>
 <p>A small average error can still put the peak months away. That is why amplitude and timing each get their own metric. The hardware experiment addresses another engineering question: the inference fidelity of the trained fast module.</p>

@@ -26,11 +26,12 @@
 <meta property="og:url" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/">
 <meta property="og:site_name" content="隨藝喵一下">
 <meta property="og:description" content="QEEGNet 在運動想像 EEG 上做出初步比較後，下一個問題就是換成其他 EEG 任務還有沒有同樣的收益。期刊版把評估拉到多個資料集。">
+<meta property="og:image" content="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/science-tasks.png">
 <meta property="og:locale" content="zh_TW">
 <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
 <meta property="article:modified_time" content="2026-12-12T00:00:00+08:00">
 <meta property="article:author" content="Michael Chen">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="canonical" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/">
 <link rel="alternate" hreflang="zh-TW" href="https://chishengchen.github.io/meownote.github.io/2026/12/11/qeegnet-cross-dataset/">
@@ -85,6 +86,7 @@
   </style>
   <meta property="og:locale:alternate" content="en_US">
   <link rel="stylesheet" href="/meownote.github.io/css/article-languages.css">
+  <link rel="stylesheet" href="/meownote.github.io/css/papers.css">
 </head>
 
 <body itemscope itemtype="http://schema.org/WebPage">
@@ -199,12 +201,29 @@
     <div class="post-body" itemprop="articleBody">
 <h2 id="research-question">想解決什麼</h2>
 <p>QEEGNet 在運動想像 EEG 上做出初步比較後，下一個問題就是換成其他 EEG 任務還有沒有同樣的收益。期刊版把評估拉到多個資料集。</p>
+<p class="science-example">一雙跑鞋在紅土跑道很好用，到了草地可能打滑。腦波模型也很像：運動想像的訊號和認出目標刺激時的 P300 訊號不同。這個期刊延伸想比較在兩種條件下，換上同一種量子層還會不會有同樣效果。</p>
 
 <h2 id="method">研究怎麼做</h2>
 <p>研究維持將量子層接入 EEGNet 的混合架構，在不同運動和認知任務比較傳統深度模型與 QEEGNet。透過多資料集與不同學習設定，看表現和抗噪結果是否一致。</p>
+<p>EEGNet 先抽取時間和空間訊號，再把少量特徵交給量子變分層。研究在不同運動想像、錯誤辨識和 P300 資料中評估，除了準確率，也報 F1、precision 與 recall。這樣能看量子版改善的是找出更多少數類的訊號，還是只是變了一個總分。</p>
+<figure class="science-flow" id="method-flow">
+  <figcaption>研究流程示意</figcaption>
+  <ol><li><span class="science-step">不同類型腦波</span></li><li><span class="science-step">同一類 EEGNet 骨架</span></li><li><span class="science-step">比較加電路前後</span></li><li><span class="science-step">逐資料集看各種分數</span></li></ol>
+</figure>
 
 <h2 id="results">看到了什麼結果</h2>
 <p>某些資料集上 QEEGNet 具競爭力，也能維持一定的抗噪能力。和傳統方法相比的提升並沒有在各資料集一致出現。這個結果為早期單一基準上的正向結果補上適用範圍。</p>
+<p>表 3 的 BCIC-IV-2b 準確率原版 73.21%、量子 72.62%。KaggleERN 是 70.19% 對 70.65%，PhysioP300 是 64.37% 對 64.86%。各資料集差距小，方向也不同。若只挑一欄看，很容易錯過延伸研究最重要的結果。</p>
+
+<figure class="science-chart" id="science-tasks">
+  <figcaption><strong>換 EEG 任務後，加電路的影響</strong><span>期刊表 3。圖用同一比例尺呈現不同資料集。 <a href="https://doi.org/10.1007/s11265-025-01979-2">原論文</a></span></figcaption>
+  <a class="science-image" href="science-tasks.png" aria-label="開啟大圖"><img src="science-tasks.png" width="957" height="922" loading="lazy" alt="2b · EEGNet 73.21; 2b · QEEGNet 72.62; ERN · EEGNet 70.19; ERN · QEEGNet 70.65; P300 · EEGNet 64.37; P300 · QEEGNet 64.86"></a>
+  <details class="science-table"><summary>圖表數據</summary>
+    <table><thead><tr><th scope="col">比較條件</th><th scope="col">準確率（%）</th></tr></thead>
+      <tbody><tr><th scope="row">2b · EEGNet</th><td>73.21</td></tr><tr><th scope="row">2b · QEEGNet</th><td>72.62</td></tr><tr><th scope="row">ERN · EEGNet</th><td>70.19</td></tr><tr><th scope="row">ERN · QEEGNet</th><td>70.65</td></tr><tr><th scope="row">P300 · EEGNet</th><td>64.37</td></tr><tr><th scope="row">P300 · QEEGNet</th><td>64.86</td></tr></tbody>
+    </table>
+  </details>
+</figure>
 
 <h2 id="meaning">結果怎麼理解</h2>
 <p>換資料時，受試者、訊號特性、任務和處理方式都可能一起變。逐個資料集對照，才知道哪種設定值得拆解測試。這是期刊版比早期會議版多回答的問題。</p>
